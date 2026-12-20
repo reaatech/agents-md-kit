@@ -101,6 +101,16 @@ describe('auto-fix', () => {
     expect(result).toBe(content);
   });
 
+  it('handles repeated heading whitespace without adding duplicate sections', () => {
+    const content =
+      '---\nagent_id: "test"\n---\n\n# Test\n\n## What this is\n\nx.\n\n## Architecture Overview\n\nx.\n\n## Skill System\n\nx.\n\n## MCP Integration\n\nx.\n\n## Security Considerations\n\nx.\n\n## Observability\n\nx.\n\n## Checklist: Production Readiness\n\nx.\n'.replace(
+        '## What this is',
+        `## ${' '.repeat(10_000)}What this is`,
+      );
+    const result = runAutoFix(content, ['heading-missing']);
+    expect(result).toBe(content);
+  });
+
   it('returns content unchanged for unknown rule', () => {
     const content = '# Title\n';
     const result = runAutoFix(content, ['unknown-rule']);
