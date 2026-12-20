@@ -175,9 +175,11 @@ function fixAddMissingSections(content: string, isSkill: boolean): string {
 
   const existingHeadings = new Set<string>();
   for (const line of content.split('\n')) {
-    const match = line.match(/^##\s+(.+)$/);
-    if (match?.[1] !== undefined) {
-      existingHeadings.add(match[1].trim().toLowerCase());
+    if (!line.startsWith('##')) continue;
+    const heading = line.slice(2);
+    const title = heading.trim();
+    if (heading !== heading.trimStart() && title) {
+      existingHeadings.add(title.toLowerCase());
     }
   }
 

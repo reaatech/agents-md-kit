@@ -7,6 +7,9 @@ on:
       - "skills/**/*.md"
       - "AGENTS.md"
 
+permissions:
+  contents: read
+
 jobs:
   self-lint:
     runs-on: ubuntu-latest
