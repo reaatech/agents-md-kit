@@ -1,5 +1,11 @@
 # @reaatech/agents-markdown
 
+## 2.0.0
+
+### Major Changes
+
+- [#138](https://github.com/reaatech/agents-md-kit/pull/138) [`97540a0`](https://github.com/reaatech/agents-md-kit/commit/97540a091c84be2aa1270ea7b1cfdb1e2f1767ae) Thanks [@reaatech](https://github.com/reaatech)! - Modernize the agents-md-kit toolchain and OIDC release workflow. Restrict generated skill directories and template names to safe single components, treat template context keys literally, and preserve performance checks with Tinybench.
+
 ## 1.0.1
 
 ### Patch Changes
