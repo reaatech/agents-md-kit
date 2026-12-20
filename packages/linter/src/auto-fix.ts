@@ -182,7 +182,7 @@ function fixAddMissingSections(content: string, isSkill: boolean): string {
   }
 
   const missingSections = requiredSections.filter(
-    (section) => !existingHeadings.has(section.toLowerCase())
+    (section) => !existingHeadings.has(section.toLowerCase()),
   );
 
   if (missingSections.length === 0) {

@@ -66,5 +66,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Input validation on all user-provided data
 
 ## [Unreleased]
-
-

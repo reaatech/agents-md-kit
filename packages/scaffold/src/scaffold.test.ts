@@ -70,6 +70,30 @@ describe('scaffold utilities', () => {
     expect(result.errors.length).toBeGreaterThan(0);
   });
 
+  it('rejects skill IDs that escape the output directory', () => {
+    const dir = createTempDir();
+    const outputDir = path.join(dir, 'output');
+    const config = createConfig(outputDir);
+    config.skills = [{ skillId: '../escaped', displayName: 'Escaped', skillType: 'tool' }];
+
+    const result = generateFiles(config);
+    expect(result.errors).toHaveLength(1);
+    expect(result.created).toHaveLength(0);
+    expect(existsSync(outputDir)).toBe(false);
+    expect(existsSync(path.join(dir, 'escaped'))).toBe(false);
+    expect(() => previewGeneration(config)).toThrow('skillId');
+  });
+
+  it('rejects template path traversal', () => {
+    expect(() => loadTemplate('../secret')).toThrow('Template name');
+    expect(() => loadTemplate('nested/template')).toThrow('Template name');
+  });
+
+  it('treats template context keys literally', () => {
+    const result = compileTemplate('{{a.b}} {{axb}}', { 'a.b': 'ok', axb: 'no' });
+    expect(result).toBe('ok no');
+  });
+
   it('compiles template with boolean values', () => {
     const result = compileTemplate('Active: {{active}}', { active: true });
     expect(result).toBe('Active: true');

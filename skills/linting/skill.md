@@ -1,4 +1,5 @@
 ---
+
 skill_id: "linting"
 display_name: "Linting"
 version: "1.0.0"
@@ -14,9 +15,9 @@ Applies style, content, and best-practice linting rules to AGENTS.md and SKILL.m
 
 ## MCP Tools
 
-| Tool | Input Schema | Output | Rate Limit |
-|------|-------------|--------|------------|
-| `lint_agents_md` | `z.object({ filePath: z.string().optional(), content: z.string().optional(), severity: z.enum(['error','warning','info','suggestion']).optional() })` | `{ path: string, findings: Finding[], errorCount: number, warningCount: number, infoCount: number, fixableCount: number }` | 60 RPM |
+| Tool             | Input Schema                                                                                                                                          | Output                                                                                                                     | Rate Limit |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| `lint_agents_md` | `z.object({ filePath: z.string().optional(), content: z.string().optional(), severity: z.enum(['error','warning','info','suggestion']).optional() })` | `{ path: string, findings: Finding[], errorCount: number, warningCount: number, infoCount: number, fixableCount: number }` | 60 RPM     |
 
 ## Usage Examples
 
@@ -24,6 +25,7 @@ Applies style, content, and best-practice linting rules to AGENTS.md and SKILL.m
 
 - **User intent:** Check an AGENTS.md file for style and quality issues
 - **Tool call:**
+
   ```json
   {
     "name": "lint_agents_md",
@@ -34,6 +36,7 @@ Applies style, content, and best-practice linting rules to AGENTS.md and SKILL.m
   }
   ```
 - **Expected response:**
+
   ```json
   {
     "errorCount": 0,
@@ -66,6 +69,7 @@ Applies style, content, and best-practice linting rules to AGENTS.md and SKILL.m
 
 - **User intent:** Automatically fix all fixable linting issues
 - **Tool call:**
+
   ```json
   {
     "name": "lint_agents_md",
@@ -83,48 +87,48 @@ Applies style, content, and best-practice linting rules to AGENTS.md and SKILL.m
 
 ### Style Rules
 
-| Rule ID | Severity | Auto-fix | Description |
-|---------|----------|----------|-------------|
-| `heading-order` | warning | No | Heading levels must not be skipped |
-| `no-code-language` | warning | Yes | Code blocks should specify a language |
-| `trailing-whitespace` | info | Yes | Lines must not have trailing whitespace |
-| `line-too-long` | info | No | Lines must not exceed 120 characters |
-| `table-format` | warning | Yes | Table rows must have consistent column counts |
-| `list-format` | warning | No | List markers must be consistent |
+| Rule ID               | Severity | Auto-fix | Description                                   |
+| --------------------- | -------- | -------- | --------------------------------------------- |
+| `heading-order`       | warning  | No       | Heading levels must not be skipped            |
+| `no-code-language`    | warning  | Yes      | Code blocks should specify a language         |
+| `trailing-whitespace` | info     | Yes      | Lines must not have trailing whitespace       |
+| `line-too-long`       | info     | No       | Lines must not exceed 120 characters          |
+| `table-format`        | warning  | Yes      | Table rows must have consistent column counts |
+| `list-format`         | warning  | No       | List markers must be consistent               |
 
 ### Content Rules
 
-| Rule ID | Severity | Auto-fix | Description |
-|---------|----------|----------|-------------|
-| `heading-missing` | error | Yes | Required section headings must be present |
-| `empty-section` | warning | No | Sections must contain content |
-| `placeholder-text` | warning | No | No TODO/FIXME placeholders |
-| `duplicate-section` | error | No | Section titles must be unique |
-| `broken-skill-ref` | error | No | Referenced skill files must exist |
-| `duplicate-skill-id` | error | No | Skill IDs must be unique |
-| `section-ordering` | warning | No | Sections should follow recommended order |
-| `min-content-length` | warning | No | Sections should have minimum content |
+| Rule ID              | Severity | Auto-fix | Description                               |
+| -------------------- | -------- | -------- | ----------------------------------------- |
+| `heading-missing`    | error    | Yes      | Required section headings must be present |
+| `empty-section`      | warning  | No       | Sections must contain content             |
+| `placeholder-text`   | warning  | No       | No TODO/FIXME placeholders                |
+| `duplicate-section`  | error    | No       | Section titles must be unique             |
+| `broken-skill-ref`   | error    | No       | Referenced skill files must exist         |
+| `duplicate-skill-id` | error    | No       | Skill IDs must be unique                  |
+| `section-ordering`   | warning  | No       | Sections should follow recommended order  |
+| `min-content-length` | warning  | No       | Sections should have minimum content      |
 
 ### Best Practice Rules
 
-| Rule ID | Severity | Auto-fix | Description |
-|---------|----------|----------|-------------|
-| `missing-pii-mention` | warning | No | Security section should mention PII |
-| `missing-observability` | warning | No | Observability section should mention structured logging |
-| `incomplete-examples` | warning | No | Usage examples should include error cases |
-| `missing-mcp-schema` | warning | No | MCP tools should document input schemas |
-| `missing-confidence` | error | No | Agent config must include confidence_threshold |
+| Rule ID                 | Severity | Auto-fix | Description                                             |
+| ----------------------- | -------- | -------- | ------------------------------------------------------- |
+| `missing-pii-mention`   | warning  | No       | Security section should mention PII                     |
+| `missing-observability` | warning  | No       | Observability section should mention structured logging |
+| `incomplete-examples`   | warning  | No       | Usage examples should include error cases               |
+| `missing-mcp-schema`    | warning  | No       | MCP tools should document input schemas                 |
+| `missing-confidence`    | error    | No       | Agent config must include confidence_threshold          |
 
 ## Error Handling
 
 ### Known Failure Modes
 
-| Failure | Cause | Recovery |
-|---------|-------|----------|
-| File not found | Path doesn't exist | Return error with suggestion to check path |
-| Permission denied | No read access | Return error suggesting permission fix |
-| Parse error | Invalid markdown | Return error with line number |
-| Too many files | Directory has 1000+ files | Suggest using filters or patterns |
+| Failure           | Cause                     | Recovery                                   |
+| ----------------- | ------------------------- | ------------------------------------------ |
+| File not found    | Path doesn't exist        | Return error with suggestion to check path |
+| Permission denied | No read access            | Return error suggesting permission fix     |
+| Parse error       | Invalid markdown          | Return error with line number              |
+| Too many files    | Directory has 1000+ files | Suggest using filters or patterns          |
 
 ### Recovery Strategies
 

@@ -33,7 +33,7 @@ export function createMcpServer(): Server {
       capabilities: {
         tools: {},
       },
-    }
+    },
   );
 
   server.setRequestHandler(ListToolsRequestSchema, async () => ({
@@ -73,7 +73,7 @@ export function createMcpServer(): Server {
 }
 
 export async function startMcpServer(
-  transportType: 'stdio' | 'streamable-http' = 'streamable-http'
+  transportType: 'stdio' | 'streamable-http' = 'streamable-http',
 ): Promise<void> {
   const server = createMcpServer();
 

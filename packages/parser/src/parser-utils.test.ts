@@ -49,8 +49,10 @@ describe('parser utilities', () => {
   it('extracts and formats code blocks', () => {
     const blocks = extractCodeBlocks('```ts\nconst token = "sk-12345678901234567890";\n```');
     expect(blocks).toHaveLength(1);
-    expect(mightContainSecret(blocks[0]!)).toBe(true);
-    expect(formatCodeBlock(blocks[0]!)).toContain('```ts');
+    const block = blocks[0];
+    if (!block) throw new Error('Expected a code block');
+    expect(mightContainSecret(block)).toBe(true);
+    expect(formatCodeBlock(block)).toContain('```ts');
     expect(getUniqueLanguages(blocks)).toEqual(['ts']);
     expect(validateCodeBlockLanguages(blocks)[0]?.hasLanguage).toBe(true);
   });
@@ -67,10 +69,12 @@ describe('parser utilities', () => {
     ].join('\n');
 
     const tables = parseTables(markdown);
-    expect(extractColumn(tables[0]!, 'Tool')).toEqual(['echo']);
-    expect(tableToObjects(tables[0]!)).toEqual([{ Tool: 'echo', Output: 'text' }]);
-    expect(validateTableStructure(tables[0]!)[0]?.valid).toBe(true);
-    expect(formatTable(tables[0]!)).toContain('| Tool | Output |');
+    const table = tables[0];
+    if (!table) throw new Error('Expected a table');
+    expect(extractColumn(table, 'Tool')).toEqual(['echo']);
+    expect(tableToObjects(table)).toEqual([{ Tool: 'echo', Output: 'text' }]);
+    expect(validateTableStructure(table)[0]?.valid).toBe(true);
+    expect(formatTable(table)).toContain('| Tool | Output |');
 
     const sections = getSectionsAtLevel(
       [
@@ -90,7 +94,7 @@ describe('parser utilities', () => {
           ],
         },
       ],
-      3
+      3,
     );
     expect(sections[0]?.title).toBe('Child');
     expect(flattenSectionTitles(sections)).toContain('Child');
@@ -113,15 +117,15 @@ describe('parser utilities', () => {
             ],
           },
         ],
-        ['Parent', 'Child']
-      )?.title
+        ['Parent', 'Child'],
+      )?.title,
     ).toBe('Child');
   });
 
   it('covers markdown parser helpers', async () => {
     const document = await parseMarkdown(
       '# Title\n\n## Capability\n\nDoes work.\n\n## MCP Tools\n\n| Tool | Input Schema | Output |\n|---|---|---|\n| run | a | b |',
-      'notes/skills/example.md'
+      'notes/skills/example.md',
     );
     expect(getSectionTitles(document)).toContain('Title');
     expect(findSection(document, 'MCP Tools')).toBeUndefined();

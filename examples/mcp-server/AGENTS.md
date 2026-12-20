@@ -1,4 +1,5 @@
 ---
+
 agent_id: "example-mcp-server"
 display_name: "Example MCP Server"
 version: "1.0.0"
@@ -30,21 +31,21 @@ This is an example MCP server agent that demonstrates the AGENTS.md specificatio
 
 ### Key Components
 
-| Component | Description |
-|-----------|-------------|
-| **MCP Server** | Stdio-based MCP server implementation |
-| **Tool Router** | Routes requests to appropriate skills |
-| **Echo Skill** | Basic echo tool for testing |
+| Component       | Description                                |
+| --------------- | ------------------------------------------ |
+| **MCP Server**  | Stdio-based MCP server implementation      |
+| **Tool Router** | Routes requests to appropriate skills      |
+| **Echo Skill**  | Basic echo tool for testing                |
 | **Utils Skill** | Utility tools (uppercase, lowercase, etc.) |
 
 ## Skill System
 
 MCP server agents use the following skills:
 
-| Skill ID | File | Description |
-|----------|------|-------------|
-| `echo` | `skills/echo/skill.md` | Basic echo and reflection skill |
-| `utils` | `skills/utils/skill.md` | String utility operations |
+| Skill ID | File                    | Description                     |
+| -------- | ----------------------- | ------------------------------- |
+| `echo`   | `skills/echo/skill.md`  | Basic echo and reflection skill |
+| `utils`  | `skills/utils/skill.md` | String utility operations       |
 
 ## MCP Integration
 
@@ -52,11 +53,11 @@ This agent exposes the following MCP tools:
 
 ### Tools
 
-| Tool | Input Schema | Output | Description |
-|------|-------------|--------|-------------|
-| `echo` | `z.object({ message: z.string() })` | `{ echo: string }` | Echo back the input message |
-| `uppercase` | `z.object({ text: z.string() })` | `{ result: string }` | Convert text to uppercase |
-| `lowercase` | `z.object({ text: z.string() })` | `{ result: string }` | Convert text to lowercase |
+| Tool        | Input Schema                        | Output               | Description                 |
+| ----------- | ----------------------------------- | -------------------- | --------------------------- |
+| `echo`      | `z.object({ message: z.string() })` | `{ echo: string }`   | Echo back the input message |
+| `uppercase` | `z.object({ text: z.string() })`    | `{ result: string }` | Convert text to uppercase   |
+| `lowercase` | `z.object({ text: z.string() })`    | `{ result: string }` | Convert text to lowercase   |
 
 ### Example Request
 
@@ -79,11 +80,11 @@ This agent exposes the following MCP tools:
 
 ## Agent Configuration
 
-| Environment Variable | Description | Default |
-|---------------------|-------------|---------|
-| `LOG_LEVEL` | Logging level (debug, info, warn, error) | `info` |
-| `CONFIDENCE_THRESHOLD` | Minimum confidence for responses | `0.8` |
-| `TIMEOUT_MS` | Request timeout in milliseconds | `30000` |
+| Environment Variable   | Description                              | Default |
+| ---------------------- | ---------------------------------------- | ------- |
+| `LOG_LEVEL`            | Logging level (debug, info, warn, error) | `info`  |
+| `CONFIDENCE_THRESHOLD` | Minimum confidence for responses         | `0.8`   |
+| `TIMEOUT_MS`           | Request timeout in milliseconds          | `30000` |
 
 ## Security Considerations
 
@@ -102,12 +103,12 @@ This agent exposes the following MCP tools:
 
 ## Error Handling
 
-| Error Type | Recovery Strategy |
-|------------|-------------------|
+| Error Type               | Recovery Strategy                         |
+| ------------------------ | ----------------------------------------- |
 | Input validation failure | Return descriptive error with suggestions |
-| Tool execution failure | Retry with backoff, then escalate |
-| Timeout | Return partial results if available |
-| Rate limit exceeded | Queue request and process when available |
+| Tool execution failure   | Retry with backoff, then escalate         |
+| Timeout                  | Return partial results if available       |
+| Rate limit exceeded      | Queue request and process when available  |
 
 ## Observability
 
@@ -127,11 +128,11 @@ All operations are logged with structured JSON:
 
 ### Metrics
 
-| Metric | Type | Description |
-|--------|------|-------------|
-| `example_mcp_server.requests.total` | Counter | Total requests processed |
-| `example_mcp_server.requests.duration_ms` | Histogram | Request latency |
-| `example_mcp_server.errors.total` | Counter | Total errors |
+| Metric                                    | Type      | Description              |
+| ----------------------------------------- | --------- | ------------------------ |
+| `example_mcp_server.requests.total`       | Counter   | Total requests processed |
+| `example_mcp_server.requests.duration_ms` | Histogram | Request latency          |
+| `example_mcp_server.errors.total`         | Counter   | Total errors             |
 
 ### Tracing
 

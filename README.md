@@ -57,14 +57,14 @@ pnpm lint
 ## Quick Start
 
 ```typescript
-import { parseMarkdown } from "@reaatech/agents-markdown-parser";
-import { runLintRules } from "@reaatech/agents-markdown-linter";
-import { validate } from "@reaatech/agents-markdown-validator";
-import { generateFiles } from "@reaatech/agents-markdown-scaffold";
-import { reportLintResult } from "@reaatech/agents-markdown-reporter";
+import { parseMarkdown } from '@reaatech/agents-markdown-parser';
+import { runLintRules } from '@reaatech/agents-markdown-linter';
+import { validate } from '@reaatech/agents-markdown-validator';
+import { generateFiles } from '@reaatech/agents-markdown-scaffold';
+import { reportLintResult } from '@reaatech/agents-markdown-reporter';
 
 // Parse an AGENTS.md file
-const doc = await parseMarkdown(content, "./AGENTS.md");
+const doc = await parseMarkdown(content, './AGENTS.md');
 
 // Lint it
 const lintResult = runLintRules(doc);
@@ -78,11 +78,11 @@ if (!validationResult.valid) {
 
 // Scaffold a new agent
 const scaffoldResult = generateFiles({
-  agentType: "mcp",
-  agentId: "my-agent",
-  displayName: "My Agent",
-  outputDir: "./my-agent",
-  skills: [{ skillId: "echo", displayName: "Echo", skillType: "tool" }],
+  agentType: 'mcp',
+  agentId: 'my-agent',
+  displayName: 'My Agent',
+  outputDir: './my-agent',
+  skills: [{ skillId: 'echo', displayName: 'Echo', skillType: 'tool' }],
 });
 ```
 
@@ -90,17 +90,17 @@ See the [`examples/`](./examples/) directory for complete AGENTS.md and SKILL.md
 
 ## Packages
 
-| Package | Description |
-|---------|-------------|
-| [`@reaatech/agents-markdown`](./packages/agents-markdown) | Core domain types, Zod schemas, and shared utilities |
-| [`@reaatech/agents-markdown-parser`](./packages/parser) | Markdown AST parser with YAML frontmatter extraction |
-| [`@reaatech/agents-markdown-validator`](./packages/validator) | Schema validation engine for AGENTS.md and SKILL.md |
-| [`@reaatech/agents-markdown-linter`](./packages/linter) | Style, content, and best-practice linting rules |
-| [`@reaatech/agents-markdown-scaffold`](./packages/scaffold) | Template-based file generator |
-| [`@reaatech/agents-markdown-reporter`](./packages/reporter) | Console, JSON, HTML, and Markdown output reporters |
-| [`@reaatech/agents-markdown-observability`](./packages/observability) | Structured logging and OpenTelemetry metrics |
-| [`@reaatech/agents-markdown-cli`](./packages/cli) | Command-line interface (`agents-md-kit`) |
-| [`@reaatech/agents-markdown-mcp-server`](./packages/mcp-server) | MCP server exposing tools via Model Context Protocol |
+| Package                                                               | Description                                          |
+| --------------------------------------------------------------------- | ---------------------------------------------------- |
+| [`@reaatech/agents-markdown`](./packages/agents-markdown)             | Core domain types, Zod schemas, and shared utilities |
+| [`@reaatech/agents-markdown-parser`](./packages/parser)               | Markdown AST parser with YAML frontmatter extraction |
+| [`@reaatech/agents-markdown-validator`](./packages/validator)         | Schema validation engine for AGENTS.md and SKILL.md  |
+| [`@reaatech/agents-markdown-linter`](./packages/linter)               | Style, content, and best-practice linting rules      |
+| [`@reaatech/agents-markdown-scaffold`](./packages/scaffold)           | Template-based file generator                        |
+| [`@reaatech/agents-markdown-reporter`](./packages/reporter)           | Console, JSON, HTML, and Markdown output reporters   |
+| [`@reaatech/agents-markdown-observability`](./packages/observability) | Structured logging and OpenTelemetry metrics         |
+| [`@reaatech/agents-markdown-cli`](./packages/cli)                     | Command-line interface (`agents-md-kit`)             |
+| [`@reaatech/agents-markdown-mcp-server`](./packages/mcp-server)       | MCP server exposing tools via Model Context Protocol |
 
 ## Documentation
 

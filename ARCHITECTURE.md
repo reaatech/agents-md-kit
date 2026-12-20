@@ -94,30 +94,35 @@ observability (leaf)                                     │
 ## Design Principles
 
 ### 1. Schema-First Validation
+
 - All validation is based on explicit Zod schemas
 - Schemas define the contract for AGENTS.md and SKILL.md files
 - Validation errors reference specific schema rules
 - Schemas are versioned and extensible
 
 ### 2. Helpful Error Messages
+
 - Every error includes line numbers and column positions
 - Suggestions for fixes are provided when possible
 - Context snippets show the problematic content
 - Auto-fix capabilities for common issues
 
 ### 3. Non-Destructive Operations
+
 - Validation never modifies files
 - Linting reports issues without changing content
 - Auto-fix requires explicit user consent
 - Dry-run mode for all operations
 
 ### 4. Fast Feedback
+
 - Validation completes in <1s for typical files
 - Parallel processing for batch operations
 - Turborepo caching for fast incremental builds
 - Co-located tests for rapid feedback loops
 
 ### 5. Extensible Architecture
+
 - Custom lint rules can be added without modifying core
 - Pluggable reporters for custom output formats
 - Template system for scaffold customization
@@ -163,6 +168,7 @@ observability (leaf)                                     │
 ```
 
 **Parser Features:**
+
 - Uses remark for markdown AST generation
 - Preserves line numbers for error reporting
 - Extracts YAML frontmatter separately
@@ -195,6 +201,7 @@ observability (leaf)                                     │
 ```
 
 **Validation Layers:**
+
 1. **Frontmatter validation** — Zod schema for YAML frontmatter
 2. **Section validation** — Required sections present and ordered
 3. **Content validation** — Content quality and completeness
@@ -240,11 +247,13 @@ observability (leaf)                                     │
 ```
 
 **Rule Categories:**
+
 - **Style rules** — Formatting and presentation (6 rules)
 - **Content rules** — Structural and semantic correctness (7 rules)
 - **Best practice rules** — Industry-standard patterns (5 rules)
 
 **Auto-Fix Capabilities:**
+
 - Trailing whitespace removal
 - Heading hierarchy correction
 - Code block language addition
@@ -284,6 +293,7 @@ observability (leaf)                                     │
 ```
 
 **Template Types:**
+
 - **MCP server** — Basic MCP server agent template
 - **Orchestrator** — Multi-agent orchestrator template
 - **Classifier** — Intent classifier agent template
@@ -443,6 +453,7 @@ The `tsconfig.typecheck.json` uses path aliases for cross-package imports, enabl
 ### Secret Detection
 
 The linter includes a `mightContainSecret` check in the parser that detects:
+
 - API key patterns (e.g., `sk-`, `api_key=`, `AKIA`)
 - Private keys (e.g., `-----BEGIN RSA PRIVATE KEY-----`)
 - Tokens (e.g., `ghp_`, `xoxb-`, `Bearer`)
@@ -451,6 +462,7 @@ The linter includes a `mightContainSecret` check in the parser that detects:
 ### PII Detection
 
 The validator flags potential PII in examples:
+
 - Email addresses
 - Phone numbers
 - Social security numbers
@@ -465,23 +477,23 @@ The validator flags potential PII in examples:
 
 Every operation generates OpenTelemetry spans:
 
-| Span | Attributes |
-|------|------------|
-| `agents_md_kit.parse` | file, size, sections |
-| `agents_md_kit.validate` | type (agents/skill), valid |
-| `agents_md_kit.lint` | rules_executed, warnings |
+| Span                     | Attributes                   |
+| ------------------------ | ---------------------------- |
+| `agents_md_kit.parse`    | file, size, sections         |
+| `agents_md_kit.validate` | type (agents/skill), valid   |
+| `agents_md_kit.lint`     | rules_executed, warnings     |
 | `agents_md_kit.scaffold` | agent_type, skills_generated |
 
 ### Metrics
 
-| Metric | Type | Labels | Description |
-|--------|------|--------|-------------|
-| `agents_md_kit.operations.total` | Counter | `operation`, `status` | Total operations |
-| `agents_md_kit.operations.duration_ms` | Histogram | `operation` | Operation latency |
-| `agents_md_kit.validation.errors` | Counter | `file_type` | Validation errors |
-| `agents_md_kit.linting.warnings` | Counter | `rule` | Lint warnings by rule |
-| `agents_md_kit.files.processed` | Counter | — | Files processed |
-| `agents_md_kit.scaffold.generations` | Counter | `agent_type` | Scaffold operations |
+| Metric                                 | Type      | Labels                | Description           |
+| -------------------------------------- | --------- | --------------------- | --------------------- |
+| `agents_md_kit.operations.total`       | Counter   | `operation`, `status` | Total operations      |
+| `agents_md_kit.operations.duration_ms` | Histogram | `operation`           | Operation latency     |
+| `agents_md_kit.validation.errors`      | Counter   | `file_type`           | Validation errors     |
+| `agents_md_kit.linting.warnings`       | Counter   | `rule`                | Lint warnings by rule |
+| `agents_md_kit.files.processed`        | Counter   | —                     | Files processed       |
+| `agents_md_kit.scaffold.generations`   | Counter   | `agent_type`          | Scaffold operations   |
 
 ### Logging
 
@@ -506,16 +518,16 @@ All operations are logged with structured JSON:
 
 ## Failure Modes
 
-| Failure | Detection | Recovery |
-|---------|-----------|----------|
-| File not found | ENOENT error | Report clear error with path |
-| Parse error | YAML/markdown parse failure | Report line number and context |
-| Invalid frontmatter | Zod validation failure | List missing/invalid fields |
-| Missing required section | Section validation failure | Suggest adding section |
-| Circular skill reference | Cross-reference validation | Report circular dependency |
-| Template not found | Template loader failure | Fall back to default template |
-| File write conflict | EEXIST error | Prompt for overwrite confirmation |
-| Memory limit exceeded | File size check | Skip file, report warning |
+| Failure                  | Detection                   | Recovery                          |
+| ------------------------ | --------------------------- | --------------------------------- |
+| File not found           | ENOENT error                | Report clear error with path      |
+| Parse error              | YAML/markdown parse failure | Report line number and context    |
+| Invalid frontmatter      | Zod validation failure      | List missing/invalid fields       |
+| Missing required section | Section validation failure  | Suggest adding section            |
+| Circular skill reference | Cross-reference validation  | Report circular dependency        |
+| Template not found       | Template loader failure     | Fall back to default template     |
+| File write conflict      | EEXIST error                | Prompt for overwrite confirmation |
+| Memory limit exceeded    | File size check             | Skip file, report warning         |
 
 ---
 

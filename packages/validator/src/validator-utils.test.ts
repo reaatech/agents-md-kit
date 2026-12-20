@@ -19,7 +19,7 @@ describe('validator helpers', () => {
       'Something happened',
       { line: 2, column: 4 },
       'Fix it',
-      { type: 'replace', line: 2, content: 'replacement' }
+      { type: 'replace', line: 2, content: 'replacement' },
     );
     const result: ValidationResult = {
       valid: false,
@@ -35,7 +35,7 @@ describe('validator helpers', () => {
     expect(formatFindingsGrouped([finding])).toContain('Warnings');
     expect(formatWithContext(finding, 'line1\nline2\nline3')).toContain('Context');
     expect(createErrorReport([result], { includeContext: true, content: 'a\nb\nc' })).toContain(
-      'SUMMARY'
+      'SUMMARY',
     );
     expect(getAutoFixableFindings([result])).toHaveLength(1);
   });
@@ -47,7 +47,7 @@ describe('validator helpers', () => {
         display_name: 'Agent',
         version: '1.0.0',
         description: 'A valid description',
-      })
+      }),
     ).not.toThrow();
 
     expect(() =>
@@ -57,7 +57,7 @@ describe('validator helpers', () => {
         version: '1.0.0',
         description: 'A valid description',
         category: 'tool',
-      })
+      }),
     ).not.toThrow();
   });
 });

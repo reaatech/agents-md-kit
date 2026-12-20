@@ -1,4 +1,5 @@
 ---
+
 skill_id: "echo"
 display_name: "Echo Skill"
 version: "1.0.0"
@@ -14,10 +15,10 @@ A basic echo skill that reflects input back with optional transformations, usefu
 
 ## MCP Tools
 
-| Tool | Input Schema | Output | Rate Limit |
-|------|-------------|--------|------------|
-| `echo` | `z.object({ message: z.string() })` | `{ echo: string }` | 120 RPM |
-| `reverse` | `z.object({ text: z.string() })` | `{ reversed: string }` | 60 RPM |
+| Tool      | Input Schema                        | Output                 | Rate Limit |
+| --------- | ----------------------------------- | ---------------------- | ---------- |
+| `echo`    | `z.object({ message: z.string() })` | `{ echo: string }`     | 120 RPM    |
+| `reverse` | `z.object({ text: z.string() })`    | `{ reversed: string }` | 60 RPM     |
 
 ### Tool: echo
 
@@ -29,7 +30,7 @@ Reflects the input message back to the caller.
 z.object({
   message: z.string().describe('The message to echo back'),
   uppercase: z.boolean().optional().describe('Convert to uppercase'),
-})
+});
 ```
 
 **Output:**
@@ -50,7 +51,7 @@ Reverses the input text character by character.
 ```typescript
 z.object({
   text: z.string().describe('The text to reverse'),
-})
+});
 ```
 
 **Output:**
@@ -106,11 +107,11 @@ z.object({
 
 ## Error Handling
 
-| Error Type | Cause | Recovery |
-|------------|-------|----------|
+| Error Type         | Cause                  | Recovery                         |
+| ------------------ | ---------------------- | -------------------------------- |
 | `VALIDATION_ERROR` | Empty or invalid input | Return descriptive error message |
-| `RATE_LIMIT_ERROR` | Too many requests | Queue and process later |
-| `INTERNAL_ERROR` | Unexpected failure | Log and return generic error |
+| `RATE_LIMIT_ERROR` | Too many requests      | Queue and process later          |
+| `INTERNAL_ERROR`   | Unexpected failure     | Log and return generic error     |
 
 ### Error Response Format
 
@@ -140,6 +141,7 @@ z.object({
 ### Audit Logging
 
 All skill invocations are logged with:
+
 - Timestamp
 - Skill ID
 - Request ID (for tracing)

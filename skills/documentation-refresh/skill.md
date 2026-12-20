@@ -1,4 +1,5 @@
 ---
+
 skill_id: "documentation-refresh"
 display_name: "Documentation Refresh"
 version: "1.0.0"
@@ -14,9 +15,9 @@ Synchronizes documentation with code changes by validating cross-references, che
 
 ## MCP Tools
 
-| Tool | Input Schema | Output | Rate Limit |
-|------|-------------|--------|------------|
-| `lint_agents_md` | `z.object({ filePath: z.string().optional(), content: z.string().optional(), severity: z.enum(['error','warning','info','suggestion']).optional() })` | `{ path: string, findings: Finding[], errorCount: number, warningCount: number, infoCount: number, fixableCount: number }` | 60 RPM |
+| Tool             | Input Schema                                                                                                                                          | Output                                                                                                                     | Rate Limit |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| `lint_agents_md` | `z.object({ filePath: z.string().optional(), content: z.string().optional(), severity: z.enum(['error','warning','info','suggestion']).optional() })` | `{ path: string, findings: Finding[], errorCount: number, warningCount: number, infoCount: number, fixableCount: number }` | 60 RPM     |
 
 The linting tool validates cross-references (broken skill refs, duplicate skill IDs) and structural issues.
 
@@ -26,6 +27,7 @@ The linting tool validates cross-references (broken skill refs, duplicate skill 
 
 - **User intent:** Check that all skill references in AGENTS.md point to existing files
 - **Tool call:**
+
   ```json
   {
     "name": "lint_agents_md",
@@ -43,6 +45,7 @@ The linting tool validates cross-references (broken skill refs, duplicate skill 
 
 - **User intent:** Ensure example AGENTS.md and SKILL.md files pass validation
 - **CLI command:**
+
   ```bash
   agents-md-kit lint ./examples/ --fail-on info
   agents-md-kit validate ./examples/ --strict
@@ -57,6 +60,7 @@ The linting tool validates cross-references (broken skill refs, duplicate skill 
 - **CLI approach:**
 
   The CLI validates that frontmatter is well-formed. For version consistency across the monorepo, use Changesets:
+
   ```bash
   pnpm changeset status   # View pending changes
   pnpm version-packages   # Apply version bumps (auto-updates all package.json + CHANGELOGs)
@@ -66,25 +70,25 @@ The linting tool validates cross-references (broken skill refs, duplicate skill 
 
 ### Files Monitored
 
-| File | Package | Purpose |
-|------|---------|---------|
-| `AGENTS.md` | Root | Agent instruction file |
-| `ARCHITECTURE.md` | Root | System design deep dive |
-| `README.md` | Root + 9 packages | Package-level documentation |
-| `skills/*/skill.md` | Root | Skill definitions |
-| `examples/*/AGENTS.md` | 5 examples | Reference agents |
-| `examples/*/skills/*/skill.md` | 15 skill files | Reference skills |
+| File                           | Package           | Purpose                     |
+| ------------------------------ | ----------------- | --------------------------- |
+| `AGENTS.md`                    | Root              | Agent instruction file      |
+| `ARCHITECTURE.md`              | Root              | System design deep dive     |
+| `README.md`                    | Root + 9 packages | Package-level documentation |
+| `skills/*/skill.md`            | Root              | Skill definitions           |
+| `examples/*/AGENTS.md`         | 5 examples        | Reference agents            |
+| `examples/*/skills/*/skill.md` | 15 skill files    | Reference skills            |
 
 ## Error Handling
 
 ### Known Failure Modes
 
-| Failure | Cause | Recovery |
-|---------|-------|----------|
-| Broken references | Skills renamed or moved | Update skill references in AGENTS.md |
-| Stale examples | Schema changed, examples not updated | Re-validate and fix examples |
-| Missing sections | Template changed, docs not updated | Run lint to detect missing sections |
-| Version mismatch | Manual version update missed a file | Use changesets for consistent versioning |
+| Failure           | Cause                                | Recovery                                 |
+| ----------------- | ------------------------------------ | ---------------------------------------- |
+| Broken references | Skills renamed or moved              | Update skill references in AGENTS.md     |
+| Stale examples    | Schema changed, examples not updated | Re-validate and fix examples             |
+| Missing sections  | Template changed, docs not updated   | Run lint to detect missing sections      |
+| Version mismatch  | Manual version update missed a file  | Use changesets for consistent versioning |
 
 ### Recovery Strategies
 

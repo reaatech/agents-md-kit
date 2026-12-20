@@ -21,7 +21,7 @@ const inputSchema = z.object({
         displayName: z.string(),
         skillType: z.enum(['tool', 'orchestration', 'evaluation', 'routing']),
         description: z.string().optional(),
-      })
+      }),
     )
     .optional(),
 });

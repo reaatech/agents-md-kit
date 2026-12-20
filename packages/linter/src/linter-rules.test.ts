@@ -61,7 +61,7 @@ describe('auto-fix', () => {
     const result = runAutoFix(content, ['no-code-language']);
     expect(result).toContain('```text');
     expect(result.indexOf('```text')).toBeLessThan(
-      result.indexOf('```', result.indexOf('```text') + 10)
+      result.indexOf('```', result.indexOf('```text') + 10),
     );
   });
 

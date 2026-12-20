@@ -34,12 +34,12 @@ import {
   reportMarkdownLintResult,
   generateHtmlReport,
   writeHtmlReport,
-} from "@reaatech/agents-markdown-reporter";
+} from '@reaatech/agents-markdown-reporter';
 import {
   reportValidationResult,
   reportJsonValidationResult,
   reportMarkdownValidationResult,
-} from "@reaatech/agents-markdown-reporter";
+} from '@reaatech/agents-markdown-reporter';
 
 // Console output (colorized, for CLI users)
 console.log(reportLintResult(lintResult));
@@ -48,7 +48,7 @@ console.log(reportLintResult(lintResult));
 process.stdout.write(reportJsonLintResult(lintResults));
 
 // HTML report to file (for build artifacts)
-await writeHtmlReport(results, "./lint-report.html", { title: "Lint Results" });
+await writeHtmlReport(results, './lint-report.html', { title: 'Lint Results' });
 
 // Markdown report (for GitHub PR comments)
 const md = reportMarkdownLintResult(lintResult);
@@ -58,11 +58,11 @@ const md = reportMarkdownLintResult(lintResult);
 
 ### Console Reporter
 
-| Function | Description |
-|----------|-------------|
-| `reportLintResult(result, options?)` | Colorized lint output with severity counts |
-| `reportValidationResult(result)` | Colorized validation output |
-| `reportScaffoldResult(created, skipped, errors)` | Scaffold operation summary |
+| Function                                         | Description                                |
+| ------------------------------------------------ | ------------------------------------------ |
+| `reportLintResult(result, options?)`             | Colorized lint output with severity counts |
+| `reportValidationResult(result)`                 | Colorized validation output                |
+| `reportScaffoldResult(created, skipped, errors)` | Scaffold operation summary                 |
 
 ### JSON Reporter
 
@@ -82,7 +82,7 @@ interface LintJsonOutput {
 interface ValidationJsonOutput {
   schemaVersion: string;
   path: string;
-  type: "agents" | "skill";
+  type: 'agents' | 'skill';
   valid: boolean;
   errorCount: number;
   warningCount: number;
@@ -94,38 +94,38 @@ interface ValidationJsonOutput {
 }
 ```
 
-| Function | Description |
-|----------|-------------|
-| `reportJsonLintResult(results)` | Serialize lint results to JSON string |
+| Function                              | Description                                 |
+| ------------------------------------- | ------------------------------------------- |
+| `reportJsonLintResult(results)`       | Serialize lint results to JSON string       |
 | `reportJsonValidationResult(results)` | Serialize validation results to JSON string |
-| `lintToJson(result)` | Convert to `LintJsonOutput` object |
-| `validationToJson(result)` | Convert to `ValidationJsonOutput` object |
+| `lintToJson(result)`                  | Convert to `LintJsonOutput` object          |
+| `validationToJson(result)`            | Convert to `ValidationJsonOutput` object    |
 
 ### HTML Reporter
 
-| Function | Description |
-|----------|-------------|
-| `reportHtmlLintResult(results)` | Generate full HTML document |
-| `generateHtmlReport(results, options?)` | Generate HTML with optional title |
-| `writeHtmlReport(results, outputPath, options?)` | Write HTML to file |
+| Function                                         | Description                       |
+| ------------------------------------------------ | --------------------------------- |
+| `reportHtmlLintResult(results)`                  | Generate full HTML document       |
+| `generateHtmlReport(results, options?)`          | Generate HTML with optional title |
+| `writeHtmlReport(results, outputPath, options?)` | Write HTML to file                |
 
 ### Markdown Reporter
 
-| Function | Description |
-|----------|-------------|
-| `reportMarkdownLintResult(results)` | Generate markdown for one or more lint results |
+| Function                                  | Description                                          |
+| ----------------------------------------- | ---------------------------------------------------- |
+| `reportMarkdownLintResult(results)`       | Generate markdown for one or more lint results       |
 | `reportMarkdownValidationResult(results)` | Generate markdown for one or more validation results |
-| `reportLintAsMarkdown(result)` | Single-result markdown table + bullet list |
-| `reportValidationAsMarkdown(result)` | Single-result markdown table + bullet list |
+| `reportLintAsMarkdown(result)`            | Single-result markdown table + bullet list           |
+| `reportValidationAsMarkdown(result)`      | Single-result markdown table + bullet list           |
 
 ### Format Reference
 
-| Format | Primary Export | Use Case |
-|--------|---------------|----------|
-| Console | `reportLintResult` | CLI output |
-| JSON | `reportJsonLintResult` | CI/CD pipelines, programmatic consumers |
-| HTML | `reportHtmlLintResult` / `writeHtmlReport` | Build artifacts, interactive review |
-| Markdown | `reportMarkdownLintResult` | GitHub PR comments, changelog entries |
+| Format   | Primary Export                             | Use Case                                |
+| -------- | ------------------------------------------ | --------------------------------------- |
+| Console  | `reportLintResult`                         | CLI output                              |
+| JSON     | `reportJsonLintResult`                     | CI/CD pipelines, programmatic consumers |
+| HTML     | `reportHtmlLintResult` / `writeHtmlReport` | Build artifacts, interactive review     |
+| Markdown | `reportMarkdownLintResult`                 | GitHub PR comments, changelog entries   |
 
 ## Related Packages
 

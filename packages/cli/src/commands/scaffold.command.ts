@@ -19,7 +19,7 @@ export function scaffoldCommand(program: Command): void {
     .option(
       '--agent-type <type>',
       'Agent type (mcp, orchestrator, classifier, router, evaluator)',
-      'mcp'
+      'mcp',
     )
     .option('--description <desc>', 'Agent description')
     .option('--version <version>', 'Agent version', '1.0.0')
@@ -38,12 +38,12 @@ export function scaffoldCommand(program: Command): void {
           skills: string;
           dryRun: boolean;
           overwrite: boolean;
-        }
+        },
       ) => {
         const outputDir = path.resolve(output);
         if (!options.dryRun && !options.overwrite && (await hasVisibleFiles(outputDir))) {
           throw new Error(
-            `Output directory is not empty: ${outputDir}. Use --overwrite to replace files.`
+            `Output directory is not empty: ${outputDir}. Use --overwrite to replace files.`,
           );
         }
 
@@ -63,13 +63,13 @@ export function scaffoldCommand(program: Command): void {
           errors: Array<{ path: string; error: string }>;
         };
         process.stdout.write(
-          `${reportScaffoldResult(generated.created, generated.skipped, generated.errors)}\n`
+          `${reportScaffoldResult(generated.created, generated.skipped, generated.errors)}\n`,
         );
 
         if (generated.errors.length > 0) {
           process.exit(1);
         }
-      }
+      },
     );
 }
 
@@ -83,7 +83,7 @@ function buildScaffoldConfig(
     version: string;
     skills: string;
     overwrite: boolean;
-  }
+  },
 ): ScaffoldConfig {
   const skills = options.skills
     .split(',')

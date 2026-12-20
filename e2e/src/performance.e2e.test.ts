@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { runLintRules } from '@reaatech/agents-markdown-linter';
 import { parseMarkdown } from '@reaatech/agents-markdown-parser';
 import { validate } from '@reaatech/agents-markdown-validator';
-import { bench, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = resolve(__filename, '..');
@@ -140,28 +140,4 @@ function example{n}() {{
       expect(duration).toBeLessThan(5000);
     });
   });
-
-  if (process.env.VITEST_BENCH === '1') {
-    bench('parse small markdown', async () => {
-      const content = '# Test\n\n## What this is\n\nSimple test content.';
-      await parseMarkdown(content, 'test.md');
-    });
-
-    bench('parse medium markdown (10KB)', async () => {
-      const content = generateLargeMarkdown(10);
-      await parseMarkdown(content, 'medium-test.md');
-    });
-
-    bench('lint small markdown', async () => {
-      const content = '# Test\n\n## What this is\n\nSimple test content.';
-      const document = await parseMarkdown(content, 'test.md');
-      runLintRules(document);
-    });
-
-    bench('validate small markdown', async () => {
-      const content = '# Test\n\n## What this is\n\nSimple test content.';
-      const document = await parseMarkdown(content, 'test.md');
-      validate(document, { strict: false });
-    });
-  }
 });

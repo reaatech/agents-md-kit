@@ -27,17 +27,17 @@ pnpm add @reaatech/agents-markdown
 ## Quick Start
 
 ```typescript
-import type { AgentsMdDocument, ValidationResult } from "@reaatech/agents-markdown";
-import { AgentsMdFrontmatterSchema, VERSION } from "@reaatech/agents-markdown";
-import { assertNever, groupBy, randomId } from "@reaatech/agents-markdown";
+import type { AgentsMdDocument, ValidationResult } from '@reaatech/agents-markdown';
+import { AgentsMdFrontmatterSchema, VERSION } from '@reaatech/agents-markdown';
+import { assertNever, groupBy, randomId } from '@reaatech/agents-markdown';
 
 // Validate frontmatter with Zod
 const parsed = AgentsMdFrontmatterSchema.safeParse({
-  agent_id: "my-agent",
-  display_name: "My Agent",
-  version: "1.0.0",
-  description: "An example agent",
-  type: "mcp",
+  agent_id: 'my-agent',
+  display_name: 'My Agent',
+  version: '1.0.0',
+  description: 'An example agent',
+  type: 'mcp',
 });
 
 if (!parsed.success) {
@@ -75,7 +75,7 @@ Returned by validators in [@reaatech/agents-markdown-validator](https://www.npmj
 ```typescript
 interface ValidationResult {
   valid: boolean;
-  type: "agents" | "skill";
+  type: 'agents' | 'skill';
   path: string;
   errors: Finding[];
   warnings: Finding[];
@@ -87,26 +87,26 @@ interface ValidationResult {
 
 Returned by `runLintRules` in [@reaatech/agents-markdown-linter](https://www.npmjs.com/package/@reaatech/agents-markdown-linter).
 
-| Property | Type | Description |
-|----------|------|-------------|
-| `path` | `string` | File path being linted |
-| `findings` | `Finding[]` | All findings across all rules |
-| `errorCount` | `number` | Number of error-severity findings |
-| `warningCount` | `number` | Number of warning-severity findings |
-| `infoCount` | `number` | Number of info-severity findings |
-| `fixableCount` | `number` | Number of auto-fixable findings |
+| Property       | Type        | Description                         |
+| -------------- | ----------- | ----------------------------------- |
+| `path`         | `string`    | File path being linted              |
+| `findings`     | `Finding[]` | All findings across all rules       |
+| `errorCount`   | `number`    | Number of error-severity findings   |
+| `warningCount` | `number`    | Number of warning-severity findings |
+| `infoCount`    | `number`    | Number of info-severity findings    |
+| `fixableCount` | `number`    | Number of auto-fixable findings     |
 
 ### `Finding`
 
-| Property | Type | Required | Description |
-|----------|------|----------|-------------|
-| `rule` | `string` | Yes | Rule identifier |
-| `severity` | `Severity` | Yes | `"error" \| "warning" \| "info" \| "suggestion"` |
-| `message` | `string` | Yes | Human-readable description |
-| `location` | `ErrorLocation` | No | Line/column in source |
-| `suggestion` | `string` | No | Suggested fix text |
-| `autoFixable` | `boolean` | No | Whether an auto-fix exists |
-| `fix` | `unknown` | No | Fix payload for auto-fix engine |
+| Property      | Type            | Required | Description                                      |
+| ------------- | --------------- | -------- | ------------------------------------------------ |
+| `rule`        | `string`        | Yes      | Rule identifier                                  |
+| `severity`    | `Severity`      | Yes      | `"error" \| "warning" \| "info" \| "suggestion"` |
+| `message`     | `string`        | Yes      | Human-readable description                       |
+| `location`    | `ErrorLocation` | No       | Line/column in source                            |
+| `suggestion`  | `string`        | No       | Suggested fix text                               |
+| `autoFixable` | `boolean`       | No       | Whether an auto-fix exists                       |
+| `fix`         | `unknown`       | No       | Fix payload for auto-fix engine                  |
 
 ### `ScaffoldConfig`
 
@@ -127,37 +127,37 @@ interface ScaffoldConfig {
 
 All Zod schemas are exported as named consts. Inferred types are exported alongside them.
 
-| Schema | Inferred Type | Validates |
-|--------|---------------|-----------|
+| Schema                      | Inferred Type         | Validates                                                                      |
+| --------------------------- | --------------------- | ------------------------------------------------------------------------------ |
 | `AgentsMdFrontmatterSchema` | `AgentsMdFrontmatter` | YAML frontmatter fields (`agent_id`, `display_name`, `version`, `description`) |
-| `SkillMdFrontmatterSchema` | `SkillMdFrontmatter` | YAML frontmatter fields (`skill_id`, `display_name`, `version`, `description`) |
-| `AgentsMdSchema` | `AgentsMdValidation` | Full AGENTS.md structure with required sections |
-| `SkillMdSchema` | `SkillMdValidation` | Full SKILL.md structure with required sections |
-| `McpToolSchema` | `McpTool` | MCP tool definition (`name`, `inputSchema`, `output`, `rateLimit`) |
-| `SkillReferenceSchema` | `SkillReference` | Skill reference (`skillId`, `path`) |
-| `SectionSchema` | `SchemaSection` | Section heading metadata |
+| `SkillMdFrontmatterSchema`  | `SkillMdFrontmatter`  | YAML frontmatter fields (`skill_id`, `display_name`, `version`, `description`) |
+| `AgentsMdSchema`            | `AgentsMdValidation`  | Full AGENTS.md structure with required sections                                |
+| `SkillMdSchema`             | `SkillMdValidation`   | Full SKILL.md structure with required sections                                 |
+| `McpToolSchema`             | `McpTool`             | MCP tool definition (`name`, `inputSchema`, `output`, `rateLimit`)             |
+| `SkillReferenceSchema`      | `SkillReference`      | Skill reference (`skillId`, `path`)                                            |
+| `SectionSchema`             | `SchemaSection`       | Section heading metadata                                                       |
 
 ### Utilities
 
-| Function | Signature | Description |
-|----------|-----------|-------------|
-| `assertNever` | `(x: never) => never` | Exhaustive switch guard |
-| `delay` | `(ms: number) => Promise<void>` | `setTimeout` wrapper |
-| `randomId` | `() => string` | `crypto.randomUUID()` |
-| `sanitizePath` | `(path: string) => string` | Backslash to forward slash |
-| `normalizeLineEndings` | `(text: string) => string` | `\r\n` → `\n` |
-| `truncate` | `(text: string, max: number) => string` | Truncate with `...` |
-| `debounce` | `(fn: Function, ms: number) => Function` | Generic debounce |
-| `groupBy` | `<T, K>(arr: T[], fn: (item: T) => K) => Record<K, T[]>` | Generic groupBy |
+| Function               | Signature                                                | Description                |
+| ---------------------- | -------------------------------------------------------- | -------------------------- |
+| `assertNever`          | `(x: never) => never`                                    | Exhaustive switch guard    |
+| `delay`                | `(ms: number) => Promise<void>`                          | `setTimeout` wrapper       |
+| `randomId`             | `() => string`                                           | `crypto.randomUUID()`      |
+| `sanitizePath`         | `(path: string) => string`                               | Backslash to forward slash |
+| `normalizeLineEndings` | `(text: string) => string`                               | `\r\n` → `\n`              |
+| `truncate`             | `(text: string, max: number) => string`                  | Truncate with `...`        |
+| `debounce`             | `(fn: Function, ms: number) => Function`                 | Generic debounce           |
+| `groupBy`              | `<T, K>(arr: T[], fn: (item: T) => K) => Record<K, T[]>` | Generic groupBy            |
 
 ### Type Aliases
 
-| Type | Values |
-|------|--------|
-| `Severity` | `"error" \| "warning" \| "info" \| "suggestion"` |
-| `AgentType` | `"mcp" \| "orchestrator" \| "classifier" \| "router" \| "evaluator"` |
-| `SkillType` | `"tool" \| "orchestration" \| "evaluation" \| "routing"` |
-| `OutputFormat` | `"console" \| "json" \| "html" \| "markdown"` |
+| Type           | Values                                                               |
+| -------------- | -------------------------------------------------------------------- |
+| `Severity`     | `"error" \| "warning" \| "info" \| "suggestion"`                     |
+| `AgentType`    | `"mcp" \| "orchestrator" \| "classifier" \| "router" \| "evaluator"` |
+| `SkillType`    | `"tool" \| "orchestration" \| "evaluation" \| "routing"`             |
+| `OutputFormat` | `"console" \| "json" \| "html" \| "markdown"`                        |
 
 ## Related Packages
 

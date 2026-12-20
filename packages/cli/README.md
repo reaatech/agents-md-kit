@@ -72,71 +72,71 @@ import {
   findMarkdownFiles,
   filterLintResult,
   pathIsDirectory,
-} from "@reaatech/agents-markdown-cli";
+} from '@reaatech/agents-markdown-cli';
 ```
 
 #### File Operations
 
-| Function | Signature | Description |
-|----------|-----------|-------------|
-| `parseFile` | `(filePath: string) => Promise<Document>` | Parse a file into a document |
-| `lintFile` | `(filePath: string) => Promise<LintResult>` | Lint a single file |
-| `lintDirectory` | `(dirPath: string) => Promise<LintResult[]>` | Lint all markdown files in a directory |
-| `validateFile` | `(filePath: string, strict?: boolean) => Promise<ValidationResult>` | Validate a single file |
-| `validateDirectory` | `(dirPath: string, strict?: boolean) => Promise<ValidationResult[]>` | Validate all markdown files in a directory |
-| `scaffoldAgent` | `(config: ScaffoldConfig, dryRun?: boolean) => GenerateResult` | Generate agent files |
-| `applyFixesToFile` | `(filePath: string, ruleIds: string[]) => Promise<{original, fixed}>` | Apply auto-fixes to a file |
-| `findMarkdownFiles` | `(dirPath: string) => Promise<string[]>` | Recursive markdown file discovery |
-| `filterLintResult` | `(result: LintResult, minSeverity: Severity) => LintResult` | Filter findings by severity threshold |
-| `pathIsDirectory` | `(path: string) => Promise<boolean>` | Check if a path is a directory |
+| Function            | Signature                                                             | Description                                |
+| ------------------- | --------------------------------------------------------------------- | ------------------------------------------ |
+| `parseFile`         | `(filePath: string) => Promise<Document>`                             | Parse a file into a document               |
+| `lintFile`          | `(filePath: string) => Promise<LintResult>`                           | Lint a single file                         |
+| `lintDirectory`     | `(dirPath: string) => Promise<LintResult[]>`                          | Lint all markdown files in a directory     |
+| `validateFile`      | `(filePath: string, strict?: boolean) => Promise<ValidationResult>`   | Validate a single file                     |
+| `validateDirectory` | `(dirPath: string, strict?: boolean) => Promise<ValidationResult[]>`  | Validate all markdown files in a directory |
+| `scaffoldAgent`     | `(config: ScaffoldConfig, dryRun?: boolean) => GenerateResult`        | Generate agent files                       |
+| `applyFixesToFile`  | `(filePath: string, ruleIds: string[]) => Promise<{original, fixed}>` | Apply auto-fixes to a file                 |
+| `findMarkdownFiles` | `(dirPath: string) => Promise<string[]>`                              | Recursive markdown file discovery          |
+| `filterLintResult`  | `(result: LintResult, minSeverity: Severity) => LintResult`           | Filter findings by severity threshold      |
+| `pathIsDirectory`   | `(path: string) => Promise<boolean>`                                  | Check if a path is a directory             |
 
 ### Exit Codes
 
-| Code | Meaning |
-|------|---------|
-| `0` | All checks passed (no errors, no warnings above threshold) |
-| `1` | Validation errors found |
-| `2` | Lint warnings found (with `--fail-on warning`) |
-| `3` | Execution error (file not found, parse error, internal failure) |
+| Code | Meaning                                                         |
+| ---- | --------------------------------------------------------------- |
+| `0`  | All checks passed (no errors, no warnings above threshold)      |
+| `1`  | Validation errors found                                         |
+| `2`  | Lint warnings found (with `--fail-on warning`)                  |
+| `3`  | Execution error (file not found, parse error, internal failure) |
 
 ### CLI Options
 
 #### `lint`
 
-| Option | Type | Description |
-|--------|------|-------------|
-| `--format` | `console \| json \| html \| markdown` | Output format (default: `console`) |
-| `--output` | `string` | Write output to file |
-| `--fail-on` | `error \| warning \| info` | Minimum severity to fail on (default: `error`) |
+| Option      | Type                                  | Description                                    |
+| ----------- | ------------------------------------- | ---------------------------------------------- |
+| `--format`  | `console \| json \| html \| markdown` | Output format (default: `console`)             |
+| `--output`  | `string`                              | Write output to file                           |
+| `--fail-on` | `error \| warning \| info`            | Minimum severity to fail on (default: `error`) |
 
 #### `validate`
 
-| Option | Type | Description |
-|--------|------|-------------|
-| `--strict` | `boolean` | Fail on warnings in addition to errors |
-| `--format` | `console \| json \| markdown` | Output format |
-| `--output` | `string` | Write output to file |
+| Option     | Type                          | Description                            |
+| ---------- | ----------------------------- | -------------------------------------- |
+| `--strict` | `boolean`                     | Fail on warnings in addition to errors |
+| `--format` | `console \| json \| markdown` | Output format                          |
+| `--output` | `string`                      | Write output to file                   |
 
 #### `scaffold`
 
-| Option | Type | Required | Description |
-|--------|------|----------|-------------|
-| `--agent-id` | `string` | Yes | Agent identifier |
-| `--display-name` | `string` | Yes | Human-readable name |
-| `--agent-type` | `mcp \| orchestrator \| classifier \| router \| evaluator` | Yes | Agent type |
-| `--description` | `string` | No | Agent description |
-| `--version` | `string` | No | Version string (default: `1.0.0`) |
-| `--output-dir` | `string` | Yes | Output directory |
-| `--overwrite` | `boolean` | No | Overwrite existing files |
-| `--skills` | `string` | No | Comma-separated skill IDs |
+| Option           | Type                                                       | Required | Description                       |
+| ---------------- | ---------------------------------------------------------- | -------- | --------------------------------- |
+| `--agent-id`     | `string`                                                   | Yes      | Agent identifier                  |
+| `--display-name` | `string`                                                   | Yes      | Human-readable name               |
+| `--agent-type`   | `mcp \| orchestrator \| classifier \| router \| evaluator` | Yes      | Agent type                        |
+| `--description`  | `string`                                                   | No       | Agent description                 |
+| `--version`      | `string`                                                   | No       | Version string (default: `1.0.0`) |
+| `--output-dir`   | `string`                                                   | Yes      | Output directory                  |
+| `--overwrite`    | `boolean`                                                  | No       | Overwrite existing files          |
+| `--skills`       | `string`                                                   | No       | Comma-separated skill IDs         |
 
 #### `format`
 
-| Option | Type | Description |
-|--------|------|-------------|
-| `--fix` | `boolean` | Apply fixes (default: off, dry-run only) |
-| `--dry-run` | `boolean` | Preview fixes without writing |
-| `--rules` | `string` | Comma-separated rule IDs to fix (default: all fixable) |
+| Option      | Type      | Description                                            |
+| ----------- | --------- | ------------------------------------------------------ |
+| `--fix`     | `boolean` | Apply fixes (default: off, dry-run only)               |
+| `--dry-run` | `boolean` | Preview fixes without writing                          |
+| `--rules`   | `string`  | Comma-separated rule IDs to fix (default: all fixable) |
 
 ## CI/CD Integration
 

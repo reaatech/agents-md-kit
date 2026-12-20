@@ -1,4 +1,5 @@
 ---
+
 skill_id: "scaffolding"
 display_name: "Scaffolding"
 version: "1.0.0"
@@ -14,9 +15,9 @@ Generates AGENTS.md and SKILL.md files from Handlebars templates, creating a com
 
 ## MCP Tools
 
-| Tool | Input Schema | Output | Rate Limit |
-|------|-------------|--------|------------|
-| `scaffold_agent` | `z.object({ agentId: z.string(), displayName: z.string(), agentType: z.enum(['mcp','orchestrator','classifier','router','evaluator']), outputDir: z.string(), description: z.string().optional(), version: z.string().optional(), overwrite: z.boolean().optional(), skills: z.array(z.object({ skillId: z.string(), displayName: z.string(), skillType: z.enum(['tool','orchestration','evaluation','routing']), description: z.string().optional() })).optional() })` | `{ created: string[], skipped: string[], errors: string[] }` | 30 RPM |
+| Tool             | Input Schema                                                                                                                                                                                                                                                                                                                                                                                                                                                            | Output                                                       | Rate Limit |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ---------- |
+| `scaffold_agent` | `z.object({ agentId: z.string(), displayName: z.string(), agentType: z.enum(['mcp','orchestrator','classifier','router','evaluator']), outputDir: z.string(), description: z.string().optional(), version: z.string().optional(), overwrite: z.boolean().optional(), skills: z.array(z.object({ skillId: z.string(), displayName: z.string(), skillType: z.enum(['tool','orchestration','evaluation','routing']), description: z.string().optional() })).optional() })` | `{ created: string[], skipped: string[], errors: string[] }` | 30 RPM     |
 
 ## Usage Examples
 
@@ -24,6 +25,7 @@ Generates AGENTS.md and SKILL.md files from Handlebars templates, creating a com
 
 - **User intent:** Create a new MCP server agent with standard skills
 - **Tool call:**
+
   ```json
   {
     "name": "scaffold_agent",
@@ -41,6 +43,7 @@ Generates AGENTS.md and SKILL.md files from Handlebars templates, creating a com
   }
   ```
 - **Expected response:**
+
   ```json
   {
     "created": [
@@ -57,6 +60,7 @@ Generates AGENTS.md and SKILL.md files from Handlebars templates, creating a com
 
 - **User intent:** Preview what would be generated without writing files
 - **Use the CLI:**
+
   ```bash
   agents-md-kit scaffold \
     --agent-id my-orchestrator \
@@ -73,17 +77,15 @@ Generates AGENTS.md and SKILL.md files from Handlebars templates, creating a com
 ### Example 3: Scaffold with library API
 
 ```typescript
-import { generateFiles, previewGeneration } from "@reaatech/agents-markdown-scaffold";
+import { generateFiles, previewGeneration } from '@reaatech/agents-markdown-scaffold';
 
 const config = {
-  agentType: "mcp",
-  agentId: "my-agent",
-  displayName: "My Agent",
-  outputDir: "./my-agent",
+  agentType: 'mcp',
+  agentId: 'my-agent',
+  displayName: 'My Agent',
+  outputDir: './my-agent',
   overwrite: false,
-  skills: [
-    { skillId: "echo", displayName: "Echo", skillType: "tool" },
-  ],
+  skills: [{ skillId: 'echo', displayName: 'Echo', skillType: 'tool' }],
 };
 
 // Dry-run preview
@@ -108,12 +110,12 @@ outputDir/
 
 ### Known Failure Modes
 
-| Failure | Cause | Recovery |
-|---------|-------|----------|
-| Directory exists | Output directory already has files | Skip existing files, report in skipped |
-| Invalid agentId | Contains invalid characters | Return error with valid format suggestion |
-| Permission denied | No write access to directory | Return error suggesting permission fix |
-| Invalid agentType | Not a recognized agent type | Return error with valid type list |
+| Failure           | Cause                              | Recovery                                  |
+| ----------------- | ---------------------------------- | ----------------------------------------- |
+| Directory exists  | Output directory already has files | Skip existing files, report in skipped    |
+| Invalid agentId   | Contains invalid characters        | Return error with valid format suggestion |
+| Permission denied | No write access to directory       | Return error suggesting permission fix    |
+| Invalid agentType | Not a recognized agent type        | Return error with valid type list         |
 
 ### Recovery Strategies
 

@@ -1,4 +1,5 @@
 ---
+
 agent_id: "example-classifier"
 display_name: "Example Intent Classifier"
 version: "1.0.0"
@@ -35,22 +36,22 @@ This is an example classifier agent that demonstrates how to analyze input text 
 
 ### Key Components
 
-| Component | Description |
-|-----------|-------------|
-| **Classifier** | Main intent classification logic |
-| **Intent Analyzer** | Determines the primary intent from input |
-| **Confidence Scorer** | Calculates confidence in the classification |
-| **Ambiguity Detector** | Identifies ambiguous or unclear inputs |
+| Component              | Description                                 |
+| ---------------------- | ------------------------------------------- |
+| **Classifier**         | Main intent classification logic            |
+| **Intent Analyzer**    | Determines the primary intent from input    |
+| **Confidence Scorer**  | Calculates confidence in the classification |
+| **Ambiguity Detector** | Identifies ambiguous or unclear inputs      |
 
 ## Skill System
 
 Classifier agents use the following skills:
 
-| Skill ID | File | Description |
-|----------|------|-------------|
+| Skill ID                | File                                    | Description                  |
+| ----------------------- | --------------------------------------- | ---------------------------- |
 | `intent-classification` | `skills/intent-classification/skill.md` | Primary intent determination |
-| `confidence-scoring` | `skills/confidence-scoring/skill.md` | Confidence calculation |
-| `ambiguity-detection` | `skills/ambiguity-detection/skill.md` | Ambiguity identification |
+| `confidence-scoring`    | `skills/confidence-scoring/skill.md`    | Confidence calculation       |
+| `ambiguity-detection`   | `skills/ambiguity-detection/skill.md`   | Ambiguity identification     |
 
 ## MCP Integration
 
@@ -58,11 +59,11 @@ This agent exposes the following MCP tools:
 
 ### Tools
 
-| Tool | Input Schema | Output | Description |
-|------|-------------|--------|-------------|
-| `classify` | `z.object({ text: z.string(), context: z.object().optional() })` | `{ intent: string, confidence: number, alternatives: array }` | Classify input text |
-| `batch_classify` | `z.object({ texts: z.array(z.string()) })` | `{ results: array }` | Classify multiple texts |
-| `get_intent_schema` | `z.object({ intent: z.string() })` | `{ schema: object, examples: array }` | Get intent definition |
+| Tool                | Input Schema                                                     | Output                                                        | Description             |
+| ------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------- | ----------------------- |
+| `classify`          | `z.object({ text: z.string(), context: z.object().optional() })` | `{ intent: string, confidence: number, alternatives: array }` | Classify input text     |
+| `batch_classify`    | `z.object({ texts: z.array(z.string()) })`                       | `{ results: array }`                                          | Classify multiple texts |
+| `get_intent_schema` | `z.object({ intent: z.string() })`                               | `{ schema: object, examples: array }`                         | Get intent definition   |
 
 ### Example Request
 
@@ -95,12 +96,12 @@ This agent exposes the following MCP tools:
 
 ## Agent Configuration
 
-| Environment Variable | Description | Default |
-|---------------------|-------------|---------|
-| `LOG_LEVEL` | Logging level (debug, info, warn, error) | `info` |
-| `CONFIDENCE_THRESHOLD` | Minimum confidence for auto-classification | `0.8` |
-| `AMBIGUITY_THRESHOLD` | Score above which input is considered ambiguous | `0.5` |
-| `MAX_ALTERNATIVES` | Maximum alternative intents to return | `3` |
+| Environment Variable   | Description                                     | Default |
+| ---------------------- | ----------------------------------------------- | ------- |
+| `LOG_LEVEL`            | Logging level (debug, info, warn, error)        | `info`  |
+| `CONFIDENCE_THRESHOLD` | Minimum confidence for auto-classification      | `0.8`   |
+| `AMBIGUITY_THRESHOLD`  | Score above which input is considered ambiguous | `0.5`   |
+| `MAX_ALTERNATIVES`     | Maximum alternative intents to return           | `3`     |
 
 ## Security Considerations
 
@@ -118,12 +119,12 @@ This agent exposes the following MCP tools:
 
 ## Error Handling
 
-| Error Type | Recovery Strategy |
-|------------|-------------------|
-| Input too long | Truncate and classify with warning |
+| Error Type      | Recovery Strategy                            |
+| --------------- | -------------------------------------------- |
+| Input too long  | Truncate and classify with warning           |
 | Ambiguous input | Return low confidence, suggest clarification |
-| Unknown intent | Return "unknown" intent with alternatives |
-| Model error | Fall back to keyword-based classification |
+| Unknown intent  | Return "unknown" intent with alternatives    |
+| Model error     | Fall back to keyword-based classification    |
 
 ## Observability
 
@@ -143,12 +144,12 @@ This agent exposes the following MCP tools:
 
 ### Metrics
 
-| Metric | Type | Description |
-|--------|------|-------------|
-| `classifier.requests.total` | Counter | Total classification requests |
-| `classifier.requests.duration_ms` | Histogram | Classification latency |
-| `classifier.confidence.score` | Histogram | Confidence score distribution |
-| `classifier.intents.detected` | Counter | Intent detection counts |
+| Metric                            | Type      | Description                   |
+| --------------------------------- | --------- | ----------------------------- |
+| `classifier.requests.total`       | Counter   | Total classification requests |
+| `classifier.requests.duration_ms` | Histogram | Classification latency        |
+| `classifier.confidence.score`     | Histogram | Confidence score distribution |
+| `classifier.intents.detected`     | Counter   | Intent detection counts       |
 
 ## Testing
 

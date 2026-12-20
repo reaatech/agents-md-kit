@@ -56,9 +56,14 @@ Content for section two.
     expect(sections[1]?.title).toBe('Section Two');
   });
 
+  it('handles long whitespace after heading markers without backtracking', () => {
+    expect(extractSections(`## ${' '.repeat(50_000)}`)).toHaveLength(0);
+    expect(extractSections(`## ${' '.repeat(50_000)}Title`)[0]?.title).toBe('Title');
+  });
+
   it('should find sections by title', () => {
     const sections = extractSections(
-      '## What this is\n\nContent.\n\n## Architecture Overview\n\nDetails.'
+      '## What this is\n\nContent.\n\n## Architecture Overview\n\nDetails.',
     );
 
     expect(hasSection(sections, 'What this is')).toBe(true);

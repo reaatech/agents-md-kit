@@ -1,4 +1,5 @@
 ---
+
 skill_id: "latency-optimization"
 display_name: "Latency Optimization Skill"
 version: "1.0.0"
@@ -14,11 +15,11 @@ Optimizes LLM routing decisions to minimize response latency by monitoring real-
 
 ## MCP Tools
 
-| Tool | Input Schema | Output | Rate Limit |
-|------|-------------|--------|------------|
-| `get_fastest_provider` | `z.object({ model_requirements: z.array(z.string()).optional() })` | `{ provider: string, model: string, estimated_latency_ms: number }` | 100 RPM |
-| `record_latency` | `z.object({ provider: z.string(), model: z.string(), latency_ms: number })` | `{ updated: boolean }` | 100 RPM |
-| `get_latency_stats` | `z.object({ provider: z.string().optional() })` | `{ stats: array }` | 60 RPM |
+| Tool                   | Input Schema                                                                | Output                                                              | Rate Limit |
+| ---------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------- | ---------- |
+| `get_fastest_provider` | `z.object({ model_requirements: z.array(z.string()).optional() })`          | `{ provider: string, model: string, estimated_latency_ms: number }` | 100 RPM    |
+| `record_latency`       | `z.object({ provider: z.string(), model: z.string(), latency_ms: number })` | `{ updated: boolean }`                                              | 100 RPM    |
+| `get_latency_stats`    | `z.object({ provider: z.string().optional() })`                             | `{ stats: array }`                                                  | 60 RPM     |
 
 ### Tool: get_fastest_provider
 
@@ -29,7 +30,7 @@ Finds the fastest available provider for the given requirements.
 ```typescript
 z.object({
   model_requirements: z.array(z.string()).optional().describe('Required model capabilities'),
-})
+});
 ```
 
 **Output:**
@@ -48,6 +49,7 @@ z.object({
 ### Get Fastest Provider
 
 **Request:**
+
 ```json
 {
   "name": "get_fastest_provider",
@@ -58,6 +60,7 @@ z.object({
 ```
 
 **Response:**
+
 ```json
 {
   "provider": "openai",
@@ -69,10 +72,10 @@ z.object({
 
 ## Error Handling
 
-| Error Type | Cause | Recovery |
-|------------|-------|----------|
+| Error Type               | Cause                     | Recovery                           |
+| ------------------------ | ------------------------- | ---------------------------------- |
 | `NO_AVAILABLE_PROVIDERS` | All providers unavailable | Return error with retry suggestion |
-| `INSUFFICIENT_DATA` | Not enough latency data | Use historical averages |
+| `INSUFFICIENT_DATA`      | Not enough latency data   | Use historical averages            |
 
 ## Security Considerations
 
@@ -83,3 +86,4 @@ z.object({
 
 ```bash
 npm test -- tests/skills/latency-optimization.test.ts
+```

@@ -37,7 +37,7 @@ export function lintCommand(program: Command): void {
     .option(
       '-s, --severity <level>',
       'Minimum severity to report (error, warning, info, suggestion)',
-      'info'
+      'info',
     )
     .option('--fail-on <level>', 'Exit non-zero on findings at or above this severity', 'error')
     .action(
@@ -48,14 +48,14 @@ export function lintCommand(program: Command): void {
           output?: string;
           severity: Severity;
           failOn: 'error' | 'warning' | 'info';
-        }
+        },
       ) => {
         await recordOperation('lint', async () => {
           info('lint', `Linting ${targetPath}`);
 
           const results = await collectLintResults(targetPath);
           const filteredResults = results.map((result) =>
-            filterLintResult(result, options.severity)
+            filterLintResult(result, options.severity),
           );
           const output = formatLintResults(filteredResults, options.format);
 
@@ -67,13 +67,13 @@ export function lintCommand(program: Command): void {
 
           const shouldFail = filteredResults.some((result) =>
             result.findings.some(
-              (finding) => RESULT_SEVERITY_ORDER[finding.severity] <= FAIL_ON_ORDER[options.failOn]
-            )
+              (finding) => RESULT_SEVERITY_ORDER[finding.severity] <= FAIL_ON_ORDER[options.failOn],
+            ),
           );
 
           if (shouldFail) {
             const hasErrors = filteredResults.some((result) =>
-              result.findings.some((finding) => finding.severity === 'error')
+              result.findings.some((finding) => finding.severity === 'error'),
             );
             process.exit(hasErrors ? 1 : 2);
           }
@@ -83,7 +83,7 @@ export function lintCommand(program: Command): void {
             warnings: filteredResults.reduce((sum, r) => sum + r.warningCount, 0),
           });
         });
-      }
+      },
     );
 }
 

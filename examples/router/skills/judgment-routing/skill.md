@@ -1,4 +1,5 @@
 ---
+
 skill_id: "judgment-routing"
 display_name: "Judgment Routing Skill"
 version: "1.0.0"
@@ -14,11 +15,11 @@ Analyzes query complexity and determines when escalation to a more capable (and 
 
 ## MCP Tools
 
-| Tool | Input Schema | Output | Rate Limit |
-|------|-------------|--------|------------|
-| `assess_complexity` | `z.object({ prompt: z.string(), context: z.object().optional() })` | `{ complexity_score: number, needs_escalation: boolean }` | 100 RPM |
-| `should_escalate` | `z.object({ prompt: z.string(), current_model: z.string() })` | `{ should_escalate: boolean, recommended_model: string, reason: string }` | 50 RPM |
-| `get_escalation_threshold` | `z.object({})` | `{ threshold: number }` | 60 RPM |
+| Tool                       | Input Schema                                                       | Output                                                                    | Rate Limit |
+| -------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------- | ---------- |
+| `assess_complexity`        | `z.object({ prompt: z.string(), context: z.object().optional() })` | `{ complexity_score: number, needs_escalation: boolean }`                 | 100 RPM    |
+| `should_escalate`          | `z.object({ prompt: z.string(), current_model: z.string() })`      | `{ should_escalate: boolean, recommended_model: string, reason: string }` | 50 RPM     |
+| `get_escalation_threshold` | `z.object({})`                                                     | `{ threshold: number }`                                                   | 60 RPM     |
 
 ### Tool: assess_complexity
 
@@ -29,11 +30,13 @@ Assesses the complexity of a query.
 ```typescript
 z.object({
   prompt: z.string().describe('The user prompt to assess'),
-  context: z.object({
-    domain: z.string().optional(),
-    required_accuracy: z.number().optional(),
-  }).optional(),
-})
+  context: z
+    .object({
+      domain: z.string().optional(),
+      required_accuracy: z.number().optional(),
+    })
+    .optional(),
+});
 ```
 
 **Output:**
@@ -51,6 +54,7 @@ z.object({
 ### Assess Complex Query
 
 **Request:**
+
 ```json
 {
   "name": "assess_complexity",
@@ -61,6 +65,7 @@ z.object({
 ```
 
 **Response:**
+
 ```json
 {
   "complexity_score": 0.92,
@@ -76,6 +81,7 @@ z.object({
 ### Assess Simple Query
 
 **Request:**
+
 ```json
 {
   "name": "assess_complexity",
@@ -86,6 +92,7 @@ z.object({
 ```
 
 **Response:**
+
 ```json
 {
   "complexity_score": 0.05,
@@ -100,20 +107,20 @@ z.object({
 
 ## Error Handling
 
-| Error Type | Cause | Recovery |
-|------------|-------|----------|
-| `EMPTY_PROMPT` | Empty or whitespace-only prompt | Return zero complexity |
-| `MODEL_NOT_FOUND` | Current model not in registry | Use default escalation path |
+| Error Type        | Cause                           | Recovery                    |
+| ----------------- | ------------------------------- | --------------------------- |
+| `EMPTY_PROMPT`    | Empty or whitespace-only prompt | Return zero complexity      |
+| `MODEL_NOT_FOUND` | Current model not in registry   | Use default escalation path |
 
 ## Complexity Factors
 
-| Factor | Description |
-|--------|-------------|
-| `domain_specificity` | Requires specialized knowledge |
-| `reasoning_depth` | Multi-step reasoning required |
-| `context_length` | Long context needed |
-| `creativity_required` | Creative generation needed |
-| `precision_required` | High accuracy critical |
+| Factor                | Description                    |
+| --------------------- | ------------------------------ |
+| `domain_specificity`  | Requires specialized knowledge |
+| `reasoning_depth`     | Multi-step reasoning required  |
+| `context_length`      | Long context needed            |
+| `creativity_required` | Creative generation needed     |
+| `precision_required`  | High accuracy critical         |
 
 ## Security Considerations
 
@@ -124,3 +131,4 @@ z.object({
 
 ```bash
 npm test -- tests/skills/judgment-routing.test.ts
+```

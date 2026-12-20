@@ -53,7 +53,7 @@ export async function validateFile(filePath: string, strict = false): Promise<Va
 
 export async function validateDirectory(
   dirPath: string,
-  strict = false
+  strict = false,
 ): Promise<ValidationResult[]> {
   const files = await findMarkdownFiles(dirPath);
   return Promise.all(files.map((file) => validateFile(file, strict)));
@@ -61,7 +61,7 @@ export async function validateDirectory(
 
 export function scaffoldAgent(
   config: ScaffoldConfig,
-  dryRun = false
+  dryRun = false,
 ): GenerateResult | Array<{ path: string; exists: boolean }> {
   if (dryRun) {
     return previewGeneration(config);
@@ -72,7 +72,7 @@ export function scaffoldAgent(
 
 export async function applyFixesToFile(
   filePath: string,
-  ruleIds: string[]
+  ruleIds: string[],
 ): Promise<{ original: string; fixed: string }> {
   const original = await readFile(filePath, 'utf-8');
   return {
@@ -91,7 +91,7 @@ export function getFixableRules(): string[] {
 
 export function filterLintResult(result: LintResult, minimumSeverity: Severity): LintResult {
   const findings = result.findings.filter(
-    (finding) => SEVERITY_ORDER[finding.severity] <= SEVERITY_ORDER[minimumSeverity]
+    (finding) => SEVERITY_ORDER[finding.severity] <= SEVERITY_ORDER[minimumSeverity],
   );
 
   return {

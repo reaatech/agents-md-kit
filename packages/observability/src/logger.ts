@@ -49,7 +49,7 @@ function redactValue(value: unknown): unknown {
       Object.entries(value as Record<string, unknown>).map(([key, entry]) => [
         key,
         redactValue(entry),
-      ])
+      ]),
     );
   }
 

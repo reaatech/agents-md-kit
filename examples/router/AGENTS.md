@@ -1,4 +1,5 @@
 ---
+
 agent_id: "example-router"
 display_name: "Example LLM Router"
 version: "1.0.0"
@@ -35,40 +36,40 @@ This is an example router agent that demonstrates how to intelligently route LLM
 
 ### Key Components
 
-| Component | Description |
-|-----------|-------------|
-| **Router** | Main routing decision logic |
-| **Cost Optimizer** | Minimizes inference costs |
-| **Latency Optimizer** | Minimizes response time |
-| **Judgment Router** | Escalates complex queries to stronger models |
+| Component             | Description                                  |
+| --------------------- | -------------------------------------------- |
+| **Router**            | Main routing decision logic                  |
+| **Cost Optimizer**    | Minimizes inference costs                    |
+| **Latency Optimizer** | Minimizes response time                      |
+| **Judgment Router**   | Escalates complex queries to stronger models |
 
 ## Skill System
 
 Router agents use the following skills:
 
-| Skill ID | File | Description |
-|----------|------|-------------|
-| `cost-optimization` | `skills/cost-optimization/skill.md` | Cost-based routing decisions |
-| `latency-optimization` | `skills/latency-optimization/skill.md` | Latency-based routing |
-| `judgment-routing` | `skills/judgment-routing/skill.md` | Escalation for complex queries |
+| Skill ID               | File                                   | Description                    |
+| ---------------------- | -------------------------------------- | ------------------------------ |
+| `cost-optimization`    | `skills/cost-optimization/skill.md`    | Cost-based routing decisions   |
+| `latency-optimization` | `skills/latency-optimization/skill.md` | Latency-based routing          |
+| `judgment-routing`     | `skills/judgment-routing/skill.md`     | Escalation for complex queries |
 
 ## MCP Integration
 
 This agent exposes the following MCP tools:
 
-| Tool | Input Schema | Output | Description |
-|------|-------------|--------|-------------|
-| `route_request` | `z.object({ prompt: z.string(), constraints: z.object().optional() })` | `{ provider: string, model: string, estimated_cost: number }` | Route to optimal provider |
-| `get_provider_status` | `z.object({})` | `{ providers: array }` | Get provider health status |
-| `update_routing_policy` | `z.object({ policy: z.object() })` | `{ updated: boolean }` | Update routing configuration |
+| Tool                    | Input Schema                                                           | Output                                                        | Description                  |
+| ----------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------- | ---------------------------- |
+| `route_request`         | `z.object({ prompt: z.string(), constraints: z.object().optional() })` | `{ provider: string, model: string, estimated_cost: number }` | Route to optimal provider    |
+| `get_provider_status`   | `z.object({})`                                                         | `{ providers: array }`                                        | Get provider health status   |
+| `update_routing_policy` | `z.object({ policy: z.object() })`                                     | `{ updated: boolean }`                                        | Update routing configuration |
 
 ## Agent Configuration
 
-| Environment Variable | Description | Default |
-|---------------------|-------------|---------|
-| `COST_BUDGET_PER_REQUEST` | Maximum cost per request | `0.01` |
-| `LATENCY_TARGET_MS` | Target response time | `2000` |
-| `ESCALATION_THRESHOLD` | Complexity score for escalation | `0.8` |
+| Environment Variable      | Description                     | Default |
+| ------------------------- | ------------------------------- | ------- |
+| `COST_BUDGET_PER_REQUEST` | Maximum cost per request        | `0.01`  |
+| `LATENCY_TARGET_MS`       | Target response time            | `2000`  |
+| `ESCALATION_THRESHOLD`    | Complexity score for escalation | `0.8`   |
 
 ## Security Considerations
 
@@ -88,12 +89,12 @@ This agent exposes the following MCP tools:
 
 ### Metrics
 
-| Metric | Type | Description |
-|--------|------|-------------|
-| `router.requests.total` | Counter | Total routed requests |
-| `router.requests.cost_usd` | Counter | Total inference cost |
-| `router.provider.selection` | Counter | Provider selection counts |
-| `router.escalations.total` | Counter | Escalations to stronger models |
+| Metric                      | Type    | Description                    |
+| --------------------------- | ------- | ------------------------------ |
+| `router.requests.total`     | Counter | Total routed requests          |
+| `router.requests.cost_usd`  | Counter | Total inference cost           |
+| `router.provider.selection` | Counter | Provider selection counts      |
+| `router.escalations.total`  | Counter | Escalations to stronger models |
 
 ## Checklist: Production Readiness
 

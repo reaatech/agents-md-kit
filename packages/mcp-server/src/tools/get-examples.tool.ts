@@ -2,13 +2,18 @@
  * MCP tool: get_examples
  */
 
+import { existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 
-const currentDir = path.dirname(fileURLToPath(import.meta.url));
-const examplesDir = path.resolve(currentDir, '../../../../examples');
+const moduleDirectory =
+  typeof __dirname === 'string' ? __dirname : path.dirname(fileURLToPath(import.meta.url));
+const bundledExamples = path.resolve(moduleDirectory, '../examples');
+const examplesDir = existsSync(bundledExamples)
+  ? bundledExamples
+  : path.resolve(moduleDirectory, '../../../../examples');
 
 const inputSchema = z.object({
   type: z.string().optional(),

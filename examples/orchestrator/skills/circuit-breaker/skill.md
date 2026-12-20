@@ -1,4 +1,5 @@
 ---
+
 skill_id: "circuit-breaker"
 display_name: "Circuit Breaker Skill"
 version: "1.0.0"
@@ -14,12 +15,12 @@ Implements the circuit breaker pattern to prevent cascade failures when sub-agen
 
 ## MCP Tools
 
-| Tool | Input Schema | Output | Rate Limit |
-|------|-------------|--------|------------|
-| `check_circuit` | `z.object({ agent_id: z.string() })` | `{ state: string, failure_count: number }` | 100 RPM |
-| `record_success` | `z.object({ agent_id: z.string() })` | `{ state: string }` | 100 RPM |
-| `record_failure` | `z.object({ agent_id: z.string(), error_type: z.string().optional() })` | `{ state: string, should_fail_fast: boolean }` | 100 RPM |
-| `reset_circuit` | `z.object({ agent_id: z.string() })` | `{ success: boolean }` | 10 RPM |
+| Tool             | Input Schema                                                            | Output                                         | Rate Limit |
+| ---------------- | ----------------------------------------------------------------------- | ---------------------------------------------- | ---------- |
+| `check_circuit`  | `z.object({ agent_id: z.string() })`                                    | `{ state: string, failure_count: number }`     | 100 RPM    |
+| `record_success` | `z.object({ agent_id: z.string() })`                                    | `{ state: string }`                            | 100 RPM    |
+| `record_failure` | `z.object({ agent_id: z.string(), error_type: z.string().optional() })` | `{ state: string, should_fail_fast: boolean }` | 100 RPM    |
+| `reset_circuit`  | `z.object({ agent_id: z.string() })`                                    | `{ success: boolean }`                         | 10 RPM     |
 
 ### Tool: check_circuit
 
@@ -30,7 +31,7 @@ Checks the current state of a circuit breaker for a specific agent.
 ```typescript
 z.object({
   agent_id: z.string().describe('The sub-agent identifier'),
-})
+});
 ```
 
 **Output:**
@@ -50,6 +51,7 @@ z.object({
 ### Check Circuit State
 
 **Request:**
+
 ```json
 {
   "name": "check_circuit",
@@ -60,6 +62,7 @@ z.object({
 ```
 
 **Response (Healthy):**
+
 ```json
 {
   "agent_id": "sentiment-analyzer",
@@ -69,6 +72,7 @@ z.object({
 ```
 
 **Response (Open Circuit):**
+
 ```json
 {
   "agent_id": "sentiment-analyzer",
@@ -82,6 +86,7 @@ z.object({
 ### Record Failure
 
 **Request:**
+
 ```json
 {
   "name": "record_failure",
@@ -93,6 +98,7 @@ z.object({
 ```
 
 **Response (Circuit Opens):**
+
 ```json
 {
   "state": "OPEN",
@@ -104,18 +110,18 @@ z.object({
 
 ## Error Handling
 
-| Error Type | Cause | Recovery |
-|------------|-------|----------|
-| `AGENT_UNKNOWN` | Agent ID not registered | Return default CLOSED state |
+| Error Type               | Cause                    | Recovery                            |
+| ------------------------ | ------------------------ | ----------------------------------- |
+| `AGENT_UNKNOWN`          | Agent ID not registered  | Return default CLOSED state         |
 | `STATE_TRANSITION_ERROR` | Invalid state transition | Log warning, maintain current state |
 
 ## Circuit Breaker Configuration
 
-| Parameter | Description | Default |
-|-----------|-------------|---------|
-| `failure_threshold` | Failures before opening circuit | `5` |
-| `recovery_timeout_ms` | Time before attempting recovery | `60000` |
-| `success_threshold` | Successes needed to close circuit | `3` |
+| Parameter             | Description                       | Default |
+| --------------------- | --------------------------------- | ------- |
+| `failure_threshold`   | Failures before opening circuit   | `5`     |
+| `recovery_timeout_ms` | Time before attempting recovery   | `60000` |
+| `success_threshold`   | Successes needed to close circuit | `3`     |
 
 ## Security Considerations
 
@@ -142,3 +148,4 @@ npm test -- tests/skills/circuit-breaker.test.ts
 
 ```bash
 npm run test:chaos
+```

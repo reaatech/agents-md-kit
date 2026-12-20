@@ -31,19 +31,19 @@ The MCP SDK (`@modelcontextprotocol/sdk`) is installed as a dependency.
 ### As a Standalone Server
 
 ```typescript
-import { startMcpServer } from "@reaatech/agents-markdown-mcp-server";
+import { startMcpServer } from '@reaatech/agents-markdown-mcp-server';
 
 // StreamableHTTP transport (for network-accessible agents)
-await startMcpServer("streamable-http");
+await startMcpServer('streamable-http');
 
 // Stdio transport (for local tool-calling agents)
-await startMcpServer("stdio");
+await startMcpServer('stdio');
 ```
 
 ### Programmatic Server Creation
 
 ```typescript
-import { createMcpServer } from "@reaatech/agents-markdown-mcp-server";
+import { createMcpServer } from '@reaatech/agents-markdown-mcp-server';
 
 const server = createMcpServer();
 // server is now configured with all 5 tools registered
@@ -57,10 +57,11 @@ const server = createMcpServer();
 Creates an MCP `Server` instance with all five tools registered and request handlers wired up.
 
 ```typescript
-function createMcpServer(): Server
+function createMcpServer(): Server;
 ```
 
 Returns a configured `Server` from `@modelcontextprotocol/sdk`. The server has:
+
 - `name: "agents-md-kit"`
 - `version: VERSION` (from `@reaatech/agents-markdown`)
 - `capabilities: { tools: {} }`
@@ -72,15 +73,13 @@ Returns a configured `Server` from `@modelcontextprotocol/sdk`. The server has:
 Starts the MCP server with the specified transport. Listens for `SIGINT`/`SIGTERM` for graceful shutdown.
 
 ```typescript
-async function startMcpServer(
-  transportType?: "stdio" | "streamable-http"
-): Promise<void>
+async function startMcpServer(transportType?: 'stdio' | 'streamable-http'): Promise<void>;
 ```
 
-| Transport | Default | Use Case |
-|-----------|---------|----------|
-| `streamable-http` | Yes | Remote agents, HTTP-accessible tools |
-| `stdio` | No | Local tool-calling agents, Claude Desktop |
+| Transport         | Default | Use Case                                  |
+| ----------------- | ------- | ----------------------------------------- |
+| `streamable-http` | Yes     | Remote agents, HTTP-accessible tools      |
+| `stdio`           | No      | Local tool-calling agents, Claude Desktop |
 
 ### MCP Tools
 
@@ -99,11 +98,11 @@ Lint an AGENTS.md or SKILL.md file. Accepts content inline or a file path.
 }
 ```
 
-| Argument | Type | Required | Description |
-|----------|------|----------|-------------|
-| `content` | `string` | Conditional | Raw markdown content (mutually exclusive with `filePath`) |
-| `filePath` | `string` | Conditional | Path to file on disk |
-| `severity` | `string` | No | Minimum severity to include (`error`, `warning`, `info`, `suggestion`) |
+| Argument   | Type     | Required    | Description                                                            |
+| ---------- | -------- | ----------- | ---------------------------------------------------------------------- |
+| `content`  | `string` | Conditional | Raw markdown content (mutually exclusive with `filePath`)              |
+| `filePath` | `string` | Conditional | Path to file on disk                                                   |
+| `severity` | `string` | No          | Minimum severity to include (`error`, `warning`, `info`, `suggestion`) |
 
 #### `validate_agents_md`
 
@@ -119,11 +118,11 @@ Validate an AGENTS.md file against the Zod schema.
 }
 ```
 
-| Argument | Type | Required | Description |
-|----------|------|----------|-------------|
-| `content` | `string` | Conditional | Raw markdown content |
-| `filePath` | `string` | Conditional | Path to file on disk |
-| `strict` | `boolean` | No | Fail on warnings in addition to errors |
+| Argument   | Type      | Required    | Description                            |
+| ---------- | --------- | ----------- | -------------------------------------- |
+| `content`  | `string`  | Conditional | Raw markdown content                   |
+| `filePath` | `string`  | Conditional | Path to file on disk                   |
+| `strict`   | `boolean` | No          | Fail on warnings in addition to errors |
 
 #### `validate_skill_md`
 
@@ -141,23 +140,21 @@ Generate AGENTS.md and SKILL.md files from templates.
     "displayName": "My MCP Server",
     "agentType": "mcp",
     "outputDir": "./my-agent",
-    "skills": [
-      { "skillId": "echo", "displayName": "Echo", "skillType": "tool" }
-    ]
+    "skills": [{ "skillId": "echo", "displayName": "Echo", "skillType": "tool" }]
   }
 }
 ```
 
-| Argument | Type | Required | Description |
-|----------|------|----------|-------------|
-| `agentId` | `string` | Yes | Agent identifier |
-| `displayName` | `string` | Yes | Human-readable name |
-| `agentType` | `string` | Yes | `mcp`, `orchestrator`, `classifier`, `router`, or `evaluator` |
-| `outputDir` | `string` | Yes | Output directory path |
-| `description` | `string` | No | Agent description |
-| `version` | `string` | No | Version string (default: `1.0.0`) |
-| `overwrite` | `boolean` | No | Overwrite existing files |
-| `skills` | `array` | No | List of skill config objects (`skillId`, `displayName`, `skillType`, `description?`) |
+| Argument      | Type      | Required | Description                                                                          |
+| ------------- | --------- | -------- | ------------------------------------------------------------------------------------ |
+| `agentId`     | `string`  | Yes      | Agent identifier                                                                     |
+| `displayName` | `string`  | Yes      | Human-readable name                                                                  |
+| `agentType`   | `string`  | Yes      | `mcp`, `orchestrator`, `classifier`, `router`, or `evaluator`                        |
+| `outputDir`   | `string`  | Yes      | Output directory path                                                                |
+| `description` | `string`  | No       | Agent description                                                                    |
+| `version`     | `string`  | No       | Version string (default: `1.0.0`)                                                    |
+| `overwrite`   | `boolean` | No       | Overwrite existing files                                                             |
+| `skills`      | `array`   | No       | List of skill config objects (`skillId`, `displayName`, `skillType`, `description?`) |
 
 #### `get_examples`
 
@@ -173,10 +170,10 @@ List available example types or return the contents of a specific example file. 
 }
 ```
 
-| Argument | Type | Required | Description |
-|----------|------|----------|-------------|
-| `type` | `string` | No | Filter to one example type |
-| `show` | `string` | No | Return the contents of a specific example file (path traversal protected) |
+| Argument | Type     | Required | Description                                                               |
+| -------- | -------- | -------- | ------------------------------------------------------------------------- |
+| `type`   | `string` | No       | Filter to one example type                                                |
+| `show`   | `string` | No       | Return the contents of a specific example file (path traversal protected) |
 
 ## Related Packages
 

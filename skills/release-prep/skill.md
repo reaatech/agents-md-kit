@@ -1,4 +1,5 @@
 ---
+
 skill_id: "release-prep"
 display_name: "Release Preparation"
 version: "1.0.0"
@@ -14,10 +15,10 @@ Orchestrates the complete release workflow using Changesets: version bumps, chan
 
 ## MCP Tools
 
-| Tool | Input Schema | Output | Rate Limit |
-|------|-------------|--------|------------|
-| `lint_agents_md` | `z.object({ filePath: z.string().optional(), content: z.string().optional(), severity: z.enum(['error','warning','info','suggestion']).optional() })` | `{ path: string, findings: Finding[], errorCount: number, warningCount: number, infoCount: number, fixableCount: number }` | 60 RPM |
-| `validate_agents_md` | `z.object({ filePath: z.string().optional(), content: z.string().optional(), strict: z.boolean().optional() })` | `{ valid: boolean, errors: Error[], warnings: Warning[] }` | 60 RPM |
+| Tool                 | Input Schema                                                                                                                                          | Output                                                                                                                     | Rate Limit |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| `lint_agents_md`     | `z.object({ filePath: z.string().optional(), content: z.string().optional(), severity: z.enum(['error','warning','info','suggestion']).optional() })` | `{ path: string, findings: Finding[], errorCount: number, warningCount: number, infoCount: number, fixableCount: number }` | 60 RPM     |
+| `validate_agents_md` | `z.object({ filePath: z.string().optional(), content: z.string().optional(), strict: z.boolean().optional() })`                                       | `{ valid: boolean, errors: Error[], warnings: Warning[] }`                                                                 | 60 RPM     |
 
 The release-prep skill does not have dedicated MCP tools. Release operations are orchestrated through the Changesets CLI, GitHub Actions workflow, and the agents-md-kit CLI for validation gating.
 
@@ -27,6 +28,7 @@ The release-prep skill does not have dedicated MCP tools. Release operations are
 
 - **User intent:** Check if the project is ready for release
 - **CLI commands:**
+
   ```bash
   pnpm build          # Verify all packages build
   pnpm typecheck      # Verify cross-package type safety
@@ -42,6 +44,7 @@ The release-prep skill does not have dedicated MCP tools. Release operations are
 
 - **User intent:** Record a new feature for the next release
 - **CLI command:**
+
   ```bash
   pnpm changeset
   ```
@@ -61,6 +64,7 @@ When changesets are merged to `main`:
    - Updated internal `workspace:*` dependency versions
 2. **Review and merge** the Version Packages PR
 3. **Publishing** happens automatically:
+
    ```yaml
    # .github/workflows/release.yml
    - uses: changesets/action@v1
@@ -74,28 +78,28 @@ When changesets are merged to `main`:
 
 Before each release, CI validates:
 
-| Check | Command | Gate |
-|-------|---------|------|
-| Security audit | `pnpm audit --audit-level moderate` | CI `audit` job |
-| Code format | `biome format --write . && git diff --exit-code` | CI `format` job |
-| Lint | `biome check .` | CI `lint` job |
-| Type check | `tsc --noEmit -p tsconfig.typecheck.json` | CI `typecheck` job |
-| Build | `turbo run build` | CI `build` job |
-| Tests | `turbo run test` (Node 20 + 22) | CI `test` job |
-| Coverage | `turbo run test:coverage` | CI `coverage` job |
-| Gate | All of the above pass | CI `all-checks` job |
+| Check          | Command                                          | Gate                |
+| -------------- | ------------------------------------------------ | ------------------- |
+| Security audit | `pnpm audit --audit-level moderate`              | CI `audit` job      |
+| Code format    | `biome format --write . && git diff --exit-code` | CI `format` job     |
+| Lint           | `biome check .`                                  | CI `lint` job       |
+| Type check     | `tsc --noEmit -p tsconfig.typecheck.json`        | CI `typecheck` job  |
+| Build          | `turbo run build`                                | CI `build` job      |
+| Tests          | `turbo run test` (Node 20 + 22)                  | CI `test` job       |
+| Coverage       | `turbo run test:coverage`                        | CI `coverage` job   |
+| Gate           | All of the above pass                            | CI `all-checks` job |
 
 ## Error Handling
 
 ### Known Failure Modes
 
-| Failure | Cause | Recovery |
-|---------|-------|----------|
-| Uncommitted changes | Working tree is dirty | Commit or stash changes first |
-| Tests failing | Test suite has failures | Block release, fix tests |
-| npm publish blocked | Token missing or expired | Regenerate NPM_TOKEN, re-run workflow |
-| Version already exists | Version bump PR merged twice | Changesets detects this, won't re-publish |
-| GitHub Packages mirror fails | Token lacks packages:write | Verify workflow permissions |
+| Failure                      | Cause                        | Recovery                                  |
+| ---------------------------- | ---------------------------- | ----------------------------------------- |
+| Uncommitted changes          | Working tree is dirty        | Commit or stash changes first             |
+| Tests failing                | Test suite has failures      | Block release, fix tests                  |
+| npm publish blocked          | Token missing or expired     | Regenerate NPM_TOKEN, re-run workflow     |
+| Version already exists       | Version bump PR merged twice | Changesets detects this, won't re-publish |
+| GitHub Packages mirror fails | Token lacks packages:write   | Verify workflow permissions               |
 
 ### Recovery Strategies
 

@@ -1,14 +1,17 @@
 ---
+
 skill_id: data-query
 display_name: Data Query
 version: 1.0.0
 category: tool
 tags:
-  - database
-  - query
-  - data
-created_at: 2024-01-15
-updated_at: 2024-01-15
+
+- database
+- query
+- data
+  created_at: 2024-01-15
+  updated_at: 2024-01-15
+
 ---
 
 # Data Query Skill
@@ -19,17 +22,18 @@ Execute structured data queries against databases and data sources with proper v
 
 ## MCP Tools
 
-| Tool | Description | Input Schema |
-|------|-------------|--------------|
-| `query_database` | Execute a read-only SQL query | `{ query: string, database?: string }` |
-| `get_schema` | Retrieve table schema information | `{ table: string, database?: string }` |
-| `list_tables` | List all tables in a database | `{ database?: string }` |
+| Tool             | Description                       | Input Schema                           |
+| ---------------- | --------------------------------- | -------------------------------------- |
+| `query_database` | Execute a read-only SQL query     | `{ query: string, database?: string }` |
+| `get_schema`     | Retrieve table schema information | `{ table: string, database?: string }` |
+| `list_tables`    | List all tables in a database     | `{ database?: string }`                |
 
 ## Usage Examples
 
 ### Example 1: Query users table
 
 **Input:**
+
 ```json
 {
   "tool": "query_database",
@@ -40,12 +44,13 @@ Execute structured data queries against databases and data sources with proper v
 ```
 
 **Output:**
+
 ```json
 {
   "success": true,
   "data": [
-    {"id": 1, "name": "Alice", "email": "alice@example.com"},
-    {"id": 2, "name": "Bob", "email": "bob@example.com"}
+    { "id": 1, "name": "Alice", "email": "alice@example.com" },
+    { "id": 2, "name": "Bob", "email": "bob@example.com" }
   ],
   "row_count": 2
 }
@@ -54,6 +59,7 @@ Execute structured data queries against databases and data sources with proper v
 ### Example 2: Error - Invalid query
 
 **Input:**
+
 ```json
 {
   "tool": "query_database",
@@ -64,6 +70,7 @@ Execute structured data queries against databases and data sources with proper v
 ```
 
 **Output:**
+
 ```json
 {
   "success": false,
@@ -74,11 +81,11 @@ Execute structured data queries against databases and data sources with proper v
 
 ## Error Handling
 
-| Error | Cause | Recovery |
-|-------|-------|----------|
-| `QUERY_VALIDATION_FAILED` | Non-SELECT query attempted | Use only read operations |
-| `CONNECTION_TIMEOUT` | Database connection timeout | Retry with exponential backoff |
-| `RATE_LIMIT_EXCEEDED` | Too many queries | Wait before retrying |
+| Error                     | Cause                       | Recovery                       |
+| ------------------------- | --------------------------- | ------------------------------ |
+| `QUERY_VALIDATION_FAILED` | Non-SELECT query attempted  | Use only read operations       |
+| `CONNECTION_TIMEOUT`      | Database connection timeout | Retry with exponential backoff |
+| `RATE_LIMIT_EXCEEDED`     | Too many queries            | Wait before retrying           |
 
 ## Security Considerations
 

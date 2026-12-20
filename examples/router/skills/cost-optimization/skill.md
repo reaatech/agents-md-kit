@@ -1,4 +1,5 @@
 ---
+
 skill_id: "cost-optimization"
 display_name: "Cost Optimization Skill"
 version: "1.0.0"
@@ -14,11 +15,11 @@ Optimizes LLM routing decisions to minimize inference costs while maintaining ac
 
 ## MCP Tools
 
-| Tool | Input Schema | Output | Rate Limit |
-|------|-------------|--------|------------|
-| `estimate_cost` | `z.object({ prompt_tokens: z.number(), model: z.string() })` | `{ cost_usd: number }` | 100 RPM |
-| `find_cheapest_model` | `z.object({ min_quality: z.number(), max_latency_ms: z.number().optional() })` | `{ model: string, cost_usd: number }` | 50 RPM |
-| `get_pricing` | `z.object({ provider: z.string().optional() })` | `{ pricing: array }` | 60 RPM |
+| Tool                  | Input Schema                                                                   | Output                                | Rate Limit |
+| --------------------- | ------------------------------------------------------------------------------ | ------------------------------------- | ---------- |
+| `estimate_cost`       | `z.object({ prompt_tokens: z.number(), model: z.string() })`                   | `{ cost_usd: number }`                | 100 RPM    |
+| `find_cheapest_model` | `z.object({ min_quality: z.number(), max_latency_ms: z.number().optional() })` | `{ model: string, cost_usd: number }` | 50 RPM     |
+| `get_pricing`         | `z.object({ provider: z.string().optional() })`                                | `{ pricing: array }`                  | 60 RPM     |
 
 ### Tool: estimate_cost
 
@@ -30,7 +31,7 @@ Estimates the cost for a given prompt and model.
 z.object({
   prompt_tokens: z.number().describe('Number of input tokens'),
   model: z.string().describe('Model identifier'),
-})
+});
 ```
 
 **Output:**
@@ -41,7 +42,7 @@ z.object({
   breakdown: {
     input_cost: number;
     output_estimate: number;
-  };
+  }
 }
 ```
 
@@ -50,6 +51,7 @@ z.object({
 ### Estimate Cost
 
 **Request:**
+
 ```json
 {
   "name": "estimate_cost",
@@ -61,6 +63,7 @@ z.object({
 ```
 
 **Response:**
+
 ```json
 {
   "cost_usd": 0.013,
@@ -73,10 +76,10 @@ z.object({
 
 ## Error Handling
 
-| Error Type | Cause | Recovery |
-|------------|-------|----------|
+| Error Type        | Cause                         | Recovery                           |
+| ----------------- | ----------------------------- | ---------------------------------- |
 | `MODEL_NOT_FOUND` | Model not in pricing database | Return error with available models |
-| `INVALID_TOKENS` | Negative or zero tokens | Return zero cost |
+| `INVALID_TOKENS`  | Negative or zero tokens       | Return zero cost                   |
 
 ## Security Considerations
 
@@ -87,3 +90,4 @@ z.object({
 
 ```bash
 npm test -- tests/skills/cost-optimization.test.ts
+```

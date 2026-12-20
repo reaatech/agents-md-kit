@@ -1,14 +1,17 @@
 ---
+
 skill_id: file-operation
 display_name: File Operation
 version: 1.0.0
 category: tool
 tags:
-  - file
-  - storage
-  - io
-created_at: 2024-01-15
-updated_at: 2024-01-15
+
+- file
+- storage
+- io
+  created_at: 2024-01-15
+  updated_at: 2024-01-15
+
 ---
 
 # File Operation Skill
@@ -19,18 +22,19 @@ Perform secure file operations including read, write, and list with path validat
 
 ## MCP Tools
 
-| Tool | Description | Input Schema |
-|------|-------------|--------------|
-| `read_file` | Read file contents with size limits | `{ path: string, encoding?: string }` |
-| `write_file` | Write content to a file | `{ path: string, content: string, mode?: number }` |
-| `list_directory` | List files in a directory | `{ path: string, recursive?: boolean }` |
-| `file_exists` | Check if a file exists | `{ path: string }` |
+| Tool             | Description                         | Input Schema                                       |
+| ---------------- | ----------------------------------- | -------------------------------------------------- |
+| `read_file`      | Read file contents with size limits | `{ path: string, encoding?: string }`              |
+| `write_file`     | Write content to a file             | `{ path: string, content: string, mode?: number }` |
+| `list_directory` | List files in a directory           | `{ path: string, recursive?: boolean }`            |
+| `file_exists`    | Check if a file exists              | `{ path: string }`                                 |
 
 ## Usage Examples
 
 ### Example 1: Read a configuration file
 
 **Input:**
+
 ```json
 {
   "tool": "read_file",
@@ -41,6 +45,7 @@ Perform secure file operations including read, write, and list with path validat
 ```
 
 **Output:**
+
 ```json
 {
   "success": true,
@@ -52,6 +57,7 @@ Perform secure file operations including read, write, and list with path validat
 ### Example 2: Error - Path traversal attempt
 
 **Input:**
+
 ```json
 {
   "tool": "read_file",
@@ -62,6 +68,7 @@ Perform secure file operations including read, write, and list with path validat
 ```
 
 **Output:**
+
 ```json
 {
   "success": false,
@@ -72,12 +79,12 @@ Perform secure file operations including read, write, and list with path validat
 
 ## Error Handling
 
-| Error | Cause | Recovery |
-|-------|-------|----------|
-| `PATH_VALIDATION_FAILED` | Path traversal or invalid path | Use only allowed paths |
-| `FILE_NOT_FOUND` | File does not exist | Verify path is correct |
-| `PERMISSION_DENIED` | Insufficient permissions | Request appropriate access |
-| `FILE_TOO_LARGE` | File exceeds size limit | Use streaming for large files |
+| Error                    | Cause                          | Recovery                      |
+| ------------------------ | ------------------------------ | ----------------------------- |
+| `PATH_VALIDATION_FAILED` | Path traversal or invalid path | Use only allowed paths        |
+| `FILE_NOT_FOUND`         | File does not exist            | Verify path is correct        |
+| `PERMISSION_DENIED`      | Insufficient permissions       | Request appropriate access    |
+| `FILE_TOO_LARGE`         | File exceeds size limit        | Use streaming for large files |
 
 ## Security Considerations
 

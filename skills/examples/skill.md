@@ -1,4 +1,5 @@
 ---
+
 skill_id: "examples"
 display_name: "Examples Gallery"
 version: "1.0.0"
@@ -14,9 +15,9 @@ Provides a curated collection of example AGENTS.md and SKILL.md files that demon
 
 ## MCP Tools
 
-| Tool | Input Schema | Output | Rate Limit |
-|------|-------------|--------|------------|
-| `get_examples` | `z.object({ type: z.string().optional(), show: z.string().optional() })` | `{ content: string }` or `Array<string>` | 60 RPM |
+| Tool           | Input Schema                                                             | Output                                   | Rate Limit |
+| -------------- | ------------------------------------------------------------------------ | ---------------------------------------- | ---------- |
+| `get_examples` | `z.object({ type: z.string().optional(), show: z.string().optional() })` | `{ content: string }` or `Array<string>` | 60 RPM     |
 
 ## Usage Examples
 
@@ -24,6 +25,7 @@ Provides a curated collection of example AGENTS.md and SKILL.md files that demon
 
 - **User intent:** Browse the examples gallery to see available agent types
 - **Tool call:**
+
   ```json
   {
     "name": "get_examples",
@@ -38,6 +40,7 @@ Provides a curated collection of example AGENTS.md and SKILL.md files that demon
 
 - **User intent:** Retrieve the contents of a specific example file
 - **Tool call:**
+
   ```json
   {
     "name": "get_examples",
@@ -83,24 +86,24 @@ examples/
 └── router/
 ```
 
-| Category | Description | Skills Included |
-|----------|-------------|-----------------|
-| `mcp-server` | Basic MCP server implementation | echo, data-query, file-operation |
-| `orchestrator` | Multi-agent orchestration | routing, circuit-breaker, session-management |
-| `classifier` | Intent classification | intent-classification, ambiguity-detection, confidence-scoring |
-| `router` | LLM model routing | cost-optimization, latency-optimization, judgment-routing |
-| `evaluator` | Evaluation harnesses | confusion-matrix, llm-as-judge, regression-gates |
+| Category       | Description                     | Skills Included                                                |
+| -------------- | ------------------------------- | -------------------------------------------------------------- |
+| `mcp-server`   | Basic MCP server implementation | echo, data-query, file-operation                               |
+| `orchestrator` | Multi-agent orchestration       | routing, circuit-breaker, session-management                   |
+| `classifier`   | Intent classification           | intent-classification, ambiguity-detection, confidence-scoring |
+| `router`       | LLM model routing               | cost-optimization, latency-optimization, judgment-routing      |
+| `evaluator`    | Evaluation harnesses            | confusion-matrix, llm-as-judge, regression-gates               |
 
 ## Error Handling
 
 ### Known Failure Modes
 
-| Failure | Cause | Recovery |
-|---------|-------|----------|
-| Example not found | Requested file doesn't exist | Return error with path |
-| Path traversal | Requested path escapes examples/ | Return error, blocked |
-| Permission denied | Can't read examples directory | Return error |
-| Invalid type filter | type doesn't match any example | Return empty list |
+| Failure             | Cause                            | Recovery               |
+| ------------------- | -------------------------------- | ---------------------- |
+| Example not found   | Requested file doesn't exist     | Return error with path |
+| Path traversal      | Requested path escapes examples/ | Return error, blocked  |
+| Permission denied   | Can't read examples directory    | Return error           |
+| Invalid type filter | type doesn't match any example   | Return empty list      |
 
 ### Recovery Strategies
 

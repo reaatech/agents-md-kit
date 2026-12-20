@@ -7,6 +7,16 @@ import * as path from 'node:path';
 import type { ScaffoldConfig } from '@reaatech/agents-markdown';
 import { compileTemplate, loadTemplate } from './template-engine.js';
 
+const SAFE_COMPONENT = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/;
+
+function assertValidSkillId(skillId: string): void {
+  if (!SAFE_COMPONENT.test(skillId)) {
+    throw new Error(
+      'skillId must be a single 1-64 character alphanumeric, hyphen, or underscore component',
+    );
+  }
+}
+
 /**
  * Result of a file generation operation
  */
@@ -49,6 +59,18 @@ export function generateFiles(config: ScaffoldConfig): GenerateResult {
     skipped: [],
     errors: [],
   };
+
+  for (const skill of config.skills) {
+    try {
+      assertValidSkillId(skill.skillId);
+    } catch (error) {
+      result.errors.push({
+        path: config.outputDir,
+        error: error instanceof Error ? error.message : String(error),
+      });
+      return result;
+    }
+  }
 
   // Create output directory if it doesn't exist
   try {
@@ -137,7 +159,7 @@ function buildAgentsMdContext(config: ScaffoldConfig): Record<string, string | s
  */
 function buildSkillMdContext(
   config: ScaffoldConfig,
-  skill: { skillId: string; displayName: string; skillType: string; description?: string }
+  skill: { skillId: string; displayName: string; skillType: string; description?: string },
 ): Record<string, string | string[]> {
   return {
     skillId: skill.skillId,
@@ -164,6 +186,7 @@ export function previewGeneration(config: ScaffoldConfig): { path: string; exist
 
   // Skill files
   for (const skill of config.skills) {
+    assertValidSkillId(skill.skillId);
     const skillMdPath = path.join(config.outputDir, 'skills', skill.skillId, 'skill.md');
     files.push({
       path: skillMdPath,

@@ -6,7 +6,7 @@
   "type": "module",
   "author": "Rick Somers <rick@reaatech.com> (https://reaatech.com)",
   "license": "MIT",
-  "packageManager": "pnpm@10.22.0",
+  "packageManager": "pnpm@12.30.1",
   "repository": {
     "type": "git",
     "url": "https://github.com/reaatech/agents-md-kit.git"
@@ -16,7 +16,7 @@
   },
   "homepage": "https://github.com/reaatech/agents-md-kit#readme",
   "scripts": {
-    "build": "pnpm install && turbo run build",
+    "build": "turbo run build",
     "test": "turbo run test",
     "test:coverage": "turbo run test:coverage",
     "lint": "biome check .",
@@ -27,31 +27,23 @@
     "clean": "turbo run clean && rm -rf node_modules",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release": "turbo run build && changeset publish"
+    "release": "turbo run build && changeset publish",
+    "version-packages:ci": "changeset version && pnpm format",
+    "smoke:packed": "node scripts/smoke-packed.mjs",
+    "benchmark": "turbo run benchmark"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.15",
-    "@changesets/changelog-github": "^0.6.0",
-    "@changesets/cli": "^2.28.1",
-    "@types/node": "^25.9.2",
-    "@vitest/coverage-v8": "4.1.8",
-    "turbo": "^2.5.0",
-    "typescript": "^6.0.3",
-    "vitest": "^4.1.8"
+    "@biomejs/biome": "^2.6.11",
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.2.0",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
+    "turbo": "^2.11.17",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   },
   "engines": {
-    "node": ">=22.0.0"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "@biomejs/biome",
-      "esbuild",
-      "protobufjs"
-    ],
-    "overrides": {
-      "fast-uri": ">=3.1.2",
-      "hono": ">=4.12.21",
-      "ip-address": ">=10.1.1"
-    }
+    "node": ">=22.18.0",
+    "pnpm": ">=12.30.1"
   }
 }
