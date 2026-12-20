@@ -4,6 +4,16 @@
 
 import type { ErrorLocation, Section } from '@reaatech/agents-markdown';
 
+function parseHeading(line: string): { level: number; title: string } | undefined {
+  let level = 0;
+  while (level < 6 && line[level] === '#') level++;
+  if (level === 0 || (line[level] !== ' ' && line[level] !== '\t')) return undefined;
+  let titleStart = level;
+  while (line[titleStart] === ' ' || line[titleStart] === '\t') titleStart++;
+  const title = line.slice(titleStart).trim();
+  return title ? { level, title } : undefined;
+}
+
 /**
  * Extract sections from markdown content
  */
@@ -17,11 +27,10 @@ export function extractSections(content: string, lineOffset = 0): Section[] {
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i] ?? '';
-    const headingMatch = line.match(/^(#{1,6})\s+(.+)$/);
+    const heading = parseHeading(line);
 
-    if (headingMatch?.[1] !== undefined && headingMatch[2] !== undefined) {
-      const level = headingMatch[1].length;
-      const title = headingMatch[2].trim();
+    if (heading) {
+      const { level, title } = heading;
 
       // Save current section content to the correct section on the stack
       if (currentLevel > 0 && currentContent.length > 0) {
