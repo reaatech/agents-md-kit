@@ -12,44 +12,44 @@ agent_id: "unique-agent-identifier"
 display_name: "Human-Readable Agent Name"
 version: "1.0.0"
 description: "Brief description of the agent"
-type: "mcp"  # mcp, orchestrator, classifier, router, evaluator
+type: "mcp" # mcp, orchestrator, classifier, router, evaluator
 ---
 ```
 
-| Field | Required | Type | Description |
-|-------|----------|------|-------------|
-| `agent_id` | ✅ | string | Unique identifier (lowercase, hyphens allowed) |
-| `display_name` | ✅ | string | Human-readable name |
-| `version` | ✅ | string | Semantic version (X.Y.Z) |
-| `description` | ❌ | string | Brief description |
-| `type` | ❌ | string | Agent type classification |
+| Field          | Required | Type   | Description                                    |
+| -------------- | -------- | ------ | ---------------------------------------------- |
+| `agent_id`     | ✅       | string | Unique identifier (lowercase, hyphens allowed) |
+| `display_name` | ✅       | string | Human-readable name                            |
+| `version`      | ✅       | string | Semantic version (X.Y.Z)                       |
+| `description`  | ❌       | string | Brief description                              |
+| `type`         | ❌       | string | Agent type classification                      |
 
 ### Required Sections
 
-| Section | Heading | Description |
-|---------|---------|-------------|
-| Title | `# {Agent Name}` | Must match display_name |
-| What this is | `## What this is` | One-paragraph description |
-| Architecture Overview | `## Architecture Overview` | ASCII diagram + component table |
-| Skill System | `## Skill System` | Skills table with references |
-| MCP Integration | `## MCP Integration` | MCP tools and protocol details |
-| Security Considerations | `## Security Considerations` | PII handling, auth, input validation |
-| Observability | `## Observability` | Logging, tracing, metrics |
-| Production Readiness | `## Checklist: Production Readiness` | Pre-deployment checklist |
+| Section                 | Heading                              | Description                          |
+| ----------------------- | ------------------------------------ | ------------------------------------ |
+| Title                   | `# {Agent Name}`                     | Must match display_name              |
+| What this is            | `## What this is`                    | One-paragraph description            |
+| Architecture Overview   | `## Architecture Overview`           | ASCII diagram + component table      |
+| Skill System            | `## Skill System`                    | Skills table with references         |
+| MCP Integration         | `## MCP Integration`                 | MCP tools and protocol details       |
+| Security Considerations | `## Security Considerations`         | PII handling, auth, input validation |
+| Observability           | `## Observability`                   | Logging, tracing, metrics            |
+| Production Readiness    | `## Checklist: Production Readiness` | Pre-deployment checklist             |
 
 ### Skill System Table Format
 
 ```markdown
-| Skill ID | File | Description |
-|----------|------|-------------|
+| Skill ID   | File                       | Description       |
+| ---------- | -------------------------- | ----------------- |
 | `skill-id` | `skills/skill-id/skill.md` | Skill description |
 ```
 
 ### MCP Integration Table Format
 
 ```markdown
-| Tool | Input Schema | Output | Description |
-|------|-------------|--------|-------------|
+| Tool        | Input Schema      | Output            | Description |
+| ----------- | ----------------- | ----------------- | ----------- |
 | `tool_name` | `z.object({...})` | `{ field: type }` | Description |
 ```
 
@@ -65,35 +65,35 @@ skill_id: "unique-skill-identifier"
 display_name: "Human-Readable Skill Name"
 version: "1.0.0"
 description: "Brief description of the skill"
-category: "tool"  # tool, orchestration, evaluation
+category: "tool" # tool, orchestration, evaluation
 ---
 ```
 
-| Field | Required | Type | Description |
-|-------|----------|------|-------------|
-| `skill_id` | ✅ | string | Unique identifier (lowercase, hyphens allowed) |
-| `display_name` | ✅ | string | Human-readable name |
-| `version` | ✅ | string | Semantic version (X.Y.Z) |
-| `description` | ❌ | string | Brief description |
-| `category` | ❌ | string | Skill category |
+| Field          | Required | Type   | Description                                    |
+| -------------- | -------- | ------ | ---------------------------------------------- |
+| `skill_id`     | ✅       | string | Unique identifier (lowercase, hyphens allowed) |
+| `display_name` | ✅       | string | Human-readable name                            |
+| `version`      | ✅       | string | Semantic version (X.Y.Z)                       |
+| `description`  | ❌       | string | Brief description                              |
+| `category`     | ❌       | string | Skill category                                 |
 
 ### Required Sections
 
-| Section | Heading | Description |
-|---------|---------|-------------|
-| Title | `# {Skill Name}` | Must match display_name |
-| Capability | `## Capability` | One-sentence description |
-| MCP Tools | `## MCP Tools` | Table of tools with schemas |
-| Usage Examples | `## Usage Examples` | At least 2 examples (success + error) |
-| Error Handling | `## Error Handling` | Known failures and recovery |
-| Security Considerations | `## Security Considerations` | PII, permissions, audit |
+| Section                 | Heading                      | Description                           |
+| ----------------------- | ---------------------------- | ------------------------------------- |
+| Title                   | `# {Skill Name}`             | Must match display_name               |
+| Capability              | `## Capability`              | One-sentence description              |
+| MCP Tools               | `## MCP Tools`               | Table of tools with schemas           |
+| Usage Examples          | `## Usage Examples`          | At least 2 examples (success + error) |
+| Error Handling          | `## Error Handling`          | Known failures and recovery           |
+| Security Considerations | `## Security Considerations` | PII, permissions, audit               |
 
 ### MCP Tools Table Format
 
 ```markdown
-| Tool | Input Schema | Output | Rate Limit |
-|------|-------------|--------|------------|
-| `tool_name` | `z.object({...})` | `{ field: type }` | 100 RPM |
+| Tool        | Input Schema      | Output            | Rate Limit |
+| ----------- | ----------------- | ----------------- | ---------- |
+| `tool_name` | `z.object({...})` | `{ field: type }` | 100 RPM    |
 ```
 
 ---
@@ -125,6 +125,7 @@ category: "tool"  # tool, orchestration, evaluation
 
 ```markdown
 ---
+
 agent_id: "my-agent"
 display_name: "My Agent"
 version: "1.0.0"
@@ -137,9 +138,9 @@ version: "1.0.0"
 A brief description of what this agent does.
 
 ## Architecture Overview
-
 ```
 [Component diagram]
+
 ```
 
 ### Key Components
@@ -179,8 +180,9 @@ All operations are logged with structured JSON.
 
 ### Minimal Valid SKILL.md
 
-```markdown
+````markdown
 ---
+
 skill_id: "example-skill"
 display_name: "Example Skill"
 version: "1.0.0"
@@ -194,29 +196,32 @@ Brief description of what this skill does.
 
 ## MCP Tools
 
-| Tool | Input Schema | Output | Rate Limit |
-|------|-------------|--------|------------|
-| `example` | `z.object({})` | `{}` | 100 RPM |
+| Tool      | Input Schema   | Output | Rate Limit |
+| --------- | -------------- | ------ | ---------- |
+| `example` | `z.object({})` | `{}`   | 100 RPM    |
 
 ## Usage Examples
 
 ### Success Case
 
 **Request:**
+
 ```json
 {"name": "example", "arguments": {}}
 ```
+````
 
 **Response:**
+
 ```json
 {}
 ```
 
 ## Error Handling
 
-| Error Type | Cause | Recovery |
-|------------|-------|----------|
-| `UNKNOWN` | Unknown error | Retry |
+| Error Type | Cause         | Recovery |
+| ---------- | ------------- | -------- |
+| `UNKNOWN`  | Unknown error | Retry    |
 
 ## Security Considerations
 

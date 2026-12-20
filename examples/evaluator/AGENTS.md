@@ -1,4 +1,5 @@
 ---
+
 agent_id: "example-evaluator"
 display_name: "Example Evaluation Harness"
 version: "1.0.0"
@@ -34,40 +35,40 @@ This is an example evaluator agent that demonstrates how to measure and validate
 
 ### Key Components
 
-| Component | Description |
-|-----------|-------------|
-| **Evaluator** | Main evaluation orchestration logic |
+| Component              | Description                                       |
+| ---------------------- | ------------------------------------------------- |
+| **Evaluator**          | Main evaluation orchestration logic               |
 | **Metrics Calculator** | Computes confusion matrix and statistical metrics |
-| **LLM Judge** | Uses LLM to evaluate output quality |
-| **Regression Gater** | Blocks deployments that fail quality gates |
+| **LLM Judge**          | Uses LLM to evaluate output quality               |
+| **Regression Gater**   | Blocks deployments that fail quality gates        |
 
 ## Skill System
 
 Evaluator agents use the following skills:
 
-| Skill ID | File | Description |
-|----------|------|-------------|
-| `confusion-matrix` | `skills/confusion-matrix/skill.md` | Metrics calculation |
-| `llm-as-judge` | `skills/llm-as-judge/skill.md` | LLM-based evaluation |
-| `regression-gates` | `skills/regression-gates/skill.md` | CI/CD quality gates |
+| Skill ID           | File                               | Description          |
+| ------------------ | ---------------------------------- | -------------------- |
+| `confusion-matrix` | `skills/confusion-matrix/skill.md` | Metrics calculation  |
+| `llm-as-judge`     | `skills/llm-as-judge/skill.md`     | LLM-based evaluation |
+| `regression-gates` | `skills/regression-gates/skill.md` | CI/CD quality gates  |
 
 ## MCP Integration
 
 This agent exposes the following MCP tools:
 
-| Tool | Input Schema | Output | Description |
-|------|-------------|--------|-------------|
-| `evaluate` | `z.object({ predictions: z.array(z.object()), ground_truth: z.array(z.object()) })` | `{ metrics: object, report: string }` | Evaluate predictions |
-| `judge_output` | `z.object({ prompt: z.string(), output: z.string(), criteria: z.array(z.string()) })` | `{ score: number, feedback: string }` | LLM-as-judge evaluation |
-| `check_regression` | `z.object({ current_metrics: z.object(), baseline_metrics: z.object() })` | `{ passed: boolean, regressions: array }` | Check for regressions |
+| Tool               | Input Schema                                                                          | Output                                    | Description             |
+| ------------------ | ------------------------------------------------------------------------------------- | ----------------------------------------- | ----------------------- |
+| `evaluate`         | `z.object({ predictions: z.array(z.object()), ground_truth: z.array(z.object()) })`   | `{ metrics: object, report: string }`     | Evaluate predictions    |
+| `judge_output`     | `z.object({ prompt: z.string(), output: z.string(), criteria: z.array(z.string()) })` | `{ score: number, feedback: string }`     | LLM-as-judge evaluation |
+| `check_regression` | `z.object({ current_metrics: z.object(), baseline_metrics: z.object() })`             | `{ passed: boolean, regressions: array }` | Check for regressions   |
 
 ## Agent Configuration
 
-| Environment Variable | Description | Default |
-|---------------------|-------------|---------|
-| `JUDGE_MODEL` | Model to use for LLM-as-judge | `gpt-4` |
-| `MIN_ACCURACY` | Minimum accuracy threshold | `0.85` |
-| `MAX_REGRESSION_PCT` | Maximum allowed regression | `5%` |
+| Environment Variable | Description                   | Default |
+| -------------------- | ----------------------------- | ------- |
+| `JUDGE_MODEL`        | Model to use for LLM-as-judge | `gpt-4` |
+| `MIN_ACCURACY`       | Minimum accuracy threshold    | `0.85`  |
+| `MAX_REGRESSION_PCT` | Maximum allowed regression    | `5%`    |
 
 ## Security Considerations
 
@@ -87,12 +88,12 @@ This agent exposes the following MCP tools:
 
 ### Metrics
 
-| Metric | Type | Description |
-|--------|------|-------------|
-| `evaluator.evaluations.total` | Counter | Total evaluations run |
-| `evaluator.judge.requests` | Counter | LLM judge API calls |
+| Metric                           | Type    | Description           |
+| -------------------------------- | ------- | --------------------- |
+| `evaluator.evaluations.total`    | Counter | Total evaluations run |
+| `evaluator.judge.requests`       | Counter | LLM judge API calls   |
 | `evaluator.regressions.detected` | Counter | Regression detections |
-| `evaluator.quality.score` | Gauge | Overall quality score |
+| `evaluator.quality.score`        | Gauge   | Overall quality score |
 
 ## Checklist: Production Readiness
 

@@ -1,4 +1,5 @@
 ---
+
 skill_id: "confusion-matrix"
 display_name: "Confusion Matrix Skill"
 version: "1.0.0"
@@ -14,11 +15,11 @@ Computes confusion matrix and derived metrics (accuracy, precision, recall, F1) 
 
 ## MCP Tools
 
-| Tool | Input Schema | Output | Rate Limit |
-|------|-------------|--------|------------|
-| `compute_matrix` | `z.object({ predictions: z.array(z.string()), ground_truth: z.array(z.string()) })` | `{ matrix: object, metrics: object }` | 50 RPM |
-| `compute_multiclass` | `z.object({ predictions: z.array(z.string()), ground_truth: z.array(z.string()), labels: z.array(z.string()) })` | `{ matrix: object, per_class: object, macro_avg: object }` | 30 RPM |
-| `generate_report` | `z.object({ matrix: z.object() })` | `{ report: string, visualization: string }` | 20 RPM |
+| Tool                 | Input Schema                                                                                                     | Output                                                     | Rate Limit |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ---------- |
+| `compute_matrix`     | `z.object({ predictions: z.array(z.string()), ground_truth: z.array(z.string()) })`                              | `{ matrix: object, metrics: object }`                      | 50 RPM     |
+| `compute_multiclass` | `z.object({ predictions: z.array(z.string()), ground_truth: z.array(z.string()), labels: z.array(z.string()) })` | `{ matrix: object, per_class: object, macro_avg: object }` | 30 RPM     |
+| `generate_report`    | `z.object({ matrix: z.object() })`                                                                               | `{ report: string, visualization: string }`                | 20 RPM     |
 
 ### Tool: compute_matrix
 
@@ -30,7 +31,7 @@ Computes confusion matrix for binary classification.
 z.object({
   predictions: z.array(z.string()).describe('Predicted labels'),
   ground_truth: z.array(z.string()).describe('True labels'),
-})
+});
 ```
 
 **Output:**
@@ -42,14 +43,14 @@ z.object({
     tn: number;
     fp: number;
     fn: number;
-  };
+  }
   metrics: {
     accuracy: number;
     precision: number;
     recall: number;
     f1: number;
     support: number;
-  };
+  }
 }
 ```
 
@@ -58,6 +59,7 @@ z.object({
 ### Compute Binary Metrics
 
 **Request:**
+
 ```json
 {
   "name": "compute_matrix",
@@ -69,6 +71,7 @@ z.object({
 ```
 
 **Response:**
+
 ```json
 {
   "matrix": {
@@ -89,10 +92,10 @@ z.object({
 
 ## Error Handling
 
-| Error Type | Cause | Recovery |
-|------------|-------|----------|
+| Error Type        | Cause                                               | Recovery                 |
+| ----------------- | --------------------------------------------------- | ------------------------ |
 | `LENGTH_MISMATCH` | Predictions and ground truth have different lengths | Return error with counts |
-| `EMPTY_INPUT` | No data provided | Return zero metrics |
+| `EMPTY_INPUT`     | No data provided                                    | Return zero metrics      |
 
 ## Security Considerations
 
@@ -103,3 +106,4 @@ z.object({
 
 ```bash
 npm test -- tests/skills/confusion-matrix.test.ts
+```

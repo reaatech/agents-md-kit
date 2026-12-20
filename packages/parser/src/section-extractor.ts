@@ -189,7 +189,7 @@ export function flattenSectionTitles(sections: Section[]): string[] {
 export function hasSection(sections: Section[], title: string): boolean {
   const lowerTitle = title.toLowerCase();
   return sections.some(
-    (s) => s.title.toLowerCase() === lowerTitle || hasSection(s.subsections, title)
+    (s) => s.title.toLowerCase() === lowerTitle || hasSection(s.subsections, title),
   );
 }
 

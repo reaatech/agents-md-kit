@@ -82,7 +82,7 @@ describe('reporters', () => {
     expect(reportValidationAsMarkdown(validationResult)).toContain('Validation Report');
     expect(reportMarkdownValidation(validationResult)).toContain('heading-missing');
     expect(reportScaffoldResult(['a'], ['b'], [{ path: 'c', error: 'boom' }])).toContain(
-      'Scaffold Results'
+      'Scaffold Results',
     );
   });
 
@@ -102,7 +102,7 @@ describe('reporters', () => {
           fixableCount: 0,
         },
       ],
-      outputPath
+      outputPath,
     );
 
     expect(readFileSync(outputPath, 'utf-8')).toContain('agents-md-kit Report');

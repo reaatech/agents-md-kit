@@ -1,4 +1,5 @@
 ---
+
 skill_id: "changelog-generation"
 display_name: "Changelog Generation"
 version: "1.0.0"
@@ -14,9 +15,9 @@ Automatically generates CHANGELOG.md files and version bumps using [Changesets](
 
 ## MCP Tools
 
-| Tool | Input Schema | Output | Rate Limit |
-|------|-------------|--------|------------|
-| `get_examples` | `z.object({ type: z.string().optional(), show: z.string().optional() })` | `{ content: string }` or `Array<string>` | 60 RPM |
+| Tool           | Input Schema                                                             | Output                                   | Rate Limit |
+| -------------- | ------------------------------------------------------------------------ | ---------------------------------------- | ---------- |
+| `get_examples` | `z.object({ type: z.string().optional(), show: z.string().optional() })` | `{ content: string }` or `Array<string>` | 60 RPM     |
 
 The changelog-generation skill leverages the Changesets workflow rather than raw git parsing. See the release-prep skill for version bump orchestration.
 
@@ -26,6 +27,7 @@ The changelog-generation skill leverages the Changesets workflow rather than raw
 
 - **User intent:** Record a new change for the next release
 - **CLI command:**
+
   ```bash
   pnpm changeset
   ```
@@ -37,6 +39,7 @@ The changelog-generation skill leverages the Changesets workflow rather than raw
 
 - **User intent:** See what pending changes will be included in the next release
 - **CLI command:**
+
   ```bash
   pnpm changeset status
   ```
@@ -78,12 +81,12 @@ Developer creates changeset  →  PR merges to main
 
 ### Known Failure Modes
 
-| Failure | Cause | Recovery |
-|---------|-------|----------|
-| No changesets found | Nothing to release | No-op, workflow succeeds |
-| Version conflict | Multiple PRs changing same packages | Resolve in Version Packages PR |
-| Changelog merge conflict | Parallel release PRs | Resolve manually, re-generate |
-| npm publish failure | Token/network issue | Re-run workflow after fixing |
+| Failure                  | Cause                               | Recovery                       |
+| ------------------------ | ----------------------------------- | ------------------------------ |
+| No changesets found      | Nothing to release                  | No-op, workflow succeeds       |
+| Version conflict         | Multiple PRs changing same packages | Resolve in Version Packages PR |
+| Changelog merge conflict | Parallel release PRs                | Resolve manually, re-generate  |
+| npm publish failure      | Token/network issue                 | Re-run workflow after fixing   |
 
 ### Recovery Strategies
 

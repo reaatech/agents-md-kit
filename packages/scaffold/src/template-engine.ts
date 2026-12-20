@@ -7,7 +7,9 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const moduleDirectory =
+  typeof __dirname === 'string' ? __dirname : path.dirname(fileURLToPath(import.meta.url));
+const SAFE_TEMPLATE_NAME = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/;
 
 /**
  * Template variable context
@@ -23,7 +25,8 @@ export function compileTemplate(template: string, context: TemplateContext): str
   let result = template;
 
   for (const [key, value] of Object.entries(context)) {
-    const placeholder = new RegExp(`\\{\\{\\s*${key}\\s*\\}\\}`, 'g');
+    const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const placeholder = new RegExp(`\\{\\{\\s*${escapedKey}\\s*\\}\\}`, 'g');
     if (Array.isArray(value)) {
       result = result.replace(placeholder, value.join('\n'));
     } else if (typeof value === 'boolean') {
@@ -45,7 +48,10 @@ export function compileTemplate(template: string, context: TemplateContext): str
  * Load a template file from the templates directory
  */
 export function loadTemplate(templateName: string): string {
-  const templatePath = path.join(__dirname, '../templates', `${templateName}.hbs`);
+  if (!SAFE_TEMPLATE_NAME.test(templateName)) {
+    throw new Error('Template name must be a single safe component');
+  }
+  const templatePath = path.join(moduleDirectory, '../templates', `${templateName}.hbs`);
 
   if (!fs.existsSync(templatePath)) {
     throw new Error(`Template not found: ${templateName}`);
@@ -58,7 +64,7 @@ export function loadTemplate(templateName: string): string {
  * Get list of available templates
  */
 export function getAvailableTemplates(): string[] {
-  const templatesDir = path.join(__dirname, '../templates');
+  const templatesDir = path.join(moduleDirectory, '../templates');
 
   if (!fs.existsSync(templatesDir)) {
     return [];

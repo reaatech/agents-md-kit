@@ -1,4 +1,5 @@
 ---
+
 agent_id: 'test-agent'
 display_name: 'Test Agent'
 version: '1.0.0'

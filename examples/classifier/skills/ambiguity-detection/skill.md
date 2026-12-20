@@ -1,4 +1,5 @@
 ---
+
 skill_id: "ambiguity-detection"
 display_name: "Ambiguity Detection Skill"
 version: "1.0.0"
@@ -14,11 +15,11 @@ Analyzes input text to detect ambiguity, vagueness, or insufficient information 
 
 ## MCP Tools
 
-| Tool | Input Schema | Output | Rate Limit |
-|------|-------------|--------|------------|
-| `detect_ambiguity` | `z.object({ text: z.string(), context: z.object().optional() })` | `{ is_ambiguous: boolean, score: number, reasons: array }` | 100 RPM |
-| `suggest_clarification` | `z.object({ text: z.string(), ambiguity_reasons: z.array(z.string()) })` | `{ questions: array }` | 50 RPM |
-| `get_ambiguity_threshold` | `z.object({})` | `{ threshold: number }` | 60 RPM |
+| Tool                      | Input Schema                                                             | Output                                                     | Rate Limit |
+| ------------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------- | ---------- |
+| `detect_ambiguity`        | `z.object({ text: z.string(), context: z.object().optional() })`         | `{ is_ambiguous: boolean, score: number, reasons: array }` | 100 RPM    |
+| `suggest_clarification`   | `z.object({ text: z.string(), ambiguity_reasons: z.array(z.string()) })` | `{ questions: array }`                                     | 50 RPM     |
+| `get_ambiguity_threshold` | `z.object({})`                                                           | `{ threshold: number }`                                    | 60 RPM     |
 
 ### Tool: detect_ambiguity
 
@@ -29,11 +30,13 @@ Detects ambiguity in input text.
 ```typescript
 z.object({
   text: z.string().describe('The input text to analyze'),
-  context: z.object({
-    domain: z.string().optional(),
-    previous_turns: z.array(z.object()).optional(),
-  }).optional(),
-})
+  context: z
+    .object({
+      domain: z.string().optional(),
+      previous_turns: z.array(z.object()).optional(),
+    })
+    .optional(),
+});
 ```
 
 **Output:**
@@ -56,6 +59,7 @@ z.object({
 ### Detect Ambiguous Request
 
 **Request:**
+
 ```json
 {
   "name": "detect_ambiguity",
@@ -66,6 +70,7 @@ z.object({
 ```
 
 **Response:**
+
 ```json
 {
   "is_ambiguous": true,
@@ -89,6 +94,7 @@ z.object({
 ### Detect Clear Request
 
 **Request:**
+
 ```json
 {
   "name": "detect_ambiguity",
@@ -99,6 +105,7 @@ z.object({
 ```
 
 **Response:**
+
 ```json
 {
   "is_ambiguous": false,
@@ -110,20 +117,20 @@ z.object({
 
 ## Error Handling
 
-| Error Type | Cause | Recovery |
-|------------|-------|----------|
-| `EMPTY_INPUT` | Empty or whitespace-only text | Return high ambiguity score |
-| `LANGUAGE_NOT_SUPPORTED` | Text in unsupported language | Return neutral score with warning |
+| Error Type               | Cause                         | Recovery                          |
+| ------------------------ | ----------------------------- | --------------------------------- |
+| `EMPTY_INPUT`            | Empty or whitespace-only text | Return high ambiguity score       |
+| `LANGUAGE_NOT_SUPPORTED` | Text in unsupported language  | Return neutral score with warning |
 
 ## Ambiguity Types
 
-| Type | Description |
-|------|-------------|
-| `vague_request` | Request lacks specific details |
-| `missing_context` | Insufficient context for action |
-| `pronoun_ambiguity` | Unclear pronoun references |
-| `multiple_intents` | Text could match multiple intents |
-| `contradiction` | Conflicting information in text |
+| Type                | Description                       |
+| ------------------- | --------------------------------- |
+| `vague_request`     | Request lacks specific details    |
+| `missing_context`   | Insufficient context for action   |
+| `pronoun_ambiguity` | Unclear pronoun references        |
+| `multiple_intents`  | Text could match multiple intents |
+| `contradiction`     | Conflicting information in text   |
 
 ## Security Considerations
 
@@ -139,3 +146,4 @@ z.object({
 
 ```bash
 npm test -- tests/skills/ambiguity-detection.test.ts
+```

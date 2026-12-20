@@ -44,9 +44,9 @@ import type { ParsedDocument, LintFinding } from '../types/domain.js';
 
 export function myRule(doc: ParsedDocument): LintFinding[] {
   const findings: LintFinding[] = [];
-  
+
   // Check something about the document
-  if (!doc.sections.some(s => s.heading === 'My Section')) {
+  if (!doc.sections.some((s) => s.heading === 'My Section')) {
     findings.push({
       rule: 'my-rule',
       severity: 'warning',
@@ -54,7 +54,7 @@ export function myRule(doc: ParsedDocument): LintFinding[] {
       location: { line: 1, column: 1 },
     });
   }
-  
+
   return findings;
 }
 ```

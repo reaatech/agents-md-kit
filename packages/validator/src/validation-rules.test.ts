@@ -25,7 +25,7 @@ Test.
     expect(result.valid).toBe(false);
     expect(result.errors.some((finding) => finding.rule === 'heading-missing')).toBe(true);
     expect(result.warnings.some((finding) => finding.rule === 'missing-recommended-section')).toBe(
-      true
+      true,
     );
   });
 
@@ -651,8 +651,10 @@ Handled.
 PII encrypted. Permissions required.
 `;
     const document = await parseMarkdown(content, 'skill.md');
+    const table = document.tables[0];
+    if (!table) throw new Error('Expected a table');
     document.tables[0] = {
-      ...document.tables[0]!,
+      ...table,
       rows: [['', 'z.string()', 'string']],
     };
     const result = validateSkillMd(document);

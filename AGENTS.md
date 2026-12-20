@@ -1,4 +1,5 @@
 ---
+
 agent_id: "agents-md-kit"
 display_name: "Agents.md Kit"
 version: "1.0.0"
@@ -54,29 +55,29 @@ under the `@reaatech/agents-markdown-*` scope, plus examples and end-to-end test
 
 ### Key Packages
 
-| Package | npm Name | Purpose |
-|---------|----------|---------|
-| **core** | `@reaatech/agents-markdown` | Domain types, Zod schemas, shared utilities |
-| **parser** | `@reaatech/agents-markdown-parser` | Markdown AST extraction with line number preservation |
-| **validator** | `@reaatech/agents-markdown-validator` | Zod schema validation for AGENTS.md and SKILL.md |
-| **linter** | `@reaatech/agents-markdown-linter` | 18 built-in style, content, and best-practice rules |
-| **scaffold** | `@reaatech/agents-markdown-scaffold` | Handlebars template-based file generation |
-| **reporter** | `@reaatech/agents-markdown-reporter` | Console, JSON, HTML, and Markdown output formats |
-| **observability** | `@reaatech/agents-markdown-observability` | Pino structured logging + OpenTelemetry metrics |
-| **cli** | `@reaatech/agents-markdown-cli` | CLI tool — `agents-md-kit` command |
-| **mcp-server** | `@reaatech/agents-markdown-mcp-server` | MCP server over Stdio and StreamableHTTP transports |
+| Package           | npm Name                                  | Purpose                                               |
+| ----------------- | ----------------------------------------- | ----------------------------------------------------- |
+| **core**          | `@reaatech/agents-markdown`               | Domain types, Zod schemas, shared utilities           |
+| **parser**        | `@reaatech/agents-markdown-parser`        | Markdown AST extraction with line number preservation |
+| **validator**     | `@reaatech/agents-markdown-validator`     | Zod schema validation for AGENTS.md and SKILL.md      |
+| **linter**        | `@reaatech/agents-markdown-linter`        | 18 built-in style, content, and best-practice rules   |
+| **scaffold**      | `@reaatech/agents-markdown-scaffold`      | Handlebars template-based file generation             |
+| **reporter**      | `@reaatech/agents-markdown-reporter`      | Console, JSON, HTML, and Markdown output formats      |
+| **observability** | `@reaatech/agents-markdown-observability` | Pino structured logging + OpenTelemetry metrics       |
+| **cli**           | `@reaatech/agents-markdown-cli`           | CLI tool — `agents-md-kit` command                    |
+| **mcp-server**    | `@reaatech/agents-markdown-mcp-server`    | MCP server over Stdio and StreamableHTTP transports   |
 
 ### Toolchain
 
-| Concern | Tool |
-|---------|------|
-| Build | `tsup` (dual CJS/ESM per package) |
-| Orchestration | `turbo` (Turborepo) |
-| Package manager | `pnpm` (workspaces) |
-| Lint + Format | `biome` |
-| Versioning + Release | `changesets` + GitHub Actions |
-| Type check | `tsc --noEmit -p tsconfig.typecheck.json` |
-| Test | `vitest` (per-package, co-located) |
+| Concern              | Tool                                      |
+| -------------------- | ----------------------------------------- |
+| Build                | `tsup` (dual CJS/ESM per package)         |
+| Orchestration        | `turbo` (Turborepo)                       |
+| Package manager      | `pnpm` (workspaces)                       |
+| Lint + Format        | `biome`                                   |
+| Versioning + Release | `changesets` + GitHub Actions             |
+| Type check           | `tsc --noEmit -p tsconfig.typecheck.json` |
+| Test                 | `vitest` (per-package, co-located)        |
 
 ---
 
@@ -87,15 +88,15 @@ to a validation or generation capability.
 
 ### Available Skills
 
-| Skill ID | File | Description |
-|----------|------|-------------|
-| `schema-validation` | `skills/schema-validation/skill.md` | Zod schema validation for AGENTS.md/SKILL.md |
-| `linting` | `skills/linting/skill.md` | Style and structure linting rules |
-| `scaffolding` | `skills/scaffolding/skill.md` | Template-based file generation |
-| `examples` | `skills/examples/skill.md` | Curated example gallery |
-| `changelog-generation` | `skills/changelog-generation/skill.md` | Generate changelogs with changesets |
-| `documentation-refresh` | `skills/documentation-refresh/skill.md` | Sync docs with code changes |
-| `release-prep` | `skills/release-prep/skill.md` | Orchestrate changeset-based release workflow |
+| Skill ID                | File                                    | Description                                  |
+| ----------------------- | --------------------------------------- | -------------------------------------------- |
+| `schema-validation`     | `skills/schema-validation/skill.md`     | Zod schema validation for AGENTS.md/SKILL.md |
+| `linting`               | `skills/linting/skill.md`               | Style and structure linting rules            |
+| `scaffolding`           | `skills/scaffolding/skill.md`           | Template-based file generation               |
+| `examples`              | `skills/examples/skill.md`              | Curated example gallery                      |
+| `changelog-generation`  | `skills/changelog-generation/skill.md`  | Generate changelogs with changesets          |
+| `documentation-refresh` | `skills/documentation-refresh/skill.md` | Sync docs with code changes                  |
+| `release-prep`          | `skills/release-prep/skill.md`          | Orchestrate changeset-based release workflow |
 
 ---
 
@@ -112,43 +113,43 @@ agent_id: "my-agent"
 display_name: "My Agent"
 version: "1.0.0"
 description: "Brief description of agent capabilities"
-type: "mcp"  # mcp, orchestrator, classifier, router, evaluator
+type: "mcp" # mcp, orchestrator, classifier, router, evaluator
 ---
 ```
 
 ### Required Sections
 
-| Section | Heading Level | Description |
-|---------|---------------|-------------|
-| Title | `#` | Agent name as the main heading |
-| What this is | `##` | One-paragraph description of the agent |
-| Architecture Overview | `##` | ASCII diagram and component table |
-| Skill System | `##` | Table of skills with references to skills/*.md files |
-| MCP Integration | `##` | MCP tools, protocol details, request/response formats |
-| Security Considerations | `##` | PII handling, authentication, input validation |
-| Observability | `##` | Logging, tracing, metrics |
-| Checklist: Production Readiness | `##` | Pre-deployment checklist |
+| Section                         | Heading Level | Description                                           |
+| ------------------------------- | ------------- | ----------------------------------------------------- |
+| Title                           | `#`           | Agent name as the main heading                        |
+| What this is                    | `##`          | One-paragraph description of the agent                |
+| Architecture Overview           | `##`          | ASCII diagram and component table                     |
+| Skill System                    | `##`          | Table of skills with references to skills/*.md files  |
+| MCP Integration                 | `##`          | MCP tools, protocol details, request/response formats |
+| Security Considerations         | `##`          | PII handling, authentication, input validation        |
+| Observability                   | `##`          | Logging, tracing, metrics                             |
+| Checklist: Production Readiness | `##`          | Pre-deployment checklist                              |
 
 ### Recommended Sections
 
-| Section | Heading Level | Description |
-|---------|---------------|-------------|
-| Agent Configuration | `##` | Environment variables and configuration |
-| Error Handling | `##` | Known failure modes and recovery strategies |
-| Testing | `##` | Testing approach and test structure |
-| Deployment | `##` | Deployment instructions and infrastructure |
-| References | `##` | Links to related documentation |
+| Section             | Heading Level | Description                                 |
+| ------------------- | ------------- | ------------------------------------------- |
+| Agent Configuration | `##`          | Environment variables and configuration     |
+| Error Handling      | `##`          | Known failure modes and recovery strategies |
+| Testing             | `##`          | Testing approach and test structure         |
+| Deployment          | `##`          | Deployment instructions and infrastructure  |
+| References          | `##`          | Links to related documentation              |
 
 ### Validation Rules
 
-| Rule | Severity | Description |
-|------|----------|-------------|
-| Required sections present | error | All required sections must exist |
-| Section ordering | warning | Sections should follow recommended order |
-| Skill references valid | error | Referenced skills/*.md files must exist |
-| MCP tools documented | warning | MCP tools should have input/output schemas |
-| Security mentions PII | warning | Security section should mention PII handling |
-| Observability mentions logging | warning | Observability section should mention structured logging |
+| Rule                           | Severity | Description                                             |
+| ------------------------------ | -------- | ------------------------------------------------------- |
+| Required sections present      | error    | All required sections must exist                        |
+| Section ordering               | warning  | Sections should follow recommended order                |
+| Skill references valid         | error    | Referenced skills/*.md files must exist                 |
+| MCP tools documented           | warning  | MCP tools should have input/output schemas              |
+| Security mentions PII          | warning  | Security section should mention PII handling            |
+| Observability mentions logging | warning  | Observability section should mention structured logging |
 
 ---
 
@@ -165,39 +166,39 @@ skill_id: "my-skill"
 display_name: "My Skill"
 version: "1.0.0"
 description: "Brief description of skill capabilities"
-category: "tool"  # tool, orchestration, evaluation, routing
+category: "tool" # tool, orchestration, evaluation, routing
 ---
 ```
 
 ### Required Sections
 
-| Section | Heading Level | Description |
-|---------|---------------|-------------|
-| Title | `#` | Skill name as the main heading |
-| Capability | `##` | One-sentence description of what this skill enables |
-| MCP Tools | `##` | Table of tools with input schemas and outputs |
-| Usage Examples | `##` | At least 2 examples (success and error cases) |
-| Error Handling | `##` | Known failures and recovery strategies |
-| Security Considerations | `##` | PII, permissions, audit logging |
+| Section                 | Heading Level | Description                                         |
+| ----------------------- | ------------- | --------------------------------------------------- |
+| Title                   | `#`           | Skill name as the main heading                      |
+| Capability              | `##`          | One-sentence description of what this skill enables |
+| MCP Tools               | `##`          | Table of tools with input schemas and outputs       |
+| Usage Examples          | `##`          | At least 2 examples (success and error cases)       |
+| Error Handling          | `##`          | Known failures and recovery strategies              |
+| Security Considerations | `##`          | PII, permissions, audit logging                     |
 
 ### MCP Tools Table Format
 
 ```markdown
 ### MCP Tools
 
-| Tool | Input Schema | Output | Rate Limit |
-|------|-------------|--------|------------|
-| `tool_name` | `z.object({ param: z.string() })` | `{ result: string }` | 60 RPM |
+| Tool        | Input Schema                      | Output               | Rate Limit |
+| ----------- | --------------------------------- | -------------------- | ---------- |
+| `tool_name` | `z.object({ param: z.string() })` | `{ result: string }` | 60 RPM     |
 ```
 
 ### Validation Rules
 
-| Rule | Severity | Description |
-|------|----------|-------------|
-| Required sections present | error | All required sections must exist |
-| MCP tools table valid | error | Tools table must have Tool, Input Schema, Output columns |
-| Examples include error case | warning | At least one example should show error handling |
-| Security mentions permissions | warning | Security section should mention permission requirements |
+| Rule                          | Severity | Description                                              |
+| ----------------------------- | -------- | -------------------------------------------------------- |
+| Required sections present     | error    | All required sections must exist                         |
+| MCP tools table valid         | error    | Tools table must have Tool, Input Schema, Output columns |
+| Examples include error case   | warning  | At least one example should show error handling          |
+| Security mentions permissions | warning  | Security section should mention permission requirements  |
 
 ---
 
@@ -231,24 +232,24 @@ agents-md-kit examples show mcp-server
 ### Library Usage
 
 ```typescript
-import { parseMarkdown } from "@reaatech/agents-markdown-parser";
-import { validate } from "@reaatech/agents-markdown-validator";
-import { runLintRules } from "@reaatech/agents-markdown-linter";
-import { generateFiles } from "@reaatech/agents-markdown-scaffold";
+import { parseMarkdown } from '@reaatech/agents-markdown-parser';
+import { validate } from '@reaatech/agents-markdown-validator';
+import { runLintRules } from '@reaatech/agents-markdown-linter';
+import { generateFiles } from '@reaatech/agents-markdown-scaffold';
 
-const doc = await parseMarkdown(content, "./AGENTS.md");
+const doc = await parseMarkdown(content, './AGENTS.md');
 const validationResult = validate(doc);
 const lintResult = runLintRules(doc);
 ```
 
 ### Exit Codes
 
-| Code | Meaning |
-|------|---------|
-| `0` | All checks passed (only info-level findings) |
-| `1` | Validation errors found |
-| `2` | Lint warnings found (with `--fail-on warning`) |
-| `3` | Execution error (file not found, parse error) |
+| Code | Meaning                                        |
+| ---- | ---------------------------------------------- |
+| `0`  | All checks passed (only info-level findings)   |
+| `1`  | Validation errors found                        |
+| `2`  | Lint warnings found (with `--fail-on warning`) |
+| `3`  | Execution error (file not found, parse error)  |
 
 ### CI/CD Integration
 
@@ -259,8 +260,8 @@ name: Agents.md Lint
 on:
   pull_request:
     paths:
-      - '**/AGENTS.md'
-      - '**/skills/**/*.md'
+      - "**/AGENTS.md"
+      - "**/skills/**/*.md"
 
 jobs:
   lint:
@@ -340,7 +341,11 @@ The kit exposes MCP tools for agent integration via `@reaatech/agents-markdown-m
     "outputDir": "./agents/my-orchestrator/",
     "skills": [
       { "skillId": "routing", "displayName": "Routing", "skillType": "orchestration" },
-      { "skillId": "circuit-breaker", "displayName": "Circuit Breaker", "skillType": "orchestration" }
+      {
+        "skillId": "circuit-breaker",
+        "displayName": "Circuit Breaker",
+        "skillType": "orchestration"
+      }
     ]
   }
 }
@@ -363,37 +368,37 @@ The kit exposes MCP tools for agent integration via `@reaatech/agents-markdown-m
 
 ### Style Rules
 
-| Rule ID | Severity | Description | Auto-fix |
-|---------|----------|-------------|----------|
-| `heading-order` | warning | Heading levels skipped | Yes |
-| `no-code-language` | warning | Code block missing language | Yes |
-| `trailing-whitespace` | info | Trailing whitespace | Yes |
-| `line-too-long` | info | Line exceeds 120 chars | No |
-| `table-format` | warning | Table formatting inconsistent | Yes |
-| `list-format` | warning | List markers inconsistent | No |
+| Rule ID               | Severity | Description                   | Auto-fix |
+| --------------------- | -------- | ----------------------------- | -------- |
+| `heading-order`       | warning  | Heading levels skipped        | Yes      |
+| `no-code-language`    | warning  | Code block missing language   | Yes      |
+| `trailing-whitespace` | info     | Trailing whitespace           | Yes      |
+| `line-too-long`       | info     | Line exceeds 120 chars        | No       |
+| `table-format`        | warning  | Table formatting inconsistent | Yes      |
+| `list-format`         | warning  | List markers inconsistent     | No       |
 
 ### Content Rules
 
-| Rule ID | Severity | Description | Auto-fix |
-|---------|----------|-------------|----------|
-| `heading-missing` | error | Required section missing | Yes |
-| `empty-section` | warning | Section has no content | No |
-| `placeholder-text` | warning | TODO/FIXME placeholders | No |
-| `duplicate-section` | error | Duplicate section titles | No |
-| `broken-skill-ref` | error | References non-existent skill | No |
-| `duplicate-skill-id` | error | Multiple skills with same ID | No |
-| `section-ordering` | warning | Sections should follow recommended order | No |
-| `min-content-length` | warning | Sections should have minimum content | No |
+| Rule ID              | Severity | Description                              | Auto-fix |
+| -------------------- | -------- | ---------------------------------------- | -------- |
+| `heading-missing`    | error    | Required section missing                 | Yes      |
+| `empty-section`      | warning  | Section has no content                   | No       |
+| `placeholder-text`   | warning  | TODO/FIXME placeholders                  | No       |
+| `duplicate-section`  | error    | Duplicate section titles                 | No       |
+| `broken-skill-ref`   | error    | References non-existent skill            | No       |
+| `duplicate-skill-id` | error    | Multiple skills with same ID             | No       |
+| `section-ordering`   | warning  | Sections should follow recommended order | No       |
+| `min-content-length` | warning  | Sections should have minimum content     | No       |
 
 ### Best Practice Rules
 
-| Rule ID | Severity | Description | Auto-fix |
-|---------|----------|-------------|----------|
-| `missing-pii-mention` | warning | No PII handling in security | No |
-| `missing-confidence` | error | No confidence_threshold in config | No |
-| `missing-observability` | warning | No structured logging mentioned | No |
-| `incomplete-examples` | warning | Examples missing error cases | No |
-| `missing-mcp-schema` | warning | MCP tools missing input schemas | No |
+| Rule ID                 | Severity | Description                       | Auto-fix |
+| ----------------------- | -------- | --------------------------------- | -------- |
+| `missing-pii-mention`   | warning  | No PII handling in security       | No       |
+| `missing-confidence`    | error    | No confidence_threshold in config | No       |
+| `missing-observability` | warning  | No structured logging mentioned   | No       |
+| `incomplete-examples`   | warning  | Examples missing error cases      | No       |
+| `missing-mcp-schema`    | warning  | MCP tools missing input schemas   | No       |
 
 ---
 
@@ -439,14 +444,14 @@ Every lint/validate operation is logged with:
 
 ### OpenTelemetry Metrics
 
-| Metric | Type | Description |
-|--------|------|-------------|
-| `agents_md_kit.operations.total` | Counter | Total operations by type |
-| `agents_md_kit.operations.duration_ms` | Histogram | Operation latency |
-| `agents_md_kit.validation.errors` | Counter | Validation errors found |
-| `agents_md_kit.linting.warnings` | Counter | Lint warnings found |
-| `agents_md_kit.files.processed` | Counter | Files processed |
-| `agents_md_kit.scaffold.generations` | Counter | Scaffold operations |
+| Metric                                 | Type      | Description              |
+| -------------------------------------- | --------- | ------------------------ |
+| `agents_md_kit.operations.total`       | Counter   | Total operations by type |
+| `agents_md_kit.operations.duration_ms` | Histogram | Operation latency        |
+| `agents_md_kit.validation.errors`      | Counter   | Validation errors found  |
+| `agents_md_kit.linting.warnings`       | Counter   | Lint warnings found      |
+| `agents_md_kit.files.processed`        | Counter   | Files processed          |
+| `agents_md_kit.scaffold.generations`   | Counter   | Scaffold operations      |
 
 ---
 

@@ -54,7 +54,7 @@ export const lintAgentsMdTool = {
       const findings =
         severity !== undefined
           ? result.findings.filter(
-              (finding) => severityOrder[finding.severity] <= severityOrder[severity]
+              (finding) => severityOrder[finding.severity] <= severityOrder[severity],
             )
           : result.findings;
 
@@ -72,7 +72,7 @@ export const lintAgentsMdTool = {
                 fixableCount: findings.filter((finding) => finding.autoFixable).length,
               },
               null,
-              2
+              2,
             ),
           },
         ],

@@ -126,7 +126,7 @@ export function formatCodeBlock(codeBlock: CodeBlock): string {
  * Validate that code blocks have language identifiers
  */
 export function validateCodeBlockLanguages(
-  codeBlocks: CodeBlock[]
+  codeBlocks: CodeBlock[],
 ): Array<{ codeBlock: CodeBlock; hasLanguage: boolean }> {
   return codeBlocks.map((block) => ({
     codeBlock: block,

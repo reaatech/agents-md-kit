@@ -189,7 +189,7 @@ export function getMetricsManager(): MetricsManager {
  */
 export async function recordOperation<T>(
   operation: OperationType,
-  fn: () => Promise<T>
+  fn: () => Promise<T>,
 ): Promise<T> {
   const startTime = Date.now();
   try {

@@ -120,7 +120,7 @@ function normalizeFrontmatter(yaml: Record<string, unknown>, raw: string): Parse
  * Validate frontmatter structure
  */
 export function validateFrontmatterStructure(
-  frontmatter: ParsedFrontmatter | null
+  frontmatter: ParsedFrontmatter | null,
 ): Array<{ field: string; valid: boolean; message: string }> {
   if (!frontmatter) {
     return [{ field: 'frontmatter', valid: false, message: 'No frontmatter found' }];

@@ -28,10 +28,10 @@ pnpm add @reaatech/agents-markdown-linter
 ## Quick Start
 
 ```typescript
-import { parseMarkdown } from "@reaatech/agents-markdown-parser";
-import { runLintRules, registerRule, runAutoFix } from "@reaatech/agents-markdown-linter";
+import { parseMarkdown } from '@reaatech/agents-markdown-parser';
+import { runLintRules, registerRule, runAutoFix } from '@reaatech/agents-markdown-linter';
 
-const doc = await parseMarkdown(content, "./AGENTS.md");
+const doc = await parseMarkdown(content, './AGENTS.md');
 const result = runLintRules(doc);
 
 console.log(`Errors: ${result.errorCount}, Warnings: ${result.warningCount}`);
@@ -41,7 +41,7 @@ for (const finding of result.findings) {
 }
 
 // Auto-fix formatting issues
-const fixed = runAutoFix(content, ["trailing-whitespace", "no-code-language", "table-format"]);
+const fixed = runAutoFix(content, ['trailing-whitespace', 'no-code-language', 'table-format']);
 ```
 
 ## API Reference
@@ -51,9 +51,7 @@ const fixed = runAutoFix(content, ["trailing-whitespace", "no-code-language", "t
 Runs all registered rules against a document. Catches per-rule errors so one failing rule does not abort the run.
 
 ```typescript
-function runLintRules(
-  document: AgentsMdDocument | SkillMdDocument
-): LintResult
+function runLintRules(document: AgentsMdDocument | SkillMdDocument): LintResult;
 ```
 
 ### `registerRule(category, ruleId, rule, definition)`
@@ -62,17 +60,17 @@ Register a custom lint rule. Rules are side-effect modules — importing `@reaat
 
 ```typescript
 function registerRule(
-  category: "style" | "content" | "bestPractice",
+  category: 'style' | 'content' | 'bestPractice',
   ruleId: string,
   rule: LintRule,
-  definition: RuleDefinition
-): void
+  definition: RuleDefinition,
+): void;
 ```
 
 ### `getRegisteredRules()`
 
 ```typescript
-function getRegisteredRules(): RuleDefinition[]
+function getRegisteredRules(): RuleDefinition[];
 ```
 
 ### `runAutoFix(content, ruleIds)`
@@ -80,7 +78,7 @@ function getRegisteredRules(): RuleDefinition[]
 Apply auto-fixes for the specified rules. Returns the fixed content string.
 
 ```typescript
-function runAutoFix(content: string, ruleIds: string[]): string
+function runAutoFix(content: string, ruleIds: string[]): string;
 ```
 
 ### `getAutoFixableRules()`
@@ -88,69 +86,71 @@ function runAutoFix(content: string, ruleIds: string[]): string
 Returns the list of rule IDs that support auto-fix.
 
 ```typescript
-function getAutoFixableRules(): string[]
+function getAutoFixableRules(): string[];
 ```
 
 ## Built-in Rules
 
 ### Style Rules
 
-| Rule ID | Severity | Auto-fix | Description |
-|---------|----------|----------|-------------|
-| `heading-order` | warning | No | Heading levels must not be skipped (e.g., `##` then `####`) |
-| `no-code-language` | warning | Yes | Code blocks should specify a language |
-| `trailing-whitespace` | info | Yes | Lines must not have trailing whitespace |
-| `line-too-long` | info | No | Lines must not exceed 120 characters |
-| `table-format` | warning | Yes | Table rows must have consistent column counts |
-| `list-format` | warning | No | List markers must be consistent within a list |
+| Rule ID               | Severity | Auto-fix | Description                                                 |
+| --------------------- | -------- | -------- | ----------------------------------------------------------- |
+| `heading-order`       | warning  | No       | Heading levels must not be skipped (e.g., `##` then `####`) |
+| `no-code-language`    | warning  | Yes      | Code blocks should specify a language                       |
+| `trailing-whitespace` | info     | Yes      | Lines must not have trailing whitespace                     |
+| `line-too-long`       | info     | No       | Lines must not exceed 120 characters                        |
+| `table-format`        | warning  | Yes      | Table rows must have consistent column counts               |
+| `list-format`         | warning  | No       | List markers must be consistent within a list               |
 
 ### Content Rules
 
-| Rule ID | Severity | Auto-fix | Description |
-|---------|----------|----------|-------------|
-| `heading-missing` | error | Yes | Required section headings must be present |
-| `empty-section` | warning | No | Sections must contain content |
-| `placeholder-text` | warning | No | No `TODO`/`FIXME`/`TBD` placeholders |
-| `duplicate-section` | error | No | Section titles must be unique |
-| `broken-skill-ref` | error | No | Referenced skill files must exist |
-| `duplicate-skill-id` | error | No | Skill IDs must be unique |
-| `section-ordering` | warning | No | Sections should follow recommended order |
-| `min-content-length` | warning | No | Sections should have minimum content (20 chars) |
+| Rule ID              | Severity | Auto-fix | Description                                     |
+| -------------------- | -------- | -------- | ----------------------------------------------- |
+| `heading-missing`    | error    | Yes      | Required section headings must be present       |
+| `empty-section`      | warning  | No       | Sections must contain content                   |
+| `placeholder-text`   | warning  | No       | No `TODO`/`FIXME`/`TBD` placeholders            |
+| `duplicate-section`  | error    | No       | Section titles must be unique                   |
+| `broken-skill-ref`   | error    | No       | Referenced skill files must exist               |
+| `duplicate-skill-id` | error    | No       | Skill IDs must be unique                        |
+| `section-ordering`   | warning  | No       | Sections should follow recommended order        |
+| `min-content-length` | warning  | No       | Sections should have minimum content (20 chars) |
 
 ### Best Practice Rules
 
-| Rule ID | Severity | Auto-fix | Description |
-|---------|----------|----------|-------------|
-| `missing-pii-mention` | warning | No | Security section should mention PII handling |
-| `missing-observability` | warning | No | Observability section should mention structured logging |
-| `incomplete-examples` | warning | No | Usage examples should include both success and error cases |
-| `missing-mcp-schema` | warning | No | MCP tools should have input schemas documented |
-| `missing-confidence` | error | No | Agent config must include `confidence_threshold` |
+| Rule ID                 | Severity | Auto-fix | Description                                                |
+| ----------------------- | -------- | -------- | ---------------------------------------------------------- |
+| `missing-pii-mention`   | warning  | No       | Security section should mention PII handling               |
+| `missing-observability` | warning  | No       | Observability section should mention structured logging    |
+| `incomplete-examples`   | warning  | No       | Usage examples should include both success and error cases |
+| `missing-mcp-schema`    | warning  | No       | MCP tools should have input schemas documented             |
+| `missing-confidence`    | error    | No       | Agent config must include `confidence_threshold`           |
 
 ### Custom Rule Example
 
 ```typescript
-import { registerRule } from "@reaatech/agents-markdown-linter";
+import { registerRule } from '@reaatech/agents-markdown-linter';
 
-registerRule("style", "my-custom-rule",
+registerRule(
+  'style',
+  'my-custom-rule',
   (doc) => {
     const findings = [];
     if (!doc.frontmatter.description) {
       findings.push({
-        ruleId: "my-custom-rule",
-        severity: "warning",
-        message: "Description is recommended in frontmatter",
+        ruleId: 'my-custom-rule',
+        severity: 'warning',
+        message: 'Description is recommended in frontmatter',
       });
     }
     return findings;
   },
   {
-    id: "my-custom-rule",
-    description: "Enforce description in frontmatter",
-    severity: "warning",
-    category: "style",
+    id: 'my-custom-rule',
+    description: 'Enforce description in frontmatter',
+    severity: 'warning',
+    category: 'style',
     autoFixable: false,
-  }
+  },
 );
 ```
 

@@ -56,3 +56,7 @@ packages/*/src/**/*.d.ts.map
 
 # Development files
 DEV_PLAN.md
+
+# Package-time example bundles
+packages/cli/examples/
+packages/mcp-server/examples/

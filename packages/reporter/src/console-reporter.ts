@@ -115,7 +115,7 @@ export function reportLintResult(result: LintResult, options?: { verbose?: boole
       ? colorize(colors.green, '\u2713 Passed')
       : colorize(colors.red, '\u2717 Failed');
   lines.push(
-    `${status} - ${result.errorCount} errors, ${result.warningCount} warnings, ${info.length} info`
+    `${status} - ${result.errorCount} errors, ${result.warningCount} warnings, ${info.length} info`,
   );
 
   if (result.fixableCount > 0) {
@@ -178,7 +178,7 @@ export function reportValidationResult(result: ValidationResult): string {
 export function reportScaffoldResult(
   created: string[],
   skipped: string[],
-  errors: Array<{ path: string; error: string }>
+  errors: Array<{ path: string; error: string }>,
 ): string {
   const lines: string[] = [];
 
@@ -212,7 +212,7 @@ export function reportScaffoldResult(
 
   const total = created.length + skipped.length + errors.length;
   lines.push(
-    `Total: ${total} files - ${created.length} created, ${skipped.length} skipped, ${errors.length} errors`
+    `Total: ${total} files - ${created.length} created, ${skipped.length} skipped, ${errors.length} errors`,
   );
 
   return lines.join('\n');

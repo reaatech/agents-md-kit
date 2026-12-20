@@ -1,4 +1,5 @@
 ---
+
 skill_id: "confidence-scoring"
 display_name: "Confidence Scoring Skill"
 version: "1.0.0"
@@ -14,11 +15,11 @@ Calculates and validates confidence scores for classification results, providing
 
 ## MCP Tools
 
-| Tool | Input Schema | Output | Rate Limit |
-|------|-------------|--------|------------|
-| `calculate_confidence` | `z.object({ prediction: z.object(), model_id: z.string() })` | `{ confidence: number, calibrated: boolean }` | 100 RPM |
-| `calibrate_scores` | `z.object({ scores: z.array(z.object({ label: z.string(), score: z.number() })) })` | `{ calibrated_scores: array }` | 50 RPM |
-| `get_calibration_stats` | `z.object({ model_id: z.string() })` | `{ stats: object }` | 60 RPM |
+| Tool                    | Input Schema                                                                        | Output                                        | Rate Limit |
+| ----------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------- | ---------- |
+| `calculate_confidence`  | `z.object({ prediction: z.object(), model_id: z.string() })`                        | `{ confidence: number, calibrated: boolean }` | 100 RPM    |
+| `calibrate_scores`      | `z.object({ scores: z.array(z.object({ label: z.string(), score: z.number() })) })` | `{ calibrated_scores: array }`                | 50 RPM     |
+| `get_calibration_stats` | `z.object({ model_id: z.string() })`                                                | `{ stats: object }`                           | 60 RPM     |
 
 ### Tool: calculate_confidence
 
@@ -34,7 +35,7 @@ z.object({
     features: z.object().optional(),
   }),
   model_id: z.string().describe('Model identifier for calibration'),
-})
+});
 ```
 
 **Output:**
@@ -53,6 +54,7 @@ z.object({
 ### Calculate Calibrated Confidence
 
 **Request:**
+
 ```json
 {
   "name": "calculate_confidence",
@@ -71,6 +73,7 @@ z.object({
 ```
 
 **Response:**
+
 ```json
 {
   "confidence": 0.82,
@@ -82,10 +85,10 @@ z.object({
 
 ## Error Handling
 
-| Error Type | Cause | Recovery |
-|------------|-------|----------|
-| `MODEL_NOT_FOUND` | Model ID not registered | Return raw score without calibration |
-| `INVALID_SCORE` | Score outside [0, 1] range | Clamp to valid range |
+| Error Type        | Cause                      | Recovery                             |
+| ----------------- | -------------------------- | ------------------------------------ |
+| `MODEL_NOT_FOUND` | Model ID not registered    | Return raw score without calibration |
+| `INVALID_SCORE`   | Score outside [0, 1] range | Clamp to valid range                 |
 
 ## Security Considerations
 
@@ -100,3 +103,4 @@ z.object({
 
 ```bash
 npm test -- tests/skills/confidence-scoring.test.ts
+```

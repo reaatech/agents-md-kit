@@ -14,7 +14,7 @@ const missingPiiMentionRule: LintRule = (document) => {
 
   // Find security section
   const securitySection = document.sections?.find((s) =>
-    s.title.toLowerCase().includes('security')
+    s.title.toLowerCase().includes('security'),
   );
 
   if (!securitySection) {
@@ -54,7 +54,7 @@ const missingObservabilityRule: LintRule = (document) => {
 
   // Find observability section
   const observabilitySection = document.sections?.find((s) =>
-    s.title.toLowerCase().includes('observability')
+    s.title.toLowerCase().includes('observability'),
   );
 
   if (!observabilitySection) {

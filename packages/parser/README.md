@@ -28,7 +28,7 @@ pnpm add @reaatech/agents-markdown-parser
 ## Quick Start
 
 ```typescript
-import { parseMarkdown, extractSections, parseTables } from "@reaatech/agents-markdown-parser";
+import { parseMarkdown, extractSections, parseTables } from '@reaatech/agents-markdown-parser';
 
 const content = `---
 agent_id: my-agent
@@ -57,10 +57,10 @@ A test agent for demonstration.
 | Parser    | Parsing  |
 `;
 
-const doc = await parseMarkdown(content, "/path/to/AGENTS.md");
-console.log(doc.frontmatter.id);        // "my-agent"
-console.log(doc.title);                  // "My Agent"
-console.log(doc.sections.length);        // 2
+const doc = await parseMarkdown(content, '/path/to/AGENTS.md');
+console.log(doc.frontmatter.id); // "my-agent"
+console.log(doc.title); // "My Agent"
+console.log(doc.sections.length); // 2
 
 const sections = extractSections(content);
 const tables = parseTables(content);
@@ -75,25 +75,25 @@ The main entry point. Parses raw markdown into a fully structured document.
 ```typescript
 async function parseMarkdown(
   content: string,
-  path: string
-): Promise<AgentsMdDocument | SkillMdDocument>
+  path: string,
+): Promise<AgentsMdDocument | SkillMdDocument>;
 ```
 
 ### `parseMarkdownFiles(files)`
 
 ```typescript
 async function parseMarkdownFiles(
-  files: string[]
-): Promise<Array<AgentsMdDocument | SkillMdDocument>>
+  files: string[],
+): Promise<Array<AgentsMdDocument | SkillMdDocument>>;
 ```
 
 ### Document Navigation
 
-| Function | Signature | Description |
-|----------|-----------|-------------|
-| `getSectionTitles` | `(doc) => string[]` | All section titles in the document |
-| `findSection` | `(doc, title) => Section \| undefined` | Find a section by title (case-insensitive) |
-| `getHeadings` | `(doc) => Array<{title, level, line}>` | All headings with metadata |
+| Function           | Signature                              | Description                                |
+| ------------------ | -------------------------------------- | ------------------------------------------ |
+| `getSectionTitles` | `(doc) => string[]`                    | All section titles in the document         |
+| `findSection`      | `(doc, title) => Section \| undefined` | Find a section by title (case-insensitive) |
+| `getHeadings`      | `(doc) => Array<{title, level, line}>` | All headings with metadata                 |
 
 ### Frontmatter (`extractFrontmatter`)
 
@@ -102,20 +102,20 @@ function extractFrontmatter(content: string): {
   frontmatter: ParsedFrontmatter;
   frontmatterRange: { start: number; end: number };
   contentWithoutFrontmatter: string;
-}
+};
 ```
 
-| Function | Description |
-|----------|-------------|
-| `extractFrontmatter(content)` | Extract and parse YAML frontmatter |
-| `validateFrontmatterStructure(frontmatter)` | Check required fields exist |
-| `createFrontmatter(values, isSkill?)` | Generate a frontmatter string |
-| `updateFrontmatter(content, updates)` | Merge updates into existing frontmatter |
+| Function                                    | Description                             |
+| ------------------------------------------- | --------------------------------------- |
+| `extractFrontmatter(content)`               | Extract and parse YAML frontmatter      |
+| `validateFrontmatterStructure(frontmatter)` | Check required fields exist             |
+| `createFrontmatter(values, isSkill?)`       | Generate a frontmatter string           |
+| `updateFrontmatter(content, updates)`       | Merge updates into existing frontmatter |
 
 ### Section Extraction (`extractSections`)
 
 ```typescript
-function extractSections(content: string, lineOffset?: number): Section[]
+function extractSections(content: string, lineOffset?: number): Section[];
 
 interface Section {
   title: string;
@@ -126,20 +126,20 @@ interface Section {
 }
 ```
 
-| Function | Description |
-|----------|-------------|
-| `extractSections(content, lineOffset?)` | Build section hierarchy from headings |
-| `findSection(sections, title)` | Recursive case-insensitive find |
-| `findSectionByPath(sections, path)` | Find by array path (e.g. `["A", "B"]`) |
-| `findSectionByTitle(sections, title)` | Alias for `findSection` exported for disambiguation |
-| `flattenSectionTitles(sections)` | All titles in a flat array |
-| `hasSection(sections, title)` | Boolean existence check |
-| `getSectionsAtLevel(sections, level)` | Filter by heading level |
+| Function                                | Description                                         |
+| --------------------------------------- | --------------------------------------------------- |
+| `extractSections(content, lineOffset?)` | Build section hierarchy from headings               |
+| `findSection(sections, title)`          | Recursive case-insensitive find                     |
+| `findSectionByPath(sections, path)`     | Find by array path (e.g. `["A", "B"]`)              |
+| `findSectionByTitle(sections, title)`   | Alias for `findSection` exported for disambiguation |
+| `flattenSectionTitles(sections)`        | All titles in a flat array                          |
+| `hasSection(sections, title)`           | Boolean existence check                             |
+| `getSectionsAtLevel(sections, level)`   | Filter by heading level                             |
 
 ### Table Parsing (`parseTables`)
 
 ```typescript
-function parseTables(content: string): MarkdownTable[]
+function parseTables(content: string): MarkdownTable[];
 
 interface MarkdownTable {
   headers: string[];
@@ -148,25 +148,25 @@ interface MarkdownTable {
 }
 ```
 
-| Function | Description |
-|----------|-------------|
-| `parseTables(content)` | Extract all markdown tables |
-| `extractColumn(table, columnName)` | Extract a column by header name |
-| `tableToObjects(table)` | Convert to `Record<string, string>[]` |
-| `validateTableStructure(table)` | Check headers, duplicates, row consistency |
-| `formatTable(table)` | Format back to markdown string |
+| Function                           | Description                                |
+| ---------------------------------- | ------------------------------------------ |
+| `parseTables(content)`             | Extract all markdown tables                |
+| `extractColumn(table, columnName)` | Extract a column by header name            |
+| `tableToObjects(table)`            | Convert to `Record<string, string>[]`      |
+| `validateTableStructure(table)`    | Check headers, duplicates, row consistency |
+| `formatTable(table)`               | Format back to markdown string             |
 
 ### Code Block Extraction
 
-| Function | Description |
-|----------|-------------|
-| `extractCodeBlocks(content)` | Extract fenced code blocks |
-| `hasLanguage(codeBlock)` | Check if language is specified |
-| `getCodeBlocksByLanguage(blocks, language)` | Filter by language |
-| `mightContainSecret(codeBlock)` | Regex-based secret detection |
-| `formatCodeBlock(codeBlock)` | Format back to markdown |
-| `validateCodeBlockLanguages(blocks)` | Check which blocks have languages |
-| `getUniqueLanguages(blocks)` | Sorted unique language identifiers |
+| Function                                    | Description                        |
+| ------------------------------------------- | ---------------------------------- |
+| `extractCodeBlocks(content)`                | Extract fenced code blocks         |
+| `hasLanguage(codeBlock)`                    | Check if language is specified     |
+| `getCodeBlocksByLanguage(blocks, language)` | Filter by language                 |
+| `mightContainSecret(codeBlock)`             | Regex-based secret detection       |
+| `formatCodeBlock(codeBlock)`                | Format back to markdown            |
+| `validateCodeBlockLanguages(blocks)`        | Check which blocks have languages  |
+| `getUniqueLanguages(blocks)`                | Sorted unique language identifiers |
 
 ## Related Packages
 

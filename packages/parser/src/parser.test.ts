@@ -58,7 +58,7 @@ Content for section two.
 
   it('should find sections by title', () => {
     const sections = extractSections(
-      '## What this is\n\nContent.\n\n## Architecture Overview\n\nDetails.'
+      '## What this is\n\nContent.\n\n## Architecture Overview\n\nDetails.',
     );
 
     expect(hasSection(sections, 'What this is')).toBe(true);

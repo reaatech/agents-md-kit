@@ -4,11 +4,11 @@ Complete documentation of all linting rules available in agents-md-kit.
 
 ## Rule Severity Levels
 
-| Level | Description | CI Behavior |
-|-------|-------------|-------------|
-| `error` | Must be fixed | Fails CI |
-| `warning` | Should be fixed | Warns in CI |
-| `info` | Nice to have | Informational |
+| Level        | Description          | CI Behavior   |
+| ------------ | -------------------- | ------------- |
+| `error`      | Must be fixed        | Fails CI      |
+| `warning`    | Should be fixed      | Warns in CI   |
+| `info`       | Nice to have         | Informational |
 | `suggestion` | Optional improvement | Informational |
 
 ---
@@ -22,6 +22,7 @@ Complete documentation of all linting rules available in agents-md-kit.
 **Description:** Heading levels should not be skipped (e.g., h1 → h3 without h2).
 
 **Example (Invalid):**
+
 ```markdown
 # Main Title
 
@@ -29,6 +30,7 @@ Complete documentation of all linting rules available in agents-md-kit.
 ```
 
 **Example (Valid):**
+
 ```markdown
 # Main Title
 
@@ -46,6 +48,7 @@ Complete documentation of all linting rules available in agents-md-kit.
 **Description:** Code blocks should specify a language identifier.
 
 **Example (Invalid):**
+
 ````markdown
 ```
 const x = 5;
@@ -53,6 +56,7 @@ const x = 5;
 ````
 
 **Example (Valid):**
+
 ````markdown
 ```typescript
 const x = 5;
@@ -76,6 +80,7 @@ const x = 5;
 **Description:** Lines should not exceed 120 characters.
 
 **Configuration:**
+
 ```json
 {
   "rules": {
@@ -101,13 +106,17 @@ const x = 5;
 **Description:** List markers should be consistent throughout the document. Mixing `-`, `*`, and `+` is flagged.
 
 **Example (Invalid):**
+
 ```markdown
 - First item
+
 * Second item
-+ Third item
+
+- Third item
 ```
 
 **Example (Valid):**
+
 ```markdown
 - First item
 - Second item
@@ -125,6 +134,7 @@ const x = 5;
 **Description:** Required section headings must be present.
 
 **Required sections for AGENTS.md:**
+
 - `# {Agent Name}`
 - `## What this is`
 - `## Architecture Overview`
@@ -135,6 +145,7 @@ const x = 5;
 - `## Checklist: Production Readiness`
 
 **Required sections for SKILL.md:**
+
 - `# {Skill Name}`
 - `## Capability`
 - `## MCP Tools`
@@ -159,6 +170,7 @@ const x = 5;
 **Description:** Placeholder text (TODO, FIXME, TBD, etc.) should be resolved.
 
 **Detected patterns:**
+
 - `TODO`
 - `FIXME`
 - `TBD`
@@ -200,6 +212,7 @@ const x = 5;
 **Description:** Sections should follow the recommended order for AGENTS.md files.
 
 **Recommended order:**
+
 1. What this is
 2. Architecture Overview
 3. Skill System
@@ -227,6 +240,7 @@ const x = 5;
 **Description:** Security section must mention PII handling.
 
 **Required keywords:**
+
 - PII
 - personal information
 - sensitive data
@@ -265,6 +279,7 @@ const x = 5;
 **Description:** Observability section must mention structured logging.
 
 **Required keywords:**
+
 - structured logging
 - JSON logging
 - log level
@@ -293,18 +308,20 @@ Rules can be configured via `.agentsmdrc.json` or `package.json`:
 
 ```markdown
 ---
+
 # agents-md-disable
-agent_id: "my-agent"
----
+
+## agent_id: "my-agent"
 ```
 
 ### Disable for specific rule
 
 ```markdown
 ---
+
 # agents-md-disable:line-too-long
-agent_id: "my-agent"
----
+
+## agent_id: "my-agent"
 ```
 
 ### Disable for single line
@@ -321,7 +338,9 @@ const longLine = "this is a very long line that exceeds 120 characters"; // agen
 
 <!-- agents-md-disable-start -->
 ### Another skipped heading
+
 #### And another
+
 <!-- agents-md-disable-end -->
 ```
 
@@ -343,3 +362,4 @@ npm run lint -- examples/ --severity error
 
 # Auto-fix fixable issues
 npm run format:fix
+```

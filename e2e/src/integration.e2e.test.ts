@@ -44,7 +44,7 @@ describe('Integration Tests', () => {
     it('should lint a valid SKILL.md file', async () => {
       const content = readFileSync(
         join(rootDir, 'examples', 'mcp-server', 'skills', 'echo', 'skill.md'),
-        'utf-8'
+        'utf-8',
       );
       const document = await parseMarkdown(content, 'skill.md');
       const result = runLintRules(document);
@@ -68,7 +68,7 @@ describe('Integration Tests', () => {
     it('should validate a valid SKILL.md file', async () => {
       const content = readFileSync(
         join(rootDir, 'examples', 'mcp-server', 'skills', 'echo', 'skill.md'),
-        'utf-8'
+        'utf-8',
       );
       const document = await parseMarkdown(content, 'skill.md');
       const result = validate(document, { strict: false });

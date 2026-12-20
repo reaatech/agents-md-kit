@@ -22,7 +22,7 @@ describe('utils', () => {
 
     it('should throw with stringified object', () => {
       expect(() => assertNever({ key: 'value' } as never)).toThrow(
-        'Unexpected value: {"key":"value"}'
+        'Unexpected value: {"key":"value"}',
       );
     });
   });

@@ -5,7 +5,6 @@
 ### Patch Changes
 
 - [`4a267e3`](https://github.com/reaatech/agents-md-kit/commit/4a267e35391a35643d5a2915a09383b0e512e0cd) Thanks [@reaatech](https://github.com/reaatech)! - - **@reaatech/agents-markdown** (patch): Resolves CI security audit failure on main ([#39](https://github.com/reaatech/agents-md-kit/issues/39)), restoring green builds and addressing security audit findings. Also pulls in vitest 4.x in the e2e workspace.
-
   - **@reaatech/agents-markdown-cli** (patch): Resolves CI security audit failure on main ([#39](https://github.com/reaatech/agents-md-kit/issues/39)), restoring green builds and addressing security audit findings.
   - **@reaatech/agents-markdown-linter** (patch): Resolves CI security audit failure on main ([#39](https://github.com/reaatech/agents-md-kit/issues/39)), restoring green builds and addressing security audit findings.
   - **@reaatech/agents-markdown-mcp-server** (patch): Resolves CI security audit failure on main ([#39](https://github.com/reaatech/agents-md-kit/issues/39)) and bumps the runtime zod dependency to 4.4.3. Patch release aligns with the team's changeset.

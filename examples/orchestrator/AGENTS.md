@@ -1,4 +1,5 @@
 ---
+
 agent_id: "example-orchestrator"
 display_name: "Example Multi-Agent Orchestrator"
 version: "1.0.0"
@@ -33,22 +34,22 @@ This is an example orchestrator agent that demonstrates how to coordinate multip
 
 ### Key Components
 
-| Component | Description |
-|-----------|-------------|
-| **Orchestrator** | Main coordination logic and task routing |
-| **Intent Router** | Determines which sub-agent should handle a request |
+| Component           | Description                                               |
+| ------------------- | --------------------------------------------------------- |
+| **Orchestrator**    | Main coordination logic and task routing                  |
+| **Intent Router**   | Determines which sub-agent should handle a request        |
 | **Circuit Breaker** | Prevents cascade failures when sub-agents are unavailable |
-| **Session Manager** | Maintains conversation state across interactions |
+| **Session Manager** | Maintains conversation state across interactions          |
 
 ## Skill System
 
 Orchestrator agents use the following skills:
 
-| Skill ID | File | Description |
-|----------|------|-------------|
-| `routing` | `skills/routing/skill.md` | Intent-based routing to sub-agents |
-| `circuit-breaker` | `skills/circuit-breaker/skill.md` | Resilience pattern implementation |
-| `session-management` | `skills/session-management/skill.md` | Conversation state management |
+| Skill ID             | File                                 | Description                        |
+| -------------------- | ------------------------------------ | ---------------------------------- |
+| `routing`            | `skills/routing/skill.md`            | Intent-based routing to sub-agents |
+| `circuit-breaker`    | `skills/circuit-breaker/skill.md`    | Resilience pattern implementation  |
+| `session-management` | `skills/session-management/skill.md` | Conversation state management      |
 
 ## MCP Integration
 
@@ -56,11 +57,11 @@ This agent exposes the following MCP tools:
 
 ### Tools
 
-| Tool | Input Schema | Output | Description |
-|------|-------------|--------|-------------|
-| `orchestrate` | `z.object({ task: z.string(), context: z.object().optional() })` | `{ result: string, agent: string }` | Route and execute a task through sub-agents |
-| `get_session` | `z.object({ session_id: z.string() })` | `{ session: object }` | Retrieve conversation state |
-| `health_check` | `z.object({})` | `{ status: string, agents: object[] }` | Check health of all sub-agents |
+| Tool           | Input Schema                                                     | Output                                 | Description                                 |
+| -------------- | ---------------------------------------------------------------- | -------------------------------------- | ------------------------------------------- |
+| `orchestrate`  | `z.object({ task: z.string(), context: z.object().optional() })` | `{ result: string, agent: string }`    | Route and execute a task through sub-agents |
+| `get_session`  | `z.object({ session_id: z.string() })`                           | `{ session: object }`                  | Retrieve conversation state                 |
+| `health_check` | `z.object({})`                                                   | `{ status: string, agents: object[] }` | Check health of all sub-agents              |
 
 ### Example Request
 
@@ -92,13 +93,13 @@ This agent exposes the following MCP tools:
 
 ## Agent Configuration
 
-| Environment Variable | Description | Default |
-|---------------------|-------------|---------|
-| `LOG_LEVEL` | Logging level (debug, info, warn, error) | `info` |
-| `CONFIDENCE_THRESHOLD` | Minimum confidence for routing decisions | `0.7` |
-| `CIRCUIT_BREAKER_THRESHOLD` | Failure count before opening circuit | `5` |
-| `SESSION_TTL_SECONDS` | Session time-to-live | `3600` |
-| `TIMEOUT_MS` | Request timeout in milliseconds | `30000` |
+| Environment Variable        | Description                              | Default |
+| --------------------------- | ---------------------------------------- | ------- |
+| `LOG_LEVEL`                 | Logging level (debug, info, warn, error) | `info`  |
+| `CONFIDENCE_THRESHOLD`      | Minimum confidence for routing decisions | `0.7`   |
+| `CIRCUIT_BREAKER_THRESHOLD` | Failure count before opening circuit     | `5`     |
+| `SESSION_TTL_SECONDS`       | Session time-to-live                     | `3600`  |
+| `TIMEOUT_MS`                | Request timeout in milliseconds          | `30000` |
 
 ## Security Considerations
 
@@ -123,20 +124,20 @@ This agent exposes the following MCP tools:
 
 ## Error Handling
 
-| Error Type | Recovery Strategy |
-|------------|-------------------|
+| Error Type            | Recovery Strategy                                      |
+| --------------------- | ------------------------------------------------------ |
 | Sub-agent unavailable | Circuit breaker opens, return cached response or error |
-| Routing ambiguity | Escalate to human operator or ask clarifying questions |
-| Session expired | Create new session and notify user |
-| Timeout | Return partial results if available, log for retry |
+| Routing ambiguity     | Escalate to human operator or ask clarifying questions |
+| Session expired       | Create new session and notify user                     |
+| Timeout               | Return partial results if available, log for retry     |
 
 ### Circuit Breaker States
 
-| State | Behavior |
-|-------|----------|
-| `CLOSED` | Normal operation, all requests pass through |
-| `OPEN` | Sub-agent unavailable, requests fail fast |
-| `HALF_OPEN` | Testing if sub-agent recovered |
+| State       | Behavior                                    |
+| ----------- | ------------------------------------------- |
+| `CLOSED`    | Normal operation, all requests pass through |
+| `OPEN`      | Sub-agent unavailable, requests fail fast   |
+| `HALF_OPEN` | Testing if sub-agent recovered              |
 
 ## Observability
 
@@ -159,13 +160,13 @@ All operations are logged with structured JSON:
 
 ### Metrics
 
-| Metric | Type | Description |
-|--------|------|-------------|
-| `orchestrator.requests.total` | Counter | Total requests processed |
-| `orchestrator.requests.duration_ms` | Histogram | Request latency |
-| `orchestrator.routing.decisions` | Counter | Routing decisions by agent |
-| `orchestrator.circuit_breaker.state` | Gauge | Circuit breaker state per sub-agent |
-| `orchestrator.sessions.active` | Gauge | Active sessions |
+| Metric                               | Type      | Description                         |
+| ------------------------------------ | --------- | ----------------------------------- |
+| `orchestrator.requests.total`        | Counter   | Total requests processed            |
+| `orchestrator.requests.duration_ms`  | Histogram | Request latency                     |
+| `orchestrator.routing.decisions`     | Counter   | Routing decisions by agent          |
+| `orchestrator.circuit_breaker.state` | Gauge     | Circuit breaker state per sub-agent |
+| `orchestrator.sessions.active`       | Gauge     | Active sessions                     |
 
 ### Tracing
 

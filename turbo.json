@@ -1,5 +1,7 @@
 {
   "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": ["**/.env.*local"],
+  "globalPassThroughEnv": ["RUNNER_TEMP"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
@@ -14,6 +16,9 @@
     "lint": {},
     "typecheck": {
       "dependsOn": ["^build"]
+    },
+    "benchmark": {
+      "cache": false
     },
     "clean": {
       "cache": false

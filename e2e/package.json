@@ -5,7 +5,8 @@
   "scripts": {
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist",
+    "benchmark": "tsx src/benchmark.ts"
   },
   "dependencies": {
     "@reaatech/agents-markdown": "workspace:*",
@@ -15,6 +16,8 @@
     "@reaatech/agents-markdown-validator": "workspace:*"
   },
   "devDependencies": {
-    "vitest": "^4.1.8"
+    "tinybench": "^6.2.5",
+    "tsx": "^4.23.16",
+    "vitest": "^5.1.2"
   }
 }

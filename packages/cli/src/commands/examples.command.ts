@@ -2,16 +2,23 @@
  * Examples command - list and show example AGENTS.md and SKILL.md files
  */
 
+import { existsSync } from 'node:fs';
 import { copyFile, mkdir, readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type { Command } from 'commander';
+
+const moduleDirectory =
+  typeof __dirname === 'string' ? __dirname : path.dirname(fileURLToPath(import.meta.url));
+const bundledExamples = path.resolve(moduleDirectory, '../examples');
 
 function getExamplesDir(): string {
   const envPath = process.env.AGENTS_MD_KIT_EXAMPLES;
   if (envPath !== undefined && envPath.length > 0) {
     return envPath;
   }
-  return path.join(process.cwd(), 'examples');
+  const workingExamples = path.join(process.cwd(), 'examples');
+  return existsSync(workingExamples) ? workingExamples : bundledExamples;
 }
 
 export function examplesCommand(program: Command): void {
@@ -20,7 +27,7 @@ export function examplesCommand(program: Command): void {
     .description('List, show, or copy example AGENTS.md and SKILL.md files')
     .argument(
       '[type]',
-      'Filter by agent type (mcp-server, orchestrator, classifier, router, evaluator)'
+      'Filter by agent type (mcp-server, orchestrator, classifier, router, evaluator)',
     )
     .option('--show <path>', 'Show a specific example file, for example mcp-server/AGENTS.md')
     .option('--copy <type>', 'Copy an example directory into the current working directory')
@@ -58,7 +65,7 @@ export function examplesCommand(program: Command): void {
       }
 
       const descriptions = await Promise.all(
-        availableTypes.map((agentType) => describeAgentType(agentType, examplesDir))
+        availableTypes.map((agentType) => describeAgentType(agentType, examplesDir)),
       );
       process.stdout.write(`${descriptions.join('\n\n')}\n`);
     });
@@ -102,6 +109,12 @@ async function copyDirectory(sourceDir: string, destinationDir: string): Promise
   const entries = await readdir(sourceDir, { withFileTypes: true });
 
   for (const entry of entries) {
+    if (
+      ['node_modules', 'dist', 'coverage', '.turbo', '.git'].includes(entry.name) ||
+      entry.isSymbolicLink()
+    ) {
+      continue;
+    }
     const sourcePath = path.join(sourceDir, entry.name);
     const destinationPath = path.join(destinationDir, entry.name);
 

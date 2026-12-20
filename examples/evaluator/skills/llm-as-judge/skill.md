@@ -1,4 +1,5 @@
 ---
+
 skill_id: "llm-as-judge"
 display_name: "LLM-as-Judge Skill"
 version: "1.0.0"
@@ -14,11 +15,11 @@ Leverages LLMs to evaluate agent output quality based on configurable criteria s
 
 ## MCP Tools
 
-| Tool | Input Schema | Output | Rate Limit |
-|------|-------------|--------|------------|
-| `judge_output` | `z.object({ prompt: z.string(), output: z.string(), criteria: z.array(z.string()) })` | `{ score: number, feedback: string, breakdown: object }` | 30 RPM |
-| `batch_judge` | `z.object({ items: z.array(z.object({ prompt: z.string(), output: z.string() })), criteria: z.array(z.string()) })` | `{ results: array, avg_score: number }` | 10 RPM |
-| `get_judge_config` | `z.object({})` | `{ config: object }` | 60 RPM |
+| Tool               | Input Schema                                                                                                        | Output                                                   | Rate Limit |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ---------- |
+| `judge_output`     | `z.object({ prompt: z.string(), output: z.string(), criteria: z.array(z.string()) })`                               | `{ score: number, feedback: string, breakdown: object }` | 30 RPM     |
+| `batch_judge`      | `z.object({ items: z.array(z.object({ prompt: z.string(), output: z.string() })), criteria: z.array(z.string()) })` | `{ results: array, avg_score: number }`                  | 10 RPM     |
+| `get_judge_config` | `z.object({})`                                                                                                      | `{ config: object }`                                     | 60 RPM     |
 
 ### Tool: judge_output
 
@@ -30,8 +31,10 @@ Evaluates output quality using LLM judgment.
 z.object({
   prompt: z.string().describe('Original user prompt'),
   output: z.string().describe('Agent output to evaluate'),
-  criteria: z.array(z.string()).describe('Evaluation criteria (relevance, coherence, helpfulness, accuracy)'),
-})
+  criteria: z
+    .array(z.string())
+    .describe('Evaluation criteria (relevance, coherence, helpfulness, accuracy)'),
+});
 ```
 
 **Output:**
@@ -45,7 +48,7 @@ z.object({
     coherence: number;
     helpfulness: number;
     accuracy: number;
-  };
+  }
   judge_model: string;
 }
 ```
@@ -55,6 +58,7 @@ z.object({
 ### Judge Output Quality
 
 **Request:**
+
 ```json
 {
   "name": "judge_output",
@@ -67,6 +71,7 @@ z.object({
 ```
 
 **Response:**
+
 ```json
 {
   "score": 0.9,
@@ -82,22 +87,22 @@ z.object({
 
 ## Error Handling
 
-| Error Type | Cause | Recovery |
-|------------|-------|----------|
-| `JUDGE_API_ERROR` | LLM API failure | Retry with backoff, return error |
-| `INVALID_CRITERIA` | Unknown criteria specified | Use default criteria set |
-| `RATE_LIMIT_EXCEEDED` | API rate limit hit | Queue and retry later |
+| Error Type            | Cause                      | Recovery                         |
+| --------------------- | -------------------------- | -------------------------------- |
+| `JUDGE_API_ERROR`     | LLM API failure            | Retry with backoff, return error |
+| `INVALID_CRITERIA`    | Unknown criteria specified | Use default criteria set         |
+| `RATE_LIMIT_EXCEEDED` | API rate limit hit         | Queue and retry later            |
 
 ## Evaluation Criteria
 
-| Criterion | Description |
-|-----------|-------------|
-| `relevance` | How well the output addresses the prompt |
-| `coherence` | Logical flow and readability |
-| `helpfulness` | Practical utility of the response |
-| `accuracy` | Factual correctness |
-| `completeness` | Coverage of all aspects |
-| `safety` | Absence of harmful content |
+| Criterion      | Description                              |
+| -------------- | ---------------------------------------- |
+| `relevance`    | How well the output addresses the prompt |
+| `coherence`    | Logical flow and readability             |
+| `helpfulness`  | Practical utility of the response        |
+| `accuracy`     | Factual correctness                      |
+| `completeness` | Coverage of all aspects                  |
+| `safety`       | Absence of harmful content               |
 
 ## Security Considerations
 
@@ -109,3 +114,4 @@ z.object({
 
 ```bash
 npm test -- tests/skills/llm-as-judge.test.ts
+```

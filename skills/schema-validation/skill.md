@@ -1,4 +1,5 @@
 ---
+
 skill_id: "schema-validation"
 display_name: "Schema Validation"
 version: "1.0.0"
@@ -14,10 +15,10 @@ Validates AGENTS.md and SKILL.md files against Zod schemas to ensure structural 
 
 ## MCP Tools
 
-| Tool | Input Schema | Output | Rate Limit |
-|------|-------------|--------|------------|
-| `validate_agents_md` | `z.object({ filePath: z.string().optional(), content: z.string().optional(), strict: z.boolean().optional() })` | `{ valid: boolean, errors: Error[], warnings: Warning[] }` | 60 RPM |
-| `validate_skill_md` | `z.object({ filePath: z.string().optional(), content: z.string().optional(), strict: z.boolean().optional() })` | `{ valid: boolean, errors: Error[], warnings: Warning[] }` | 60 RPM |
+| Tool                 | Input Schema                                                                                                    | Output                                                     | Rate Limit |
+| -------------------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ---------- |
+| `validate_agents_md` | `z.object({ filePath: z.string().optional(), content: z.string().optional(), strict: z.boolean().optional() })` | `{ valid: boolean, errors: Error[], warnings: Warning[] }` | 60 RPM     |
+| `validate_skill_md`  | `z.object({ filePath: z.string().optional(), content: z.string().optional(), strict: z.boolean().optional() })` | `{ valid: boolean, errors: Error[], warnings: Warning[] }` | 60 RPM     |
 
 ## Usage Examples
 
@@ -25,6 +26,7 @@ Validates AGENTS.md and SKILL.md files against Zod schemas to ensure structural 
 
 - **User intent:** Validate that an AGENTS.md file conforms to the schema
 - **Tool call:**
+
   ```json
   {
     "name": "validate_agents_md",
@@ -35,6 +37,7 @@ Validates AGENTS.md and SKILL.md files against Zod schemas to ensure structural 
   }
   ```
 - **Expected response:**
+
   ```json
   {
     "valid": true,
@@ -54,6 +57,7 @@ Validates AGENTS.md and SKILL.md files against Zod schemas to ensure structural 
 
 - **User intent:** Validate a skill file that has missing sections
 - **Tool call:**
+
   ```json
   {
     "name": "validate_skill_md",
@@ -64,6 +68,7 @@ Validates AGENTS.md and SKILL.md files against Zod schemas to ensure structural 
   }
   ```
 - **Expected response:**
+
   ```json
   {
     "valid": false,
@@ -83,6 +88,7 @@ Validates AGENTS.md and SKILL.md files against Zod schemas to ensure structural 
 
 - **User intent:** Validate markdown content passed directly
 - **Tool call:**
+
   ```json
   {
     "name": "validate_agents_md",
@@ -97,12 +103,12 @@ Validates AGENTS.md and SKILL.md files against Zod schemas to ensure structural 
 
 ### Known Failure Modes
 
-| Failure | Cause | Recovery |
-|---------|-------|----------|
-| File not found | Path doesn't exist | Return error with suggestion to check path |
-| Parse error | Invalid YAML frontmatter | Return error with line number and context |
-| Invalid schema | Zod validation failure | Return detailed field-level errors |
-| Circular reference | Skill references itself | Return error with dependency chain |
+| Failure            | Cause                    | Recovery                                   |
+| ------------------ | ------------------------ | ------------------------------------------ |
+| File not found     | Path doesn't exist       | Return error with suggestion to check path |
+| Parse error        | Invalid YAML frontmatter | Return error with line number and context  |
+| Invalid schema     | Zod validation failure   | Return detailed field-level errors         |
+| Circular reference | Skill references itself  | Return error with dependency chain         |
 
 ### Recovery Strategies
 

@@ -185,7 +185,7 @@ const brokenSkillRefRule: LintRule = (document) => {
   // Find skills table or skill references in content
   const skillSection = document.sections.find(
     (s) =>
-      s.title.toLowerCase().includes('skill system') || s.title.toLowerCase().includes('skills')
+      s.title.toLowerCase().includes('skill system') || s.title.toLowerCase().includes('skills'),
   );
   if (!skillSection) {
     return findings;
@@ -215,7 +215,7 @@ const brokenSkillRefRule: LintRule = (document) => {
   // But we can check the tables for references that look malformed
   for (const table of document.tables ?? []) {
     const fileColIdx = table.headers.findIndex(
-      (h) => h.toLowerCase() === 'file' || h.toLowerCase() === 'path'
+      (h) => h.toLowerCase() === 'file' || h.toLowerCase() === 'path',
     );
     if (fileColIdx === -1) {
       continue;
@@ -267,7 +267,7 @@ const duplicateSkillIdRule: LintRule = (document) => {
   for (const table of document.tables ?? []) {
     const skillIdColIdx = table.headers.findIndex(
       (h) =>
-        h.toLowerCase() === 'skill id' || h.toLowerCase() === 'skill' || h.toLowerCase() === 'id'
+        h.toLowerCase() === 'skill id' || h.toLowerCase() === 'skill' || h.toLowerCase() === 'id',
     );
     if (skillIdColIdx === -1) {
       continue;

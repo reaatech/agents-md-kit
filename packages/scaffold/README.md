@@ -28,25 +28,25 @@ pnpm add @reaatech/agents-markdown-scaffold
 ## Quick Start
 
 ```typescript
-import { generateFiles, previewGeneration } from "@reaatech/agents-markdown-scaffold";
+import { generateFiles, previewGeneration } from '@reaatech/agents-markdown-scaffold';
 
 const config = {
-  agentType: "mcp",
-  agentId: "my-mcp-server",
-  displayName: "My MCP Server",
-  description: "An example MCP server agent",
-  version: "1.0.0",
-  outputDir: "./my-agent",
+  agentType: 'mcp',
+  agentId: 'my-mcp-server',
+  displayName: 'My MCP Server',
+  description: 'An example MCP server agent',
+  version: '1.0.0',
+  outputDir: './my-agent',
   overwrite: false,
   skills: [
-    { skillId: "echo", displayName: "Echo", skillType: "tool", description: "Echoes input back" },
-    { skillId: "data-query", displayName: "Data Query", skillType: "tool" },
+    { skillId: 'echo', displayName: 'Echo', skillType: 'tool', description: 'Echoes input back' },
+    { skillId: 'data-query', displayName: 'Data Query', skillType: 'tool' },
   ],
 };
 
 const result = generateFiles(config);
-console.log(`Created: ${result.created.join(", ")}`);
-console.log(`Skipped: ${result.skipped.join(", ")}`);
+console.log(`Created: ${result.created.join(', ')}`);
+console.log(`Skipped: ${result.skipped.join(', ')}`);
 if (result.errors.length) {
   console.error(result.errors);
 }
@@ -54,7 +54,7 @@ if (result.errors.length) {
 // Dry-run to preview what would be created
 const preview = previewGeneration(config);
 for (const entry of preview) {
-  console.log(`${entry.exists ? "exists" : "new"}: ${entry.path}`);
+  console.log(`${entry.exists ? 'exists' : 'new'}: ${entry.path}`);
 }
 ```
 
@@ -65,7 +65,7 @@ for (const entry of preview) {
 Creates an AGENTS.md file and one SKILL.md file per listed skill. Returns a result listing created, skipped, and errored paths.
 
 ```typescript
-function generateFiles(config: ScaffoldConfig): GenerateResult
+function generateFiles(config: ScaffoldConfig): GenerateResult;
 
 interface GenerateResult {
   created: string[];
@@ -74,7 +74,7 @@ interface GenerateResult {
 }
 
 interface ScaffoldConfig {
-  agentType: "mcp" | "orchestrator" | "classifier" | "router" | "evaluator";
+  agentType: 'mcp' | 'orchestrator' | 'classifier' | 'router' | 'evaluator';
   agentId: string;
   displayName: string;
   description?: string;
@@ -87,7 +87,7 @@ interface ScaffoldConfig {
 interface ScaffoldSkillConfig {
   skillId: string;
   displayName: string;
-  skillType: "tool" | "orchestration" | "evaluation" | "routing";
+  skillType: 'tool' | 'orchestration' | 'evaluation' | 'routing';
   description?: string;
 }
 ```
@@ -97,9 +97,7 @@ interface ScaffoldSkillConfig {
 Dry-run preview. Returns array of `{ path, exists }` objects showing what would be created.
 
 ```typescript
-function previewGeneration(
-  config: ScaffoldConfig
-): Array<{ path: string; exists: boolean }>
+function previewGeneration(config: ScaffoldConfig): Array<{ path: string; exists: boolean }>;
 ```
 
 ### `compileTemplate(template, context)`
@@ -107,10 +105,7 @@ function previewGeneration(
 Variable substitution engine. Replaces `{{ key }}` placeholders with context values. Unmatched placeholders are removed.
 
 ```typescript
-function compileTemplate(
-  template: string,
-  context: TemplateContext
-): string
+function compileTemplate(template: string, context: TemplateContext): string;
 
 interface TemplateContext {
   [key: string]: string | string[] | boolean | number;
@@ -122,7 +117,7 @@ interface TemplateContext {
 Load a `.hbs` template file from the `templates/` directory.
 
 ```typescript
-function loadTemplate(templateName: string): string
+function loadTemplate(templateName: string): string;
 ```
 
 ### `getAvailableTemplates()`
@@ -130,7 +125,7 @@ function loadTemplate(templateName: string): string
 List available template names (`.hbs` files minus extension).
 
 ```typescript
-function getAvailableTemplates(): string[]
+function getAvailableTemplates(): string[];
 ```
 
 ## Generated File Structure

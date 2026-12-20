@@ -3,9 +3,9 @@ name: Agents.md Self-Lint
 on:
   pull_request:
     paths:
-      - 'examples/**/*.md'
-      - 'skills/**/*.md'
-      - 'AGENTS.md'
+      - "examples/**/*.md"
+      - "skills/**/*.md"
+      - "AGENTS.md"
 
 jobs:
   self-lint:
@@ -23,8 +23,8 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: '22'
-          cache: 'pnpm'
+          node-version: "22"
+          cache: "pnpm"
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile

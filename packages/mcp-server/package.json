@@ -25,7 +25,8 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "examples"
   ],
   "publishConfig": {
     "access": "public"
@@ -34,21 +35,27 @@
     "build": "tsup src/index.ts --format cjs,esm --dts --clean",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist",
+    "prepack": "node ../../scripts/package-examples.mjs copy",
+    "postpack": "node ../../scripts/package-examples.mjs clean"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@reaatech/agents-markdown": "workspace:*",
     "@reaatech/agents-markdown-linter": "workspace:*",
     "@reaatech/agents-markdown-parser": "workspace:*",
     "@reaatech/agents-markdown-reporter": "workspace:*",
     "@reaatech/agents-markdown-scaffold": "workspace:*",
     "@reaatech/agents-markdown-validator": "workspace:*",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "tsup": "^8.4.0",
-    "typescript": "~6.0.3",
-    "vitest": "^4.1.8"
+    "tsup": "^9.0.0",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.18.0",
+    "pnpm": ">=12.30.1"
   }
 }

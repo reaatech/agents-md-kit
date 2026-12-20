@@ -33,7 +33,7 @@ export function registerRule(
   category: 'style' | 'content' | 'best-practice',
   ruleId: string,
   rule: LintRule,
-  definition: Omit<RuleDefinition, 'category'>
+  definition: Omit<RuleDefinition, 'category'>,
 ): void {
   const registry =
     category === 'style' ? styleRules : category === 'content' ? contentRules : bestPracticeRules;

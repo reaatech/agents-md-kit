@@ -1,4 +1,5 @@
 ---
+
 skill_id: 'test-echo'
 display_name: 'Test Echo Skill'
 version: '1.0.0'

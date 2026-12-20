@@ -163,7 +163,7 @@ export function formatWithContext(finding: Finding, content: string, contextLine
  */
 export function createErrorReport(
   results: ValidationResult[],
-  options: { includeContext?: boolean; content?: string } = {}
+  options: { includeContext?: boolean; content?: string } = {},
 ): string {
   const { includeContext = false, content = '' } = options;
   const lines: string[] = [];

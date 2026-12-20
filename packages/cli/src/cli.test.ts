@@ -31,7 +31,7 @@ describe('CLI commands', () => {
     const examplePath = path.join(repoRoot, 'examples', 'mcp-server', 'AGENTS.md');
     const output = await runCommand(
       (program) => lintCommand(program),
-      ['lint', examplePath, '--format', 'json']
+      ['lint', examplePath, '--format', 'json'],
     );
 
     const parsed = JSON.parse(output) as Array<{ path: string; errorCount: number }>;
@@ -43,7 +43,7 @@ describe('CLI commands', () => {
     const examplePath = path.join(repoRoot, 'examples', 'mcp-server', 'skills', 'echo', 'skill.md');
     const output = await runCommand(
       (program) => validateCommand(program),
-      ['validate', examplePath, '--format', 'json']
+      ['validate', examplePath, '--format', 'json'],
     );
 
     const parsed = JSON.parse(output) as Array<{ valid: boolean; type: string }>;
@@ -67,7 +67,7 @@ describe('CLI commands', () => {
     const dir = createTempDir();
     const output = await runCommand(
       (program) => scaffoldCommand(program),
-      ['scaffold', dir, '--dry-run']
+      ['scaffold', dir, '--dry-run'],
     );
 
     expect(output).toContain('AGENTS.md');
@@ -77,7 +77,7 @@ describe('CLI commands', () => {
   it('lists examples', async () => {
     const output = await runCommand(
       (program) => examplesCommand(program),
-      ['examples', 'mcp-server']
+      ['examples', 'mcp-server'],
     );
     expect(output).toContain('mcp-server');
     expect(output).toContain('Skills:');
@@ -86,7 +86,7 @@ describe('CLI commands', () => {
   it('shows and copies examples', async () => {
     const showOutput = await runCommand(
       (program) => examplesCommand(program),
-      ['examples', '--show', 'mcp-server/AGENTS.md']
+      ['examples', '--show', 'mcp-server/AGENTS.md'],
     );
     expect(showOutput).toContain('# Example MCP Server');
 
@@ -96,11 +96,11 @@ describe('CLI commands', () => {
     try {
       const copyOutput = await runCommand(
         (program) => examplesCommand(program),
-        ['examples', '--copy', 'mcp-server']
+        ['examples', '--copy', 'mcp-server'],
       );
       expect(copyOutput).toContain('Copied');
       expect(readFileSync(path.join(dir, 'mcp-server', 'AGENTS.md'), 'utf-8')).toContain(
-        '# Example MCP Server'
+        '# Example MCP Server',
       );
     } finally {
       process.chdir(originalCwd);

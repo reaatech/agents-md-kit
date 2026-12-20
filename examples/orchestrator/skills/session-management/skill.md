@@ -1,4 +1,5 @@
 ---
+
 skill_id: "session-management"
 display_name: "Session Management Skill"
 version: "1.0.0"
@@ -14,12 +15,12 @@ Manages conversation state across multi-turn interactions, providing session cre
 
 ## MCP Tools
 
-| Tool | Input Schema | Output | Rate Limit |
-|------|-------------|--------|------------|
-| `create_session` | `z.object({ user_id: z.string(), metadata: z.object().optional() })` | `{ session_id: string, created_at: string }` | 50 RPM |
-| `get_session` | `z.object({ session_id: z.string() })` | `{ session: object, expires_at: string }` | 100 RPM |
-| `update_session` | `z.object({ session_id: z.string(), data: z.object() })` | `{ updated: boolean, version: number }` | 100 RPM |
-| `delete_session` | `z.object({ session_id: z.string() })` | `{ deleted: boolean }` | 50 RPM |
+| Tool             | Input Schema                                                         | Output                                       | Rate Limit |
+| ---------------- | -------------------------------------------------------------------- | -------------------------------------------- | ---------- |
+| `create_session` | `z.object({ user_id: z.string(), metadata: z.object().optional() })` | `{ session_id: string, created_at: string }` | 50 RPM     |
+| `get_session`    | `z.object({ session_id: z.string() })`                               | `{ session: object, expires_at: string }`    | 100 RPM    |
+| `update_session` | `z.object({ session_id: z.string(), data: z.object() })`             | `{ updated: boolean, version: number }`      | 100 RPM    |
+| `delete_session` | `z.object({ session_id: z.string() })`                               | `{ deleted: boolean }`                       | 50 RPM     |
 
 ### Tool: create_session
 
@@ -30,11 +31,13 @@ Creates a new conversation session with a unique identifier.
 ```typescript
 z.object({
   user_id: z.string().describe('User identifier (will be anonymized)'),
-  metadata: z.object({
-    source: z.string().optional(),
-    channel: z.string().optional(),
-  }).optional(),
-})
+  metadata: z
+    .object({
+      source: z.string().optional(),
+      channel: z.string().optional(),
+    })
+    .optional(),
+});
 ```
 
 **Output:**
@@ -53,6 +56,7 @@ z.object({
 ### Create Session
 
 **Request:**
+
 ```json
 {
   "name": "create_session",
@@ -67,6 +71,7 @@ z.object({
 ```
 
 **Response:**
+
 ```json
 {
   "session_id": "sess_a1b2c3d4e5f6",
@@ -79,6 +84,7 @@ z.object({
 ### Update Session (Add Conversation Turn)
 
 **Request:**
+
 ```json
 {
   "name": "update_session",
@@ -103,6 +109,7 @@ z.object({
 ```
 
 **Response:**
+
 ```json
 {
   "updated": true,
@@ -112,20 +119,20 @@ z.object({
 
 ## Error Handling
 
-| Error Type | Cause | Recovery |
-|------------|-------|----------|
-| `SESSION_NOT_FOUND` | Session ID doesn't exist or expired | Create new session |
-| `SESSION_EXPIRED` | Session TTL exceeded | Notify user and create new session |
-| `CONCURRENT_MODIFICATION` | Version mismatch on update | Retry with latest version |
-| `STORAGE_ERROR` | Backend storage failure | Return error, session may be inconsistent |
+| Error Type                | Cause                               | Recovery                                  |
+| ------------------------- | ----------------------------------- | ----------------------------------------- |
+| `SESSION_NOT_FOUND`       | Session ID doesn't exist or expired | Create new session                        |
+| `SESSION_EXPIRED`         | Session TTL exceeded                | Notify user and create new session        |
+| `CONCURRENT_MODIFICATION` | Version mismatch on update          | Retry with latest version                 |
+| `STORAGE_ERROR`           | Backend storage failure             | Return error, session may be inconsistent |
 
 ## Session Configuration
 
-| Parameter | Description | Default |
-|-----------|-------------|---------|
-| `ttl_seconds` | Session time-to-live | `3600` |
-| `max_turns` | Maximum conversation turns stored | `100` |
-| `encryption_enabled` | Encrypt session data at rest | `true` |
+| Parameter            | Description                       | Default |
+| -------------------- | --------------------------------- | ------- |
+| `ttl_seconds`        | Session time-to-live              | `3600`  |
+| `max_turns`          | Maximum conversation turns stored | `100`   |
+| `encryption_enabled` | Encrypt session data at rest      | `true`  |
 
 ## Security Considerations
 
@@ -145,6 +152,7 @@ z.object({
 ### Audit Logging
 
 All session operations are logged with:
+
 - Operation type (create, get, update, delete)
 - Session ID (anonymized)
 - Timestamp
@@ -162,3 +170,4 @@ npm test -- tests/skills/session-management.test.ts
 
 ```bash
 npm run test:integration
+```

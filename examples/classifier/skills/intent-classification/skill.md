@@ -1,4 +1,5 @@
 ---
+
 skill_id: "intent-classification"
 display_name: "Intent Classification Skill"
 version: "1.0.0"
@@ -14,11 +15,11 @@ Analyzes user input text and determines the primary intent from a predefined set
 
 ## MCP Tools
 
-| Tool | Input Schema | Output | Rate Limit |
-|------|-------------|--------|------------|
-| `classify_intent` | `z.object({ text: z.string(), intents: z.array(z.string()).optional() })` | `{ intent: string, score: number }` | 100 RPM |
-| `register_intent` | `z.object({ intent: z.string(), patterns: z.array(z.string()), examples: z.array(z.string()) })` | `{ success: boolean }` | 10 RPM |
-| `list_intents` | `z.object({})` | `{ intents: array }` | 60 RPM |
+| Tool              | Input Schema                                                                                     | Output                              | Rate Limit |
+| ----------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------- | ---------- |
+| `classify_intent` | `z.object({ text: z.string(), intents: z.array(z.string()).optional() })`                        | `{ intent: string, score: number }` | 100 RPM    |
+| `register_intent` | `z.object({ intent: z.string(), patterns: z.array(z.string()), examples: z.array(z.string()) })` | `{ success: boolean }`              | 10 RPM     |
+| `list_intents`    | `z.object({})`                                                                                   | `{ intents: array }`                | 60 RPM     |
 
 ### Tool: classify_intent
 
@@ -30,7 +31,7 @@ Determines the primary intent from input text.
 z.object({
   text: z.string().describe('The user input text to classify'),
   intents: z.array(z.string()).optional().describe('Optional list of intents to consider'),
-})
+});
 ```
 
 **Output:**
@@ -49,6 +50,7 @@ z.object({
 ### Classify Support Request
 
 **Request:**
+
 ```json
 {
   "name": "classify_intent",
@@ -59,6 +61,7 @@ z.object({
 ```
 
 **Response:**
+
 ```json
 {
   "intent": "billing_issue",
@@ -74,11 +77,11 @@ z.object({
 
 ## Error Handling
 
-| Error Type | Cause | Recovery |
-|------------|-------|----------|
-| `EMPTY_INPUT` | Empty or whitespace-only text | Return "unknown" intent |
+| Error Type              | Cause                                   | Recovery                                    |
+| ----------------------- | --------------------------------------- | ------------------------------------------- |
+| `EMPTY_INPUT`           | Empty or whitespace-only text           | Return "unknown" intent                     |
 | `NO_INTENTS_REGISTERED` | No intents available for classification | Return error with registration instructions |
-| `MODEL_ERROR` | ML model failure | Fall back to keyword matching |
+| `MODEL_ERROR`           | ML model failure                        | Fall back to keyword matching               |
 
 ## Security Considerations
 
@@ -94,3 +97,4 @@ z.object({
 
 ```bash
 npm test -- tests/skills/intent-classification.test.ts
+```

@@ -27,7 +27,7 @@ export function validateCommand(program: Command): void {
           format: Exclude<OutputFormat, 'html'>;
           output?: string;
           strict: boolean;
-        }
+        },
       ) => {
         const results = await collectValidationResults(targetPath, options.strict);
         const output = formatValidationResults(results, options.format);
@@ -41,13 +41,13 @@ export function validateCommand(program: Command): void {
         if (results.some((result) => !result.valid)) {
           process.exit(1);
         }
-      }
+      },
     );
 }
 
 async function collectValidationResults(
   targetPath: string,
-  strict: boolean
+  strict: boolean,
 ): Promise<ValidationResult[]> {
   if (await pathIsDirectory(targetPath)) {
     return validateDirectory(targetPath, strict);
@@ -58,7 +58,7 @@ async function collectValidationResults(
 
 function formatValidationResults(
   results: ValidationResult[],
-  format: Exclude<OutputFormat, 'html'>
+  format: Exclude<OutputFormat, 'html'>,
 ): string {
   switch (format) {
     case 'json':
