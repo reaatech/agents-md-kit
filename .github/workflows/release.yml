@@ -2,6 +2,11 @@ name: Release
 
 on:
   workflow_dispatch:
+    inputs:
+      publish_current:
+        description: Publish current package versions that are missing from npm
+        type: boolean
+        default: false
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -57,7 +62,14 @@ jobs:
 
       # Tokenless: npm trusts this repo + release.yml via GitHub OIDC.
       # Never add npm token secrets or token-based .npmrc auth here.
+      - name: Publish current package versions to npm
+        if: inputs.publish_current
+        run: pnpm release
+        env:
+          PNPM_CONFIG_PROVENANCE: "true"
+
       - name: Create release PR or publish to npm
+        if: ${{ !inputs.publish_current }}
         id: changesets
         uses: changesets/action@v2
         with:
