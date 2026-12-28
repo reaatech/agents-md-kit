@@ -16,7 +16,7 @@
     "@reaatech/agents-markdown-validator": "workspace:*"
   },
   "devDependencies": {
-    "tinybench": "^6.2.5",
+    "tinybench": "^6.2.6",
     "tsx": "^4.23.16",
     "vitest": "^5.1.2"
   }
